@@ -21,7 +21,7 @@ from numba import njit
 
 
 @njit(cache=True)
-def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, cost, max_bars, exit_on_flat):
+def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, cost, max_bars, exit_on_flat):
     n = len(o)
     eq = np.ones(n)
     pos_arr = np.zeros(n)
@@ -37,6 +37,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
     ext = 0.0
     eidx = 0
     E_entry = 1.0
+    L = 1.0
     for t in range(1, n):
         # 1) ejecutar órdenes a la apertura de t según la señal de t-1
         s = sig[t - 1]
@@ -50,8 +51,8 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
                 close_now = True
             if close_now:
                 px = o[t]
-                r = pos * (px / c[t - 1] - 1.0) * lev
-                E = E * (1.0 + r) * (1.0 - cost * lev)
+                r = pos * (px / c[t - 1] - 1.0) * L
+                E = E * (1.0 + r) * (1.0 - cost * L)
                 tr[nt, 0] = eidx
                 tr[nt, 1] = t
                 tr[nt, 2] = pos
@@ -61,6 +62,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
                 pos = 0
         if pos == 0 and s != 0 and not np.isnan(a[t - 1]) and a[t - 1] > 0:
             pos = int(s)
+            L = levs[t - 1]
             entry = o[t]
             risk = sl_k * a[t - 1]
             stop = entry - pos * risk
@@ -68,7 +70,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
             ext = entry
             eidx = t
             E_entry = E
-            E = E * (1.0 - cost * lev)
+            E = E * (1.0 - cost * L)
             ref = entry
         else:
             ref = c[t - 1]
@@ -92,7 +94,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
             # liquidación (peor precio de la barra antes del stop)
             worst = l[t] if pos == 1 else h[t]
             adverse = -pos * (worst / ref - 1.0)
-            liq = adverse * lev >= 0.995 and (np.isnan(exit_px) or -pos * (exit_px / ref - 1.0) * lev >= 0.995)
+            liq = adverse * L >= 0.995 and (np.isnan(exit_px) or -pos * (exit_px / ref - 1.0) * L >= 0.995)
             if liq:
                 E = E * 0.0 + 1e-9
                 tr[nt, 0] = eidx
@@ -103,8 +105,8 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
                 nt += 1
                 pos = 0
             elif not np.isnan(exit_px):
-                r = pos * (exit_px / ref - 1.0) * lev
-                E = E * (1.0 + r) * (1.0 - cost * lev)
+                r = pos * (exit_px / ref - 1.0) * L
+                E = E * (1.0 + r) * (1.0 - cost * L)
                 tr[nt, 0] = eidx
                 tr[nt, 1] = t
                 tr[nt, 2] = pos
@@ -113,8 +115,8 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, lev, co
                 nt += 1
                 pos = 0
             else:
-                r = pos * (c[t] / ref - 1.0) * lev
-                E = E * (1.0 + r) - pos * funding_bar[t] * lev * E
+                r = pos * (c[t] / ref - 1.0) * L
+                E = E * (1.0 + r) - pos * funding_bar[t] * L * E
                 # actualizar trailing / break-even con el cierre
                 if pos == 1:
                     ext = max(ext, h[t])
@@ -143,7 +145,9 @@ def run(df: pd.DataFrame, sig: pd.Series, atr_d: pd.Series, funding_bar: pd.Seri
     eq, pos, tr = simulate(df["Open"].values, df["High"].values, df["Low"].values, df["Close"].values, s,
                            atr_d.reindex(df.index).values.astype(np.float64),
                            funding_bar.reindex(df.index).fillna(0).values.astype(np.float64),
-                           float(sl), float(tp), float(trail), float(be), float(lev), float(cost),
+                           float(sl), float(tp), float(trail), float(be),
+                           (lev.reindex(df.index).fillna(1.0).values.astype(np.float64) if isinstance(lev, pd.Series)
+                            else np.full(len(df), float(lev))), float(cost),
                            int(max_days * bpd), bool(exit_on_flat))
     trades = pd.DataFrame(tr, columns=["i_in", "i_out", "dir", "ret", "R"])
     if len(trades):

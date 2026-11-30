@@ -38,3 +38,17 @@ Lecturas
   de sobreajuste.
 - 4h es peor que diario: más trades, más costos y lo elegido en validación se cae en test.
 - El apalancamiento sube el retorno de la mejor config, pero en la mediana de configs razonables destruye capital.
+
+## Refinamiento (run_btc_refine.py, 2026-11-30)
+Test 2022-26 ya se había mirado una vez: tomar estos números con esa salvedad.
+- Semillas: la config elegida (ET, tb 1,5/3 10d, SL 2,5 ATR, TP 3R, L/S, 1x) da 17-22% en test con 5 semillas. No es suerte
+  de la semilla, pero la mediana de la grilla con ET es ~6%: depende mucho de la regla elegida.
+- Halving: sin las features de fase del halving, la misma config baja a 10% en test; sin todo el bloque ciclo, a 5%.
+  El edge depende en buena parte del ciclo de 4 años (solo 3 ciclos en la muestra).
+- Consenso (promedio de edges de 3 targets triple barrera × ET/RF/LGBM): mediana de grilla en test 14% (vs 6%), Sharpe 0,55;
+  top-25 de validación: 14%, Sharpe 0,67, DD -31%. Más robusto que un único modelo.
+- Tamaño: por riesgo (pérdida en SL = 2-4% del capital) baja el DD a -12/-25% con Sharpe 0,69 pero CAGR 5-10%.
+  Vol-target 60% anual con tope 2x: mediana test 21%, DD -45%. Apalancamiento fijo 2x no mejora el Sharpe y duplica el DD.
+- Filtro de régimen MA200: no ayuda.
+- Candidato: consenso + vol-target 60% tope 2x, solo largos, umbral 5 pp, SL 2,5 ATR, TP 3R
+  (elegido en validación: 59-72% anual, DD -33%) -> test 20-24% anual, DD -36/-47%, Sharpe 0,65-0,82, win rate 38-48%.

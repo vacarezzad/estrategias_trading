@@ -114,7 +114,7 @@ def _lstm_fit_predict(Xtr, ytr, Xte_full, te_mask, seq, seed=0, epochs=25):
 
 
 def walk_forward(X: pd.DataFrame, y: pd.Series, model: str, *, purge: int, oos_start: str, step_days: int,
-                 bpd: int, seq: int = 30, min_train_days: int = 900) -> pd.Series:
+                 bpd: int, seq: int = 30, min_train_days: int = 900, seed: int = 0) -> pd.Series:
     """Probabilidades OOS de y=1 para cada barra desde oos_start."""
     idx = X.index
     pred = pd.Series(np.nan, index=idx)
@@ -134,7 +134,7 @@ def walk_forward(X: pd.DataFrame, y: pd.Series, model: str, *, purge: int, oos_s
         tr_sl = slice(0, tr_end)
         Xtr, ytr = Xv[tr_sl], yv[tr_sl]
         if model == "lstm":
-            p = _lstm_fit_predict(Xtr, ytr, Xv[: te.nonzero()[0][-1] + 1], te[: te.nonzero()[0][-1] + 1], seq)
+            p = _lstm_fit_predict(Xtr, ytr, Xv[: te.nonzero()[0][-1] + 1], te[: te.nonzero()[0][-1] + 1], seq, seed)
             if p is not None:
                 pred[te] = p
             continue
@@ -144,7 +144,7 @@ def walk_forward(X: pd.DataFrame, y: pd.Series, model: str, *, purge: int, oos_s
             ok[:first_valid] = False
         if ok.sum() < 300 or len(np.unique(ytr[ok])) < 2:
             continue
-        m = make_model(model)
+        m = make_model(model, seed)
         Xt = Xtr[ok]
         if model in ("rf", "et", "logit"):
             med = np.nanmedian(Xt, axis=0)
