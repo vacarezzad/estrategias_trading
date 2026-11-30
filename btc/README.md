@@ -74,3 +74,10 @@ con CAGR parecido. Según el protocolo no se elige; queda como "modo defensivo" 
   Con la cantidad real de pruebas hechas, no es estadísticamente concluyente.
 Conclusión: retorno ajustado por riesgo similar a buy & hold con ~30-40 pp menos de drawdown. No es una máquina de
 retorno alto; su valor es la protección en bajadas. Siguiente paso honesto: paper trading.
+
+## Velas de 1 hora (run_btc_1h.py, 2026-11-30)
+Targets intradiarios (próxima vela, 4/12/24 h, triple barrera 6-24 h), LightGBM y logit, stops en ATR horario, máx. 48 h.
+- El modelo predice algo más que en diario/4h en términos de AUC (LGBM 0,55-0,61), pero opera 200-1.200 veces por año.
+- Taker 0,10% por lado: 0% de las 6.000 configuraciones gana en test; mediana -64%/año a 1x, -97% a 3x.
+- Maker 0,03% (optimista): 9% de las configs gana en test; las 25 mejores en validación dan -9%/año en test (DD -76%).
+- Conclusión: operar seguido en BTC con este tipo de señal no es viable; el costo por operación supera el edge.
