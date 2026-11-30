@@ -108,7 +108,7 @@ def deribit_funding():
 def main():
     os.makedirs(OUT, exist_ok=True)
     ok = True
-    for name, step in [("btc_1d", 86400), ("btc_4h", 14400)]:
+    for name, step in [("btc_1d", 86400), ("btc_4h", 14400), ("btc_1h", 3600)]:
         df = bitstamp(step)
         src = "bitstamp"
         if df is None or len(df) < 500:
