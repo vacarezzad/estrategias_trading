@@ -10,7 +10,7 @@ import time
 import pandas as pd
 import requests
 
-OUT = "data/btc"
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "btc")
 S = requests.Session()
 S.headers["User-Agent"] = "research-backtester/1.0"
 
@@ -72,7 +72,7 @@ def coinbase(gran, start="2015-07-20"):
 
 
 def fred(series):
-    r = get("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": series})
+    r = get("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": series}, tries=1)
     if r is None:
         return None
     from io import StringIO

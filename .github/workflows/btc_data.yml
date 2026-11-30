@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-lh08eh]
-    paths: ["scripts/download_btc.py", ".github/workflows/btc_data.yml"]
+    paths: ["scripts/download_btc.py", "scripts/download_crypto_extra.py", ".github/workflows/btc_data.yml"]
   schedule:
     - cron: "0 1 * * *"   # diario 22:00 Buenos Aires
 
@@ -22,11 +22,14 @@ jobs:
           python-version: "3.12"
       - run: pip install --no-cache-dir pandas requests yfinance
       - run: python scripts/download_btc.py
+      - name: Cripto extra, on-chain y sentimiento
+        continue-on-error: true
+        run: cd scripts && python download_crypto_extra.py
       - name: VIX y tasas (yfinance)
         run: |
           python - <<'PY'
           import yfinance as yf
-          for t in ["^VIX", "^TNX", "^IRX", "DX-Y.NYB", "BTC-USD"]:
+          for t in ["^VIX", "^TNX", "^IRX", "DX-Y.NYB", "BTC-USD", "ETH-USD", "SOL-USD"]:
               df = yf.download(t, start="2010-01-01", auto_adjust=True, progress=False)
               if len(df):
                   df.columns = [c[0] if isinstance(c, tuple) else c for c in df.columns]
