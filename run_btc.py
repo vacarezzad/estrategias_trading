@@ -94,6 +94,8 @@ def grid():
 
 def backtest_period(df, sig, atr_d, fbar, g, bpd, start, end):
     sl = (df.index >= start) & (df.index <= end)
+    if sl.sum() < 60:
+        return {}, None, None
     e = EXITS[g["exit"]]
     eq, pos, tr = engine.run(df[sl], sig[sl], atr_d[sl], fbar[sl], sl=g["sl"], tp=g["sl"] * e["tp_mult"],
                              trail=e["trail"], be=e["be"], lev=g["lev"], cost=COST,
@@ -103,6 +105,8 @@ def backtest_period(df, sig, atr_d, fbar, g, bpd, start, end):
 
 def bench_bh(df, start, end, bpd, lev=1.0):
     c = df["Close"][(df.index >= start) & (df.index <= end)]
+    if len(c) < 60:
+        return {}, None
     eq = c / c.iloc[0] * (1 - COST)
     m = engine.metrics(eq, pd.Series(1, eq.index), pd.DataFrame(), bpd)
     return m, eq

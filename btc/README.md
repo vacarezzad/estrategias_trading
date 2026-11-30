@@ -52,3 +52,25 @@ Test 2022-26 ya se había mirado una vez: tomar estos números con esa salvedad.
 - Filtro de régimen MA200: no ayuda.
 - Candidato: consenso + vol-target 60% tope 2x, solo largos, umbral 5 pp, SL 2,5 ATR, TP 3R
   (elegido en validación: 59-72% anual, DD -33%) -> test 20-24% anual, DD -36/-47%, Sharpe 0,65-0,82, win rate 38-48%.
+
+## v2: más muestras, datos on-chain, meta-labeling y validación dura (2026-11-30)
+Scripts: `run_btc_v2.py` (pooled + datos extra), `run_btc_meta.py` (meta-labeling, PBO, DSR, CPCV), `btc/validation.py`.
+Datos extra (workflow): ETH/LTC/XRP Bitstamp, SOL Yahoo; Coin Metrics community (MVRV, direcciones activas, hash rate);
+blockchain.com (hash rate, ingresos de mineros -> Puell); DefiLlama stablecoins; Fear & Greed; funding ETH; DVOL (sin usar, desde 2021).
+
+**Pooled y datos extra empeoran** (consenso, BTC, mediana de grilla en test con vol-target 60% tope 2x):
+E1 solo BTC base 31% (Sharpe 0,83) · E2 BTC + on-chain/sentimiento 20% · E3 pooled 5 cripto 20% · E4 pooled + extra 10%.
+Lo mismo en validación. Las alts tienen otra dinámica (y SOL/LTC/XRP derrumbes propios); el on-chain gratuito agrega ruido.
+
+**Meta-labeling**: AUC 0,60-0,61 sobre si la operación termina bien, pero en validación (2018-21, alcista) filtrar o
+dimensionar por p recorta el CAGR de 50% a 10-20%. En test sube el win rate de 39% a 48% y baja el DD de -47% a -35%
+con CAGR parecido. Según el protocolo no se elige; queda como "modo defensivo" opcional.
+
+**Validación dura** (E1, candidato: SL 2,5 ATR, TP 3R, solo largos, umbral 5 pp, vol-target 60% tope 2x):
+- CPCV 6 grupos / 2 de test, 5 caminos 2013-2026: CAGR 33-48% (B&H 57%), Sharpe 0,98-1,12 (B&H 0,99),
+  DD -45% a -58% (B&H -85%). Último tramo (jun-2024 a nov-2026): 5% vs B&H -4%.
+- PBO de la grilla de reglas x tamaños: 0,61 -> elegir la "mejor" regla está sobreajustado; usar reglas por defecto.
+- DSR del candidato en test: PSR vs 0 = 0,96; deflactado 0,81 (10 pruebas), 0,62 (100), 0,46 (1.000), 0,26 (40.000).
+  Con la cantidad real de pruebas hechas, no es estadísticamente concluyente.
+Conclusión: retorno ajustado por riesgo similar a buy & hold con ~30-40 pp menos de drawdown. No es una máquina de
+retorno alto; su valor es la protección en bajadas. Siguiente paso honesto: paper trading.
