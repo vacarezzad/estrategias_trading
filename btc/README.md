@@ -81,3 +81,18 @@ Targets intradiarios (próxima vela, 4/12/24 h, triple barrera 6-24 h), LightGBM
 - Taker 0,10% por lado: 0% de las 6.000 configuraciones gana en test; mediana -64%/año a 1x, -97% a 3x.
 - Maker 0,03% (optimista): 9% de las configs gana en test; las 25 mejores en validación dan -9%/año en test (DD -76%).
 - Conclusión: operar seguido en BTC con este tipo de señal no es viable; el costo por operación supera el edge.
+
+## v3: derivados, ensamble de reglas y ejecución maker (run_btc_v3.py, 2026-12-01)
+- **Derivados Binance** (data.binance.vision: funding 2020+, open interest y ratios long/short y taker 2021-12+;
+  basis y volumen del perpetuo solo cubren 2020-2022 en el volcado mensual). Evaluado 2023-01 a hoy con el mismo
+  walk-forward: no mejora (ensamble activo, riesgo 3%: 20% -> 19% anual; DD -22% -> -16%; Sharpe igual 1,07).
+- **Ensamble de reglas**: promedio diario de 12 reglas por defecto (SL 1,5/2,5 ATR x TP 2R/3R/trailing x umbral 0/5 pp
+  x salir o no al apagarse la señal). No hay que elegir regla, así que val y test quedan alineados.
+- **Maker** (0,02% en entradas y TP con órdenes límite, taker 0,10% en stops): +2-4 pp anuales.
+
+| Modo (maker) | Tamaño | Val 2018-21 | Test 2022-26 | CPCV 2013-26 (5 caminos) | Ops/año por regla |
+|---|---|---|---|---|---|
+| Activo (largo/corto) | riesgo 3%, tope 2x | 20%, DD -12% | 21%, DD -24% | 12-19% (med 16%), Sharpe 1,07, DD -40% | 23-32 |
+| Activo | riesgo 4%, tope 3x | 26%, DD -16% | 28%, DD -31% | 16-25% (med 22%), DD -50% | 23-32 |
+| Solo largos | riesgo 4%, tope 3x | 23%, DD -12% | 16%, DD -16% | 16-22% (med 19%), Sharpe 1,25, DD -18% | 7-14 |
+| Buy & hold BTC | | 36%, DD -81% | 4%, DD -67% | 57%, Sharpe 0,99, DD -85% | |
