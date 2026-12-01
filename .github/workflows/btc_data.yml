@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/project-thread-lh08eh]
-    paths: ["scripts/download_btc.py", "scripts/download_crypto_extra.py", ".github/workflows/btc_data.yml"]
+    paths: ["scripts/download_btc.py", "scripts/download_crypto_extra.py", "scripts/download_derivs.py", ".github/workflows/btc_data.yml"]
   schedule:
     - cron: "0 1 * * *"   # diario 22:00 Buenos Aires
 
@@ -25,6 +25,10 @@ jobs:
       - name: Cripto extra, on-chain y sentimiento
         continue-on-error: true
         run: cd scripts && python download_crypto_extra.py
+      - name: Derivados Binance (data.binance.vision)
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python scripts/download_derivs.py
       - name: VIX y tasas (yfinance)
         run: |
           python - <<'PY'
