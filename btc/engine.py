@@ -21,7 +21,7 @@ from numba import njit
 
 
 @njit(cache=True)
-def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, cost, max_bars, exit_on_flat):
+def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c_in, c_tp, c_out, max_bars, exit_on_flat):
     n = len(o)
     eq = np.ones(n)
     pos_arr = np.zeros(n)
@@ -52,7 +52,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c
             if close_now:
                 px = o[t]
                 r = pos * (px / c[t - 1] - 1.0) * L
-                E = E * (1.0 + r) * (1.0 - cost * L)
+                E = E * (1.0 + r) * (1.0 - c_out * L)
                 tr[nt, 0] = eidx
                 tr[nt, 1] = t
                 tr[nt, 2] = pos
@@ -70,13 +70,14 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c
             ext = entry
             eidx = t
             E_entry = E
-            E = E * (1.0 - cost * L)
+            E = E * (1.0 - c_in * L)
             ref = entry
         else:
             ref = c[t - 1]
         # 2) evolución intrabarra
         if pos != 0:
             exit_px = np.nan
+            is_tp = False
             if pos == 1:
                 if o[t] <= stop and t > eidx:
                     exit_px = o[t]
@@ -84,6 +85,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c
                     exit_px = stop
                 elif tp_k > 0 and h[t] >= take:
                     exit_px = take
+                    is_tp = True
             else:
                 if o[t] >= stop and t > eidx:
                     exit_px = o[t]
@@ -91,6 +93,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c
                     exit_px = stop
                 elif tp_k > 0 and l[t] <= take:
                     exit_px = take
+                    is_tp = True
             # liquidación (peor precio de la barra antes del stop)
             worst = l[t] if pos == 1 else h[t]
             adverse = -pos * (worst / ref - 1.0)
@@ -106,7 +109,7 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c
                 pos = 0
             elif not np.isnan(exit_px):
                 r = pos * (exit_px / ref - 1.0) * L
-                E = E * (1.0 + r) * (1.0 - cost * L)
+                E = E * (1.0 + r) * (1.0 - (c_tp if is_tp else c_out) * L)
                 tr[nt, 0] = eidx
                 tr[nt, 1] = t
                 tr[nt, 2] = pos
@@ -140,14 +143,16 @@ def simulate(o, h, l, c, sig, a, funding_bar, sl_k, tp_k, trail_k, be_r, levs, c
 
 
 def run(df: pd.DataFrame, sig: pd.Series, atr_d: pd.Series, funding_bar: pd.Series, *, sl=2.0, tp=0.0,
-        trail=0.0, be=0.0, lev=1.0, cost=0.001, max_days=60, bpd=1, exit_on_flat=False):
+        trail=0.0, be=0.0, lev=1.0, cost=0.001, max_days=60, bpd=1, exit_on_flat=False, maker=None):
+    """maker=None: `cost` en todo. maker=(c_maker, c_taker): entradas y TP con órdenes límite, stops/salidas taker."""
+    c_in, c_tp, c_out = (cost, cost, cost) if maker is None else (maker[0], maker[0], maker[1])
     s = sig.reindex(df.index).fillna(0).values.astype(np.float64)
     eq, pos, tr = simulate(df["Open"].values, df["High"].values, df["Low"].values, df["Close"].values, s,
                            atr_d.reindex(df.index).values.astype(np.float64),
                            funding_bar.reindex(df.index).fillna(0).values.astype(np.float64),
                            float(sl), float(tp), float(trail), float(be),
                            (lev.reindex(df.index).fillna(1.0).values.astype(np.float64) if isinstance(lev, pd.Series)
-                            else np.full(len(df), float(lev))), float(cost),
+                            else np.full(len(df), float(lev))), float(c_in), float(c_tp), float(c_out),
                            int(max_days * bpd), bool(exit_on_flat))
     trades = pd.DataFrame(tr, columns=["i_in", "i_out", "dir", "ret", "R"])
     if len(trades):
