@@ -49,4 +49,11 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    try:  # datos de la rotación sectorial (XLRE, dividendos, P/E actual); no frena el resto si falla
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sector_rotation"))
+        import download_sector_data
+        download_sector_data.main()
+    except Exception as e:  # noqa: BLE001
+        print("sector_rotation: fallo la descarga extra:", e)
+    sys.exit(rc)
