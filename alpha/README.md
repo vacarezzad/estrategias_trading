@@ -216,3 +216,28 @@ python alpha/registro.py         # registro, gráficos
 
 Los datos se bajan con `.github/workflows/alpha_data.yml`. EDGAR se bajó en una rama temporal de rotacion_cartera
 (`claude/project-thread-97vfjc`, que tiene el secret SEC_UA) y se copió acá; esa rama se puede borrar.
+
+## Anexo: momentum dentro del sector líder, solo CEDEARs (pedido posterior)
+
+`alpha/exp_sector_mom.py` → `results/sector_mom/`. 192 configuraciones.
+- **Universo:** S&P 500 histórico ∩ CEDEARs.
+- **Sector:** GICS oficial; para los ex miembros, el sector ETF más correlacionado.
+- **Sector líder:** momentum del ETF de 3, 6 o 12 meses, crecimiento interanual de la ganancia neta agregada del
+  sector (EDGAR), o ganancia + momentum.
+- **Selección:** top 1-3 sectores; dentro de ellos, las 5 o 10 acciones con más momentum (12-1 o 6-1), rebalanceo
+  1/3/6 meses.
+
+| Sector líder por | Configs | CAGR mediano | SPY | CEDEARs EW | % gana a SPY | % gana a EW |
+|---|---|---|---|---|---|---|
+| Ganancias del sector (2011+) | 36 | 8,0% | 13,6% | 15,9% | 6% | 0% |
+| Ganancias + momentum (2011+) | 36 | 3,0% | 13,6% | 15,9% | 11% | 3% |
+| Momentum sector 12m (2001+) | 36 | 9,9% | 8,8% | 12,1% | 56% | 19% |
+| Momentum sector 6m | 36 | 5,9% | 8,8% | 12,1% | 28% | 3% |
+| Momentum sector 3m | 36 | −0,7% | 8,8% | 12,1% | 8% | 0% |
+| Sin filtro sectorial (solo momentum) | 12 | 10,7% | 8,8% | 12,1% | 75% | 17% |
+
+**Lectura:**
+- Elegir el sector por sus resultados llega tarde: cuando las ganancias ya crecieron, el precio ya lo descontó.
+- Concentrarse en un sector suma volatilidad y rotación (costos de 2-7% por año).
+- Lo que "le gana" al SPY se explica porque la lista de CEDEARs es la de hoy, o sea empresas que sobrevivieron y
+  crecieron. Comprarlas todas en partes iguales rinde más que cualquier selección por momentum o sector.
