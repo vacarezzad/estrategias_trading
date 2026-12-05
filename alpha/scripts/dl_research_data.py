@@ -270,7 +270,37 @@ def edgar():
     print("edgar filas", len(d))
 
 
-PARTS = {"french": french, "aqr": aqr, "fred": fred, "shiller": shiller, "prices": prices, "edgar": edgar}
+def splits():
+    dest = os.path.join(DATA, "px_splits.parquet")
+    if os.path.exists(dest) and not FORCE:
+        return
+    import yfinance as yf
+    tick = [t for t in _universe() if not t.startswith("^")]
+    cols = []
+    for i in range(0, len(tick), 100):
+        chunk = tick[i:i + 100]
+        try:
+            raw = yf.download(chunk, start="1995-01-01", actions=True, auto_adjust=False, progress=False,
+                              group_by="ticker", threads=True, timeout=30)
+        except Exception as e:  # noqa: BLE001
+            print("  error", e)
+            continue
+        for t in chunk:
+            try:
+                s_ = raw[t]["Stock Splits"]
+            except KeyError:
+                continue
+            s_ = s_[s_.fillna(0) > 0]
+            if len(s_):
+                cols.append(s_.rename(t))
+        print(f"  splits {i + len(chunk)}/{len(tick)}", flush=True)
+    w = pd.concat(cols, axis=1).sort_index()
+    w.index.name = "Date"
+    w.to_parquet(dest)
+    print("splits: tickers con splits", w.shape[1])
+
+
+PARTS = {"french": french, "aqr": aqr, "fred": fred, "shiller": shiller, "prices": prices, "edgar": edgar, "splits": splits}
 
 if __name__ == "__main__":
     want = sys.argv[1].split(",") if len(sys.argv) > 1 else list(PARTS)
