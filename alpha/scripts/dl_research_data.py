@@ -114,9 +114,40 @@ def aqr():
         print("aqr ok", k)
 
 
+def _dbnomics(s):
+    """Espejo de FRED en DBnomics (FRED a veces no responde desde GitHub Actions)."""
+    r = _get(f"https://api.db.nomics.world/v22/series/FRED/{s}?observations=1&format=json", tries=2, timeout=40)
+    if r is None:
+        return None
+    try:
+        doc = r.json()["series"]["docs"][0]
+        d = pd.Series(pd.to_numeric(pd.Series(doc["value"]), errors="coerce").values,
+                      index=pd.to_datetime(doc["period_start_day"]), name=s)
+        return d
+    except Exception as e:  # noqa: BLE001
+        print("  dbnomics error", s, e)
+        return None
+
+
 def fred():
     dest = os.path.join(DATA, "fred.csv")
     if os.path.exists(dest) and not FORCE:
+        return
+    test = _get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE", tries=1, timeout=20)
+    if test is None:
+        print("FRED directo no responde: uso DBnomics", flush=True)
+        cols = []
+        for s in FRED:
+            d = _dbnomics(s)
+            if d is None:
+                print("dbnomics FALTA", s, flush=True)
+                continue
+            cols.append(d)
+            print("dbnomics ok", s, d.index.min().date(), flush=True)
+        if cols:
+            out = pd.concat(cols, axis=1).sort_index()
+            out.index.name = "date"
+            out.to_csv(dest)
         return
     cols = []
     fails = 0

@@ -301,7 +301,10 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, sta
     if end is not None:
         idx = idx[idx <= pd.Timestamp(end)]
     P = P.loc[idx]
-    R = P.pct_change().fillna(0.0).values
+    P = P.where(P > 0)
+    R = P.pct_change(fill_method=None).values
+    R = np.where(np.isfinite(R), R, 0.0)
+    R = np.clip(R, -0.95, 3.0)  # protección contra errores de datos (splits mal ajustados)
     pos = {d: i for i, d in enumerate(idx)}
     exec_w = {}
     for d, row in target.iterrows():
@@ -325,7 +328,7 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, sta
     Pv = P.values
     for t in range(n):
         if t > 0:
-            rt = np.where(np.isnan(R[t]), 0.0, R[t])
+            rt = R[t]
             # si un activo deja de cotizar (NaN) su retorno se toma 0 hasta el próximo rebalanceo
             port = w @ rt + cash * cr[t]
             gross[t] = port

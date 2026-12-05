@@ -22,10 +22,29 @@ def setup(min_hist: int = 252):
     hist = P[cols].notna().rolling(min_hist, min_periods=1).sum().reindex(me) >= min_hist * 0.95
     alive = P[cols].reindex(me).notna()
     elig = memb[cols] & hist & alive
+    # Calidad de datos: (1) series con saltos absurdos (tickers reutilizados / datos basura) fuera;
+    # (2) si el precio arranca después del inicio del período de pertenencia, ese período queda fuera
+    #     (suele ser otro emisor con el mismo ticker).
+    r = P[cols].where(P[cols] > 0).pct_change(fill_method=None)
+    bad = [c for c in cols if (r[c].abs() > 0.5).sum() >= 6]  # >=6 saltos de 50%: basura, no crisis reales (AIG, FNMA se quedan)
+    elig.loc[:, bad] = False
+    se_ = pd.read_csv(os.path.join(lib.DATA, "sp500_ticker_start_end.csv"), parse_dates=["start_date", "end_date"])
+    se_["ticker"] = se_.ticker.str.replace(".", "-")
+    first = P[cols].apply(lambda x: x.first_valid_index())
+    dropped = 0
+    for row in se_.itertuples():
+        t = row.ticker
+        if t not in elig.columns or pd.isna(first.get(t)):
+            continue
+        if first[t] > row.start_date + pd.Timedelta(days=30) and row.start_date > pd.Timestamp("1995-02-01"):
+            end = row.end_date if not pd.isna(row.end_date) else me[-1]
+            elig.loc[(elig.index >= row.start_date) & (elig.index <= end), t] = False
+            dropped += 1
+    _S["quality"] = {"tickers_basura": bad, "periodos_descartados": dropped}
     ced = lib.cedear_list()
-    elig_ced = elig & pd.DataFrame({c: c in ced for c in cols}, index=[0]).reindex(me, method="ffill").fillna(False).values
+    elig_ced = elig & np.array([c in ced for c in cols])[None, :]
     spy = P["SPY"]
-    irx = lib.px("adjclose")["^IRX"] if "^IRX" in P.columns else None
+    irx = lib.px("close")["^IRX"] if "^IRX" in P.columns else None
     cash = ((irx.ffill() / 100 - 0.01).clip(lower=0) / 252) if irx is not None else None
     sig = features.price_signals(P[cols], me, spy)
     _S.update(P=P, me=me, memb=memb, cols=cols, elig=elig, elig_ced=elig_ced, spy=spy, cash=cash, sig=sig)
