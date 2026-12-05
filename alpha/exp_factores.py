@@ -49,26 +49,27 @@ def load():
     p["big_prof"] = col(op, "BIG", "HiOP")
     inv = lib.french_main("6_Portfolios_ME_INV_2x3")
     p["big_cons_inv"] = col(inv, "BIG", "LoINV")
-    for name, key in [("6_Portfolios_ME_BETA_2x3", "big_lowbeta"), ("6_Portfolios_ME_VAR_2x3", "big_lowvar"),
-                      ("6_Portfolios_ME_RESVAR_2x3", "big_lowresvar"), ("6_Portfolios_ME_AC_2x3", "big_lowaccr"),
-                      ("6_Portfolios_ME_NI_2x3", "big_lownetiss")]:
+    for name, key, c in [("Portfolios_Formed_on_BETA", "lowbeta_q1", "Lo 20"), ("Portfolios_Formed_on_VAR", "lowvar_q1", "Lo 20"),
+                         ("Portfolios_Formed_on_RESVAR", "lowresvar_q1", "Lo 20"), ("Portfolios_Formed_on_AC", "lowaccr_q1", "Lo 20"),
+                         ("Portfolios_Formed_on_NI", "lownetiss_q1", "Lo 20"), ("Portfolios_Formed_on_E-P", "ep_q5", "Hi 20"),
+                         ("Portfolios_Formed_on_CF-P", "cfp_q5", "Hi 20"), ("Portfolios_Formed_on_OP", "op_q5", "Hi 20")]:
         try:
             d = lib.french_main(name)
-            p[key] = d[[c for c in d.columns if "BIG" in c.upper()][0]]
+            p[key] = d[c]
         except Exception as e:  # noqa: BLE001
             print("sin", name, e)
     try:
         d = lib.french_main("32_Portfolios_ME_BEME_OP_2x4x4")
         bigc = [c for c in d.columns if c.upper().startswith("BIG") or c.upper().startswith("ME2")]
         # BIG: alto BM y alta rentabilidad (esquina valor+calidad, Buffett/Greenblatt)
-        p["big_value_prof"] = d[[c for c in bigc if "BM4" in c.upper() and "OP4" in c.upper()][0]]
-        p["big_growth_prof"] = d[[c for c in bigc if "BM1" in c.upper() and "OP4" in c.upper()][0]]
+        p["big_value_prof"] = d["BIG HiBM HiOP"]
+        p["big_growth_prof"] = d["BIG LoBM HiOP"]
     except Exception as e:  # noqa: BLE001
         print("sin 32 BEME OP", e)
     try:
         d = lib.french_main("32_Portfolios_ME_OP_INV_2x4x4")
         bigc = [c for c in d.columns if c.upper().startswith("BIG") or c.upper().startswith("ME2")]
-        p["big_prof_consinv"] = d[[c for c in bigc if "OP4" in c.upper() and "INV1" in c.upper()][0]]
+        p["big_prof_consinv"] = d["BIG HiOP LoINV"]
     except Exception as e:  # noqa: BLE001
         print("sin 32 OP INV", e)
     me = lib.french_main("Portfolios_Formed_on_ME")
@@ -79,8 +80,8 @@ def load():
 
 
 TURN = {"big_mom_hi": 2.5, "big_mom_lo": 2.5, "big_value": 0.4, "big_growth": 0.4, "big_prof": 0.35,
-        "big_cons_inv": 0.5, "big_lowbeta": 0.6, "big_lowvar": 0.6, "big_lowresvar": 0.6, "big_lowaccr": 0.8,
-        "big_lownetiss": 0.5, "big_value_prof": 0.7, "big_growth_prof": 0.7, "big_prof_consinv": 0.7,
+        "big_cons_inv": 0.5, "lowbeta_q1": 0.6, "lowvar_q1": 0.6, "lowresvar_q1": 0.6, "lowaccr_q1": 0.8,
+        "lownetiss_q1": 0.5, "ep_q5": 0.5, "cfp_q5": 0.5, "op_q5": 0.35, "big_value_prof": 0.7, "big_growth_prof": 0.7, "big_prof_consinv": 0.7,
         "mega_top10": 0.1, "mom_decile_hi_all": 3.5}
 
 
@@ -150,13 +151,14 @@ def main():
         r = P[c].dropna()
         net = r - TURN.get(c, 0.5) * 2 * C / 12
         rows.append(stats_block(net, mkt, rf, f"A_{c}", TURN.get(c, 0.5)))
+        rows[-1]["cagr_bruto"] = lib.metrics(r, mkt, rf, ppy=12)["cagr"]
         series[f"A_{c}"] = net
     # 2) Combinaciones 1/N de sleeves (rebalanceo anual, costo de rebalanceo despreciable)
     combos = {
         "B_mom_prof": ["big_mom_hi", "big_prof"],
         "B_mom_value": ["big_mom_hi", "big_value"],
         "B_mom_prof_value": ["big_mom_hi", "big_prof", "big_value"],
-        "B_qvm_lowvol": ["big_mom_hi", "big_prof", "big_value", "big_lowvar"],
+        "B_qvm_lowvol": ["big_mom_hi", "big_prof", "big_value", "lowvar_q1"],
         "B_prof_consinv_mom": ["big_prof_consinv", "big_mom_hi"],
         "B_valueprof_mom": ["big_value_prof", "big_mom_hi"],
     }
@@ -189,7 +191,7 @@ def main():
     rows.append(stats_block(r, mkt, rf, "C_indmom_12_k3_12m_trim", to))
     series["C_indmom_12_k3"] = r
     # 4) Momentum de factores (Ehsani & Linnainmaa 2022) entre sleeves grandes + mercado
-    base = P[["big_mom_hi", "big_value", "big_prof", "big_cons_inv", "big_lowvar"]].assign(mkt=mkt).dropna()
+    base = P[["big_mom_hi", "big_value", "big_prof", "big_cons_inv", "lowvar_q1"]].assign(mkt=mkt).dropna()
     for look, k in ((12, 1), (12, 2), (6, 2), (1, 2)):
         r, to = factor_momentum(base, look, k, turn_inner=TURN)
         rows.append(stats_block(r, mkt, rf, f"D_factormom_{look}m_top{k}", to))

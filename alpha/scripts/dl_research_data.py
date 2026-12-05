@@ -106,7 +106,7 @@ def aqr():
         dest = os.path.join(out, k + ".xlsx")
         if os.path.exists(dest) and not FORCE:
             continue
-        r = _get(base + fn, tries=2)
+        r = _get(base + fn, tries=1, timeout=30)
         if r is None or not r.content[:2] == b"PK":
             print("aqr FALTA", k)
             continue
@@ -119,10 +119,15 @@ def fred():
     if os.path.exists(dest) and not FORCE:
         return
     cols = []
+    fails = 0
     for s in FRED:
-        r = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}")
+        r = _get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}", tries=2, timeout=25)
         if r is None:
-            print("fred FALTA", s)
+            print("fred FALTA", s, flush=True)
+            fails += 1
+            if fails >= 4 and not cols:
+                print("fred inaccesible desde Actions, abandono")
+                return
             continue
         d = pd.read_csv(io.StringIO(r.text))
         d.columns = ["date", s]
@@ -139,7 +144,7 @@ def shiller():
     if os.path.exists(dest) and not FORCE:
         return
     for url in ["http://www.econ.yale.edu/~shiller/data/ie_data.xls", "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/downloads/ie_data.xls"]:
-        r = _get(url, tries=2)
+        r = _get(url, tries=1, timeout=30)
         if r is not None and len(r.content) > 100000:
             open(dest, "wb").write(r.content)
             print("shiller ok", url)
