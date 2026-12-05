@@ -45,12 +45,15 @@ NAMES = {"A": "A GT-L 1,5x/0,5x", "B": "B Pánico 1x/1,5x", "B2": "B2 Pánico co
          "C": "C Combinado (exploratoria)"}
 
 
-def signals(level_m: pd.Series, unrate_m: pd.Series) -> pd.DataFrame:
-    """level_m: nivel a fin de mes. unrate_m: desempleo YA DESFASADO (valor conocido a fin de cada mes)."""
+def signals(level_m: pd.Series, unrate_m: pd.Series, emp_ok_override: pd.Series | None = None) -> pd.DataFrame:
+    """level_m: nivel a fin de mes. unrate_m: desempleo YA DESFASADO (valor conocido a fin de cada mes).
+    emp_ok_override: empleo_ok calculado con vintages point-in-time (misma regla, otra fuente de datos)."""
     f = FROZEN
     un = unrate_m.reindex(level_m.index)
     trend_ok = level_m > level_m.rolling(f["tendencia_meses"]).mean()
     emp_ok = un <= un.rolling(f["empleo_meses"]).mean()
+    if emp_ok_override is not None:
+        emp_ok = emp_ok_override.reindex(level_m.index).astype("boolean").fillna(emp_ok).astype(bool)
     peak = level_m.cummax()
     caida = level_m / peak - 1 <= f["caida"]
     trig = caida & emp_ok

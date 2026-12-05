@@ -110,8 +110,12 @@ def gt_family(level, un):
 
 def run(pit=False, scen="base", n_boot=5000):
     m, r3, cash, rf, level = build_inputs()
-    un = unrate(pit)
-    S = spec.signals(level, un.reindex(level.index))
+    un = unrate(False)
+    eo = None
+    if pit:
+        from alpha import pit_unrate
+        eo = pit_unrate.emp_ok_pit(level.index)
+    S = spec.signals(level, un.reindex(level.index), eo)
     E = spec.exposures(S)
     c = cost_pair(scen)
     r3s = r3 - costs.FIN_EXTRA_3X[scen] / 252
@@ -185,6 +189,39 @@ def family_check(ctx, n_boot=3000):
     return pd.DataFrame(out)
 
 
+def family_check_cte(ctx, n_boot=3000):
+    """Reality Check / SPA / Romano-Wolf de la familia (288 reglas), cada una contra SU exposición media constante
+    en el período: corrige la selección y aísla el timing del efecto del apalancamiento."""
+    m, r3s, cash, level, un, c = ctx
+    fam = gt_family(level, un.reindex(level.index))
+    sims = {k: simulate(e, m, r3s, cash, cost=c)[0] for k, e in fam.items()}
+    cache = {}
+
+    def cte(lev):
+        key = round(float(lev), 3)
+        if key not in cache:
+            cache[key] = simulate(pd.Series(key, index=level.index), m, r3s, cash, cost=c)[0]
+        return cache[key]
+
+    out = []
+    for plabel in ("P1 1955-1992 CRSP (3x sintético)", "P2 1993-2008 SPY real (3x sintético)",
+                   "P3 2008-2026 SPY + SPXL reales", "P23 1993-2026 SPY real", "SIM 1955-2026 encadenada"):
+        a, z = PERIODS[plabel]
+        R = pd.DataFrame({k: inf.monthly(s.loc[a:z]) for k, s in sims.items()})
+        B = pd.DataFrame({k: inf.monthly(cte(fam[k].loc[a:z].mean()).loc[a:z]) for k in sims})
+        for blk in (12, 24):
+            rc = inf.reality_check(R, B, block=blk, n_boot=n_boot)
+            best = rc.sort_values("t_obs", ascending=False).iloc[0]
+            for name in ("GT u12 t10 L1.5 off0.5", "Pánico 0.15 12m +0.5"):
+                r_ = rc[rc.estrategia == name].iloc[0]
+                out.append({"periodo": plabel, "bloque": blk, "regla": name, "K": rc.attrs["K"], "t_obs": r_.t_obs,
+                            "p_individual": r_.p_individual, "p_romano_wolf": r_.p_romano_wolf,
+                            "p_rc_mejor": rc.attrs["p_reality_check"], "p_spa_mejor": rc.attrs["p_spa"],
+                            "mejor": best.estrategia, "t_mejor": best.t_obs,
+                            "frac_reglas_t_pos": float((rc.t_obs > 0).mean())})
+    return pd.DataFrame(out)
+
+
 def main():
     res, tests, rw, ctx = [], [], [], None
     for scen in ("base", "conservador"):
@@ -202,6 +239,8 @@ def main():
     W.to_csv(os.path.join(OUT, "romano_wolf.csv"), index=False)
     F = family_check(ctx)
     F.to_csv(os.path.join(OUT, "reality_check_familia.csv"), index=False)
+    F2 = family_check_cte(ctx)
+    F2.to_csv(os.path.join(OUT, "reality_check_familia_vs_cte.csv"), index=False)
     lib.count_trials("fase2_congeladas", 0)  # sin nuevas configuraciones: solo re-evaluación
     return R, T, W, F
 

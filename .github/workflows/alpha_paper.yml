@@ -1,0 +1,33 @@
+name: Proyecto Alpha - registro prospectivo (paper, sin operaciones)
+
+# Solo registra señales, libro de CEDEARs y valor teórico. No envía órdenes ni toca cuentas.
+# Los cron solo corren desde la rama por defecto del repositorio.
+on:
+  schedule:
+    - cron: "30 19 * * 1-5"   # 16:30 hora argentina, dentro de la rueda de BYMA
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-97vfjc]
+    paths: ["alpha/paper/RUN"]
+
+permissions:
+  contents: write
+
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir pandas pyarrow requests yfinance
+      - run: python -u alpha/paper/registro.py
+      - name: Guardar registro
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add alpha/paper/*.csv
+          git diff --cached --quiet || git commit -m "alpha paper: registro $(date -u +%FT%H%MZ) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -X theirs origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
