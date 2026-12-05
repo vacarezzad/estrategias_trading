@@ -73,8 +73,8 @@ def simulate(E: pd.Series, m, r3, cash, cost=lib.COST, rebalance_band=0.0):
             if abs(e_now - e_tg) >= rebalance_band or t == min(tgt_by_day):
                 dwv = np.abs(tg - w)
                 dw = dwv.sum()
-                cv = np.array(cost, dtype=float) if np.ndim(cost) else np.array([cost, cost], dtype=float)
-                out[t] = (1 + out[t]) * (1 - float(cv @ dwv)) - 1
+                cvec = np.array(cost, dtype=float) if np.ndim(cost) else np.array([cost, cost], dtype=float)
+                out[t] = (1 + out[t]) * (1 - float(cvec @ dwv)) - 1
                 turn += dw / 2
                 w = tg.copy()
                 c = 1 - w.sum()
