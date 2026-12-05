@@ -331,7 +331,51 @@ def splits():
     print("splits: tickers con splits", w.shape[1])
 
 
-PARTS = {"french": french, "aqr": aqr, "fred": fred, "shiller": shiller, "prices": prices, "edgar": edgar, "splits": splits}
+def _earnings(half):
+    """Consenso de EPS al momento del reporte y EPS reportado (yfinance get_earnings_dates), ~25 años por ticker.
+    Es point-in-time para la SORPRESA (el consenso es el vigente antes del reporte). No incluye revisiones."""
+    import time
+    import yfinance as yf
+    px_ = pd.read_parquet(os.path.join(DATA, "px_adjclose.parquet"))
+    tick = sorted(c for c in px_.columns if not c.startswith("^") and c not in ETFS and px_[c].notna().any())
+    tick = tick[: len(tick) // 2] if half == 1 else tick[len(tick) // 2:]
+    dest = os.path.join(DATA, f"earnings_{half}.parquet")
+    have = pd.read_parquet(dest) if os.path.exists(dest) else pd.DataFrame(columns=["ticker"])
+    done = set(have.ticker.unique())
+    rows = [have] if len(have) else []
+    t0 = time.time()
+    for i, t in enumerate(tick):
+        if t in done:
+            continue
+        try:
+            d = yf.Ticker(t).get_earnings_dates(limit=100)
+            if d is not None and len(d):
+                d = d.reset_index()
+                d.columns = ["date", "eps_est", "eps_rep", "surprise_pct"][: len(d.columns)]
+                d["date"] = pd.to_datetime(d["date"], utc=True).dt.tz_convert(None)
+                d["ticker"] = t
+                rows.append(d)
+        except Exception as e:  # noqa: BLE001
+            print(t, "error", str(e)[:80], flush=True)
+        time.sleep(0.4)
+        if (i + 1) % 50 == 0 or time.time() - t0 > 85 * 60:
+            pd.concat(rows, ignore_index=True).to_parquet(dest)
+            print(f"earnings {half}: {i + 1}/{len(tick)} [{time.time() - t0:.0f}s]", flush=True)
+            if time.time() - t0 > 85 * 60:
+                return
+    if rows:
+        pd.concat(rows, ignore_index=True).to_parquet(dest)
+
+
+def earnings1():
+    _earnings(1)
+
+
+def earnings2():
+    _earnings(2)
+
+
+PARTS = {"french": french, "aqr": aqr, "fred": fred, "shiller": shiller, "prices": prices, "edgar": edgar, "splits": splits, "earnings1": earnings1, "earnings2": earnings2}
 
 if __name__ == "__main__":
     want = sys.argv[1].split(",") if len(sys.argv) > 1 else list(PARTS)
