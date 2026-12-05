@@ -48,7 +48,7 @@ ema2_cross,2018,-0.0347,-0.0457
 ema2_cross,2019,0.1599,0.3122
 ema2_cross,2020,-0.1535,0.1833
 ema2_cross,2021,0.2873,0.2873
-ema2_cross,2022,-0.1555,-0.1817
+ema2_cross,2022,-0.1554,-0.1817
 ema2_cross,2023,0.0903,0.2617
 ema2_cross,2024,0.2488,0.2489
 ema2_cross,2025,0.0091,0.1772
@@ -164,7 +164,7 @@ bollinger_reversion,2026,-0.1013,0.0760
 bollinger_breakout,2000,-0.1028,-0.0868
 bollinger_breakout,2001,-0.0087,-0.1176
 bollinger_breakout,2002,-0.1122,-0.2158
-bollinger_breakout,2003,-0.1368,0.2818
+bollinger_breakout,2003,-0.1367,0.2818
 bollinger_breakout,2004,-0.0418,0.1070
 bollinger_breakout,2005,-0.1315,0.0483
 bollinger_breakout,2006,-0.1349,0.1584
@@ -264,7 +264,7 @@ ema_cross_macd,2018,-0.0347,-0.0457
 ema_cross_macd,2019,0.1599,0.3122
 ema_cross_macd,2020,-0.1535,0.1833
 ema_cross_macd,2021,0.2873,0.2873
-ema_cross_macd,2022,-0.1555,-0.1817
+ema_cross_macd,2022,-0.1554,-0.1817
 ema_cross_macd,2023,0.0903,0.2617
 ema_cross_macd,2024,0.2488,0.2489
 ema_cross_macd,2025,0.0091,0.1772
@@ -465,10 +465,10 @@ af_sma_filter,2015,-0.1181,0.0123
 af_sma_filter,2016,0.1727,0.1200
 af_sma_filter,2017,0.2170,0.2170
 af_sma_filter,2018,-0.0942,-0.0457
-af_sma_filter,2019,0.1031,0.3122
+af_sma_filter,2019,0.1032,0.3122
 af_sma_filter,2020,-0.0198,0.1833
 af_sma_filter,2021,0.2872,0.2873
-af_sma_filter,2022,-0.3048,-0.1817
+af_sma_filter,2022,-0.3049,-0.1817
 af_sma_filter,2023,0.0744,0.2618
 af_sma_filter,2024,0.2488,0.2489
 af_sma_filter,2025,0.1317,0.1772
@@ -505,7 +505,7 @@ af_per_stock,2010,0.0887,0.1505
 af_per_stock,2011,0.0276,0.0189
 af_per_stock,2012,0.1090,0.1599
 af_per_stock,2013,0.3921,0.3230
-af_per_stock,2014,0.1574,0.1346
+af_per_stock,2014,0.1575,0.1346
 af_per_stock,2015,0.0887,0.0123
 af_per_stock,2016,0.2191,0.1200
 af_per_stock,2017,0.3639,0.2170
