@@ -1,5 +1,11 @@
 {
  "A_industrias": 63,
  "A_factores_estaticos": 31,
- "B_precio_grilla": 288
+ "B_precio_grilla": 288,
+ "C_ml_precio": 3,
+ "B2_fundamental": 216,
+ "A2_macro": 17,
+ "D_apalancado": 46,
+ "E_grilla_gt": 256,
+ "C_ml_precio_fund": 3
 }

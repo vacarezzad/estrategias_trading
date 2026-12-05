@@ -82,7 +82,7 @@ def ic_report(score: pd.DataFrame, long: pd.DataFrame) -> dict:
 
 
 def run(feats: dict[str, pd.DataFrame], tag: str, first_test: str, h: int = 3, k: int = 20, every: int = 3,
-        start_bt: str | None = None):
+        start_bt: str | None = None, comp: dict | None = None):
     t0 = time.time()
     S = se.setup()
     long = make_panel(feats, S["elig"], S["me"], S["P"][S["cols"]], h)
@@ -91,7 +91,8 @@ def run(feats: dict[str, pd.DataFrame], tag: str, first_test: str, h: int = 3, k
     scores = {}
     for model in ("lgbm", "ridge", "composite"):
         if model == "composite":
-            sc = long[fl].mean(axis=1).unstack()
+            comp = comp or {f: 1 for f in fl}
+            sc = sum((long[f] if w > 0 else 1 - long[f]) * abs(w) for f, w in comp.items()).unstack()
             sc = sc.loc[first_test:]
         else:
             sc = walk_forward(long, fl, h, first_test, model)
@@ -112,11 +113,31 @@ def main():
     sig = S["sig"]
     price_feats = {k: sig[k] for k in ("mom12_1", "mom6_1", "mom3", "mom1", "vol252", "vol63", "high52", "beta252",
                                        "resid_mom", "id_discrete")}
-    res, sc = run(price_feats, "precio", "2005-01-31")
+    res, sc = run(price_feats, "precio", "2005-01-31",
+                  comp={"mom12_1": 1, "mom6_1": 1, "resid_mom": 1, "vol252": -1})
     res.to_csv(os.path.join(OUT, "ml_precio.csv"), index=False)
     for m, s in sc.items():
         s.to_parquet(os.path.join(OUT, f"score_precio_{m}.parquet"))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--fund" not in sys.argv:
     main()
+
+
+def main_fund():
+    """ML con fundamentales point-in-time + precio (test 2016+, entrenamiento desde 2010)."""
+    from alpha import exp_fund
+    S, me, F, G, mcap = exp_fund.build()
+    sig = {k: v.reindex(me) for k, v in S["sig"].items()}
+    feats = {k: sig[k] for k in ("mom12_1", "mom6_1", "mom3", "mom1", "vol252", "high52", "beta252", "resid_mom")}
+    for k in ("gpa", "roe", "roic", "accruals", "ey", "fcfy", "sp", "bp", "shyield", "rev_g", "ni_g", "asset_g_inv",
+              "sue", "net_issuance_inv", "lev_inv", "fscore"):
+        feats[k] = G[k]
+    feats = {k: v.reindex(S["me"]) for k, v in feats.items()}
+    res, sc = run(feats, "precio_fund", "2016-01-31",
+                  comp={"accruals": 1, "roe": 1, "mom12_1": 1, "vol252": -1})
+    res.to_csv(os.path.join(OUT, "ml_precio_fund.csv"), index=False)
+
+
+if __name__ == "__main__" and "--fund" in sys.argv:
+    main_fund()

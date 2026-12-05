@@ -289,7 +289,7 @@ class BT:
 
 
 def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, start=None, end=None,
-             cash_rate: pd.Series | None = None, lag: int = 1) -> BT:
+             cash_rate: pd.Series | None = None, lag: int = 1, keep_drift: bool = True, trim: float = 2.0) -> BT:
     """Backtest de pesos objetivo por fecha de señal (cierre t). Ejecuta al cierre de t+lag días hábiles.
     Entre rebalanceos los pesos derivan con los precios. Lo no invertido rinde cash_rate (diaria) o 0.
     Costos: cost × Σ|w_nuevo − w_derivado| en cada ejecución (incluye la compra inicial).
@@ -340,6 +340,19 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, sta
             tgt = exec_w[t]
             alive = ~np.isnan(Pv[t])
             tgt = np.where(alive, tgt, 0.0)
+            if keep_drift and w.sum() > 0:
+                # implementación realista: las posiciones que siguen NO se re-balancean (salvo que superen
+                # `trim` veces su peso objetivo); lo vendido + la liquidez se reparte entre las nuevas.
+                stay = (tgt > 0) & (w > 0)
+                capped = np.minimum(w, tgt * trim)
+                new = (tgt > 0) & ~stay
+                tgt2 = np.where(stay, capped, 0.0)
+                room = max(0.0, tgt.sum() - tgt2.sum())
+                if new.any():
+                    tgt2 = np.where(new, tgt / tgt[new].sum() * room, tgt2)
+                elif tgt2.sum() > 0 and room > 0:
+                    tgt2 = tgt2 * tgt.sum() / tgt2.sum()
+                tgt = tgt2
             dw = np.abs(tgt - w).sum()
             c = cost * dw
             net[t] = (1 + net[t]) * (1 - c) - 1 if t > 0 else -c

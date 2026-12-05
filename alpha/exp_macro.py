@@ -28,9 +28,11 @@ def monthly_fred():
 
 
 def load_cape():
+    return lib.fred()["CAPE"].dropna()
+
+
+def _old_cape():
     p = os.path.join(lib.DATA, "shiller.xls")
-    if not os.path.exists(p):
-        return None
     x = pd.read_excel(p, sheet_name="Data", skiprows=7)
     x = x[pd.to_numeric(x.iloc[:, 0], errors="coerce").notna()]
     d = x.iloc[:, 0].astype(float)
@@ -115,6 +117,10 @@ def main():
                "sharpe": m["sharpe"], "mkt_sharpe": lib.metrics(b, None, rf, ppy=12)["sharpe"], "mdd": m["mdd"],
                "mkt_mdd": lib.metrics(b, None, rf, ppy=12)["mdd"], "expo_media": w.reindex(r.index).mean(),
                "cambios_anio": to, "nw_t": lib.nw_tstat(r - b)}
+        mm97 = lib.metrics(r.loc["1997":], b.loc["1997":], rf, ppy=12)
+        row["exc_1997_26"] = mm97["exceso_cagr"]
+        row["sharpe_1997_26"] = mm97["sharpe"]
+        row["mdd_1997_26"] = mm97["mdd"]
         for a, z in (("1955", "1979"), ("1980", "1999"), ("2000", "2026")):
             row[f"exc_{a}_{z[-2:]}"] = lib.metrics(r.loc[a:z], b.loc[a:z], rf, ppy=12)["exceso_cagr"]
         end = r.index[-1]

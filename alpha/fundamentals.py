@@ -147,9 +147,10 @@ def _asof(series: pd.DataFrame, valcol: str, dates: pd.DatetimeIndex, max_age_da
                     lagv[i] = by_end[e_sorted[j]]
                     break
         vals = lagv
-    ev = pd.DataFrame({"avail": s.avail.values + np.timedelta64(1, "D"), "end": cm, "v": vals})
+    ev = pd.DataFrame({"avail": (s.avail.values.astype("datetime64[ns]") + np.timedelta64(1, "D")),
+                       "end": cm.astype("datetime64[ns]"), "v": vals})
     ev = ev.drop_duplicates("avail", keep="last")
-    q = pd.DataFrame({"date": dates})
+    q = pd.DataFrame({"date": pd.DatetimeIndex(dates).astype("datetime64[ns]")})
     m = pd.merge_asof(q, ev, left_on="date", right_on="avail", direction="backward")
     age = (m.date - m.end).dt.days
     return np.where(age <= max_age_days, m.v.values, np.nan)
@@ -168,6 +169,8 @@ def build_panels(dates: pd.DatetimeIndex, tickers: list[str] | None = None, cach
         e[c] = e[c].astype(str)
     e = e[e.form.str.match(r"^(10-K|10-Q|20-F|40-F|10-KT|10-QT|6-K|8-K)")]
     e = e.dropna(subset=["val", "end", "filed"])
+    for c in ("start", "end", "filed"):
+        e[c] = pd.to_datetime(e[c]).astype("datetime64[ns]")
     tickers = tickers or sorted(e.ticker.unique())
     recs = []
     for n, t in enumerate(tickers):

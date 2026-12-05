@@ -34,7 +34,7 @@ def market_cap(S, F):
         sp = pd.read_parquet(sp_path).reindex(columns=S["cols"]).fillna(1.0).replace(0, 1.0)
         sp.index = pd.to_datetime(sp.index)
         # factor acumulado de splits POSTERIORES a cada fecha: el close de yfinance viene dividido por esos splits
-        fut = sp[::-1].cumprod()[::-1].shift(-1).fillna(1.0)
+        fut = sp[::-1].cumprod()[::-1]
         fut = fut.reindex(close.index.union(fut.index)).bfill().reindex(close.index).fillna(1.0)
         close = close * fut
     return F["shares"].reindex(columns=S["cols"]) * close
