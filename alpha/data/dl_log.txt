@@ -2466,3 +2466,10 @@ earnings 2: 400/440 [379s]
   probe 200 https://api.statistiken.bundesbank.de/
 == unrate_pit
   ok rucqvmd.xlsx 579372 bytes
+== cedear
+  yf daily (11832, 78)
+  yf 5m (5010, 24)
+   byma_cedears 200 1707309
+   byma_etf 200 36855
+  ok data912_cedears_20261205T225642Z.json 134346 bytes
+  ok data912_hist_SPXL_20261205T225642Z.json 41 bytes
