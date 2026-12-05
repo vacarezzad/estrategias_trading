@@ -26,8 +26,11 @@ FAMILIAS = {  # familia -> claves de conteo_pruebas.json
     "acciones_fundamental": ["B2_fundamental"],
     "ml": ["C_ml_precio", "C_ml_precio_fund"],
     "exposicion_apalancada": ["D_apalancado", "E_grilla_gt", "overlay", "overlay_dip", "trades_lev", "entradas",
-                              "entradas_combo"],
+                              "entradas_combo", "revalidacion_expo", "ablacion", "correcciones", "regimenes"],
     "sector_momentum": ["sector_mom"],
+    "cedear_momentum": ["cedear_mom"],
+    "etf_rotacion": ["etf_rotacion"],
+    "earnings_calidad_momentum": ["earnings_qsm"],
 }
 
 

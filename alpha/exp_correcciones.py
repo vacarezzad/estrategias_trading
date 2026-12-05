@@ -72,8 +72,16 @@ def episode_mask(entry: pd.Series, H: int, exit_rule: str, lvl: pd.Series, dange
 
 
 def run_weights(W: pd.DataFrame, P, cash, scen="base"):
+    """Exposición: re-balanceo mensual completo a los pesos objetivo (keep_drift=False), también para los
+    benchmarks de exposición constante (una fila se expande a todos los fines de mes). Corrige el bug de la
+    primera corrida, donde las reducciones de peso de una posición que seguía se ignoraban."""
     cvec = costs.vector(P.columns, scen)
-    return lib.backtest(W.reindex(columns=P.columns).fillna(0), P, cost=cvec, start=START, cash_rate=cash)
+    if len(W) == 1:
+        me = lib.month_ends(P.index)
+        me = me[me >= W.index[0]]
+        W = pd.DataFrame(np.repeat(W.values, len(me), axis=0), index=me, columns=W.columns)
+    return lib.backtest(W.reindex(columns=P.columns).fillna(0), P, cost=cvec, start=START, cash_rate=cash,
+                        keep_drift=False)
 
 
 def summarize(bt, P, name, extra=None, bench_bt=None):

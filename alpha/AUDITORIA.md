@@ -89,3 +89,8 @@ Totales por lado:
 3. `alpha/costs.py`: escenarios por tipo de instrumento.
 4. Conteo de pruebas: N efectivo reconstruido con los experimentos de alpha/ y su correlación. El "900" se reporta solo como sensibilidad. La varianza entre pruebas se mide sobre las grillas.
 5. Criterios de éxito separados (patrimonio / riesgo ajustado / drawdown) y benchmarks equivalentes (fase B).
+
+## Defectos encontrados durante la fase 1.5 (después de la auditoría inicial)
+
+- **B11. Reducciones de peso ignoradas (alto).** Con `keep_drift=True`, una posición que seguía en cartera con peso objetivo menor (p. ej. 100% → 80% SPY, o 100% → 75% SPY + 25% SPXL) no se reducía: el motor la mantenía y no le dejaba lugar a las nuevas. Corregido: si el objetivo de una posición que sigue cambia más de 10% respecto del objetivo anterior, se ejecuta el cambio. Las posiciones igual-ponderadas que siguen conservan su deriva. Test: `test_reduccion_de_exposicion_se_ejecuta`. Afectó la primera corrida de `exp_correcciones.main` (familias A, C, D y QQQ50, que parecían ganar) y las reglas `rs_vs_spy` de `exp_etf_rotacion`. Ambas se re-corrieron. No afecta los experimentos de exposición (`simulate`) ni la fase 1 (`regime_floor` no se usó).
+- **B-RSP (medio).** El benchmark RSP se medía desde 2001 con precio faltante (quedaba en liquidez). Ahora se mide desde 2003-05, en el período común.

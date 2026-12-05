@@ -344,6 +344,7 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost=COST, start=None, 
     tot_cost = 0.0
     W = {}
     Pv = P.values
+    prev_tgt = np.zeros(m)
     for t in range(n):
         if t > 0:
             rt = R[t]
@@ -362,18 +363,25 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost=COST, start=None, 
             tgt = exec_w[t]
             alive = ~np.isnan(Pv[t])
             tgt = np.where(alive, tgt, 0.0)
+            raw_tgt = tgt.copy()
             if keep_drift and w.sum() > 0:
                 # implementación realista: las posiciones que siguen NO se re-balancean (salvo que superen
                 # `trim` veces su peso objetivo); lo vendido + la liquidez se reparte entre las nuevas.
-                stay = (tgt > 0) & (w > 0)
+                # Corrección (auditoría fase 1.5): si el peso OBJETIVO de una posición que sigue cambia más de
+                # 10% respecto del objetivo anterior (p. ej. bajar la exposición de 100% a 80%), se ejecuta el
+                # cambio; antes esas reducciones se ignoraban.
+                changed = np.abs(tgt - prev_tgt) > 0.10 * np.maximum(prev_tgt, 1e-12)
+                stay = (tgt > 0) & (w > 0) & ~changed
                 capped = np.minimum(w, tgt * trim)
-                new = (tgt > 0) & ~stay
-                tgt2 = np.where(stay, capped, 0.0)
+                fixed = (tgt > 0) & (w > 0) & changed
+                new = (tgt > 0) & ~stay & ~fixed
+                tgt2 = np.where(stay, capped, np.where(fixed, tgt, 0.0))
                 room = max(0.0, tgt.sum() - tgt2.sum())
                 if new.any():
                     tgt2 = np.where(new, tgt / tgt[new].sum() * room, tgt2)
-                elif tgt2.sum() > 0 and room > 0:
-                    tgt2 = tgt2 * tgt.sum() / tgt2.sum()
+                elif room > 0 and (tgt2 * stay).sum() > 0:
+                    st = (tgt2 * stay).sum()
+                    tgt2 = np.where(stay, tgt2 * (st + room) / st, tgt2)
                 tgt = tgt2
             dwv = np.abs(tgt - w)
             dw = dwv.sum()
@@ -384,6 +392,7 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost=COST, start=None, 
             w = tgt.copy()
             cash = max(0.0, 1 - w.sum())
             W[idx[t]] = tgt
+            prev_tgt = raw_tgt
     yrs = n / 252
     weights = pd.DataFrame.from_dict(W, orient="index", columns=P.columns)
     return BT(pd.Series(net, idx), pd.Series(gross, idx), weights, tot_turn / yrs, tot_cost / yrs)

@@ -55,6 +55,12 @@ def strategies(sig):
     e = one.copy()
     e[sig["dip"].fillna(False)] = 1.5
     e[sig["danger"].fillna(False)] = 1.0
+    S["Pánico +0,5x 12m con salida por peligro"] = e
+    # candidata combinada (fase 1.5, ablación): 1,25x normal; 1,75x tras caída de 15% con empleo sano; 0,5x en peligro
+    e = one * 1.25
+    e[sig["dip"].fillna(False)] = 1.75
+    e[sig["danger"].fillna(False)] = 0.5
+    S["Combinado GT-L 1,25x + pánico 1,75x"] = e
     return S
 
 
@@ -119,7 +125,7 @@ def main():
     df = pd.DataFrame(rows + rows2)
     df.to_csv(os.path.join(OUT, "exposicion_vs_benchmarks.csv"), index=False)
     pd.DataFrame(s2).to_parquet(os.path.join(OUT, "series_real_base.parquet"))
-    lib.count_trials("revalidacion_expo", 4)
+    lib.count_trials("revalidacion_expo", 6)
     return df
 
 

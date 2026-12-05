@@ -118,3 +118,17 @@ def test_sharpe_usa_desvio_del_exceso():
     ex = r - rf
     m = lib.metrics(r, rf=rf)
     assert np.isclose(m["sharpe"], ex.mean() / ex.std() * np.sqrt(252))
+
+
+def test_reduccion_de_exposicion_se_ejecuta():
+    """Bug encontrado en fase 1.5: bajar el peso objetivo de un activo que sigue en cartera (100% -> 80%) se ignoraba."""
+    idx = pd.bdate_range("2020-01-01", periods=60)
+    P = pd.DataFrame({"A": 100 * 1.001 ** np.arange(60), "B": 50.0}, index=idx)
+    W = pd.DataFrame({"A": [1.0, 0.8], "B": [0.0, 0.2]}, index=[idx[0], idx[30]])
+    bt = lib.backtest(W, P, cost=0.0)
+    w = bt.weights.iloc[-1]
+    assert abs(w["A"] - 0.8) < 1e-9 and abs(w["B"] - 0.2) < 1e-9
+    # y una posición igual-ponderada que sigue con el mismo objetivo conserva su deriva
+    W2 = pd.DataFrame({"A": [0.5, 0.5], "B": [0.5, 0.5]}, index=[idx[0], idx[30]])
+    w2 = lib.backtest(W2, P, cost=0.0).weights.iloc[-1]
+    assert w2["A"] > 0.5

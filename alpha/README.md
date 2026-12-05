@@ -1,5 +1,7 @@
 # Proyecto Alpha: ¿existe un sistema de baja rotación que le gane al SPY?
 
+> **Fase 1.5 (auditoría, revalidación y nuevas hipótesis): ver [FASE15.md](FASE15.md) y [AUDITORIA.md](AUDITORIA.md).** La fase 1.5 reemplaza las cifras de este documento donde difieren (costos por instrumento, deslistados, benchmarks de exposición equivalente, conteo de pruebas reconstruido).
+
 Fase 1, solo investigación. Supabase se usó en modo lectura; no hay bot ni operaciones.
 Todo el código está en `alpha/` y cada número de este documento sale de un CSV en `alpha/results/`.
 

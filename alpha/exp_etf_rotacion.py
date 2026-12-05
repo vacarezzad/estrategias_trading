@@ -48,7 +48,10 @@ def stats(bt, P, name, tag):
                     f"{lab}_mdd": m["mdd"]})
         for t in ("QQQ", "RSP"):
             if lab == "full" and t in P:
-                row[f"vs_{t}"] = m["cagr"] - lib.metrics(P[t].pct_change().reindex(rr.index).fillna(0))["cagr"]
+                # período común: desde el primer precio del benchmark (RSP empieza en 2003-05)
+                c0 = max(rr.index[0], P[t].first_valid_index() + pd.Timedelta(days=1))
+                bt_r = P[t].pct_change().reindex(rr.loc[c0:].index).fillna(0)
+                row[f"vs_{t}"] = lib.metrics(rr.loc[c0:])["cagr"] - lib.metrics(bt_r)["cagr"]
     m = lib.metrics(r, spy)
     row.update({"beta": m["beta"], "vol": m["vol"], "turnover": bt.turnover, "costo_anual": bt.cost_drag,
                 **lib.rolling_win(r, spy, 10)})
@@ -68,7 +71,9 @@ def main():
     rows = []
     rows.append(stats(run(pd.DataFrame({"SPY": 1.0}, index=me[:1]), P, cash), P, "SPY B&H", {"familia": "bench"}))
     for t in ("QQQ", "RSP"):
-        rows.append(stats(run(pd.DataFrame({t: 1.0}, index=me[:1]), P, cash), P, f"{t} B&H", {"familia": "bench"}))
+        t0 = me[me >= P[t].first_valid_index()][0]
+        rows.append(stats(run(pd.DataFrame({t: 1.0}, index=[t0]), P, cash), P, f"{t} B&H (desde {t0:%Y-%m})",
+                          {"familia": "bench"}))
     for (un, names), (ml, mom), k, every, regla in itertools.product(UNIV.items(), moms.items(), (1, 2, 3), (1, 3),
                                                                    ("relativo", "rs_vs_spy", "dual_cash", "nucleo50")):
         if k > len(names) - 1 and k > 1:
