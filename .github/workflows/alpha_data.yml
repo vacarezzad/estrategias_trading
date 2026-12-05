@@ -12,22 +12,23 @@ permissions:
 jobs:
   data:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install --no-cache-dir pandas pyarrow requests yfinance openpyxl xlrd
-      - name: Descarga
+      - name: Descarga por partes (commit después de cada una)
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
-        run: python alpha/scripts/dl_research_data.py $(cat alpha/data/REQUEST 2>/dev/null | head -1) 2>&1 | tee alpha/data/dl_log.txt
-      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add alpha/data
-          git diff --cached --quiet || git commit -m "alpha: datos de investigación $(date -u +%F) [skip ci]"
-          git pull --rebase origin ${GITHUB_REF_NAME} || true
-          git push origin HEAD:${GITHUB_REF_NAME}
+          for p in $(head -1 alpha/data/REQUEST | tr ',' ' '); do
+            echo "=== $p"
+            timeout 100m python -u alpha/scripts/dl_research_data.py $p 2>&1 | tee -a alpha/data/dl_log.txt
+            git add alpha/data
+            git diff --cached --quiet || git commit -m "alpha: datos $p $(date -u +%F) [skip ci]"
+            for i in 1 2 3; do git pull --rebase -X theirs origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
+          done

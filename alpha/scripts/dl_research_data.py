@@ -234,12 +234,11 @@ def edgar():
         return
     r = _get("https://www.sec.gov/files/company_tickers.json", headers=SEC_UA)
     cik = {v["ticker"].upper().replace(".", "-"): int(v["cik_str"]) for v in r.json().values()}
-    px = pd.read_parquet(os.path.join(DATA, "px_adjclose.parquet"))
-    tick = [t for t in px.columns if t in cik]
+    tick = [t for t in _universe() if t in cik]
     print("edgar: tickers con CIK", len(tick))
     rows = []
     for n, t in enumerate(tick):
-        r = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]:010d}.json", headers=SEC_UA, tries=3)
+        r = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]:010d}.json", headers=SEC_UA, tries=2, timeout=40)
         time.sleep(0.12)
         if r is None:
             continue
