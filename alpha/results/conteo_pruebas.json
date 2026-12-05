@@ -11,5 +11,7 @@
  "sector_mom": 192,
  "overlay": 32,
  "overlay_dip": 48,
- "trades_lev": 27
+ "trades_lev": 27,
+ "entradas": 72,
+ "entradas_combo": 4
 }

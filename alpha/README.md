@@ -299,3 +299,23 @@ Los datos se bajan con `.github/workflows/alpha_data.yml`. EDGAR se bajó en una
 
 **Limitaciones:** pocas operaciones (14). No sobrevive a un Deflated Sharpe con más de 1.800 pruebas. Dentro de
 cada operación hay caídas fuertes.
+
+## Anexo: ¿hay disparadores más frecuentes para entrar al 3x?
+
+`alpha/exp_entradas.py` y `alpha/exp_entradas_combo.py` → `results/entradas/`.
+- **Disparadores probados (12):** caídas de 5/7,5/10% desde el máximo de 52 semanas, caídas de 4-6% en 5 días o de
+  7-10% en 20 días, retroceso en tendencia alcista, RSI(2) < 10 en tendencia alcista, VIX ≥ 25/30 y salto del VIX.
+- **Variantes:** con y sin filtro de empleo, salida a 1, 3 o 6 meses (72 variantes en total).
+- **Evaluación:** semanal; cada operación se compara con entradas al azar del mismo plazo (1955-2026; VIX 1995+).
+
+**Resultado:**
+- Los disparadores frecuentes (1-4 operaciones por año: caídas de 5-10%, RSI, retrocesos) tienen ventaja de 0 a
+  1 pp por operación sobre una entrada al azar (p 0,2-0,5): **no predicen**.
+- Solo los eventos extremos y raros muestran algo: caída rápida (5 días ≤ −6% o 20 días ≤ −10%) a 3 meses da
+  +7-8 pp, p ≈ 0,01, ~0,35 operaciones por año; VIX ≥ 30 da +3,5 pp a 1 mes.
+- Pero con 72 variantes se esperan ~3-4 con p < 0,05 por azar, y eso es justo lo que aparece.
+- Sumar caídas rápidas y VIX a la regla del 15% (con 1/3 en 3x) sube las operaciones de 0,2 a 0,4 por año, pero
+  **baja** el resultado: CAGR 12,2% vs 12,7% con la regla sola, y MDD −73% vs −66%.
+
+**Conclusión:** más oportunidades = menos capacidad predictiva. La ventaja aparece solo en caídas grandes sin
+recesión, que son raras por naturaleza.
