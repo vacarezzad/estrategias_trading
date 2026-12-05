@@ -2464,3 +2464,5 @@ earnings 2: 400/440 [379s]
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'api.statistiken.bundesbank.de'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
   warnings.warn(
   probe 200 https://api.statistiken.bundesbank.de/
+== unrate_pit
+  ok rucqvmd.xlsx 579372 bytes
