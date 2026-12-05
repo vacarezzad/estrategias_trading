@@ -401,43 +401,48 @@ def intl():
         d = px_[f].dropna(how="all")
         d.to_parquet(os.path.join(out, f"px_{f.replace(' ', '').lower()}.parquet"))
         print("  yf", f, d.shape, {c: str(d[c].first_valid_index())[:10] for c in d.columns}, flush=True)
-    # 2) desempleo armonizado OECD (todas las series mensuales; se filtra total / 15+ / desestacionalizado)
+    # 2) desempleo armonizado OECD: se filtra en memoria (el crudo pesa >150 MB) a total, 15+ años, % de la fuerza laboral
     r = _get(OECD_UNE, tries=3, timeout=300)
     if r is not None:
-        _save(r, os.path.join(out, "oecd_une_m_raw.csv"))
-    # 3) Reino Unido ONS (MGSX desde 1971) y Eurostat (une_rt_m)
-    for name, url in {
-        "ons_mgsx.csv": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
-        "eurostat_une_rt_m.csv": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_m/M.SA.TOTAL.PC_ACT.T.EA20+EU27_2020+DE+FR+IT+ES+NL+SE?format=SDMX-CSV",
-        "fred_LRUNTTTTJPM156S.csv": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTJPM156S",
-        "fred_LRHUTTTTJPM156S.csv": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTJPM156S",
-    }.items():
-        r = _get(url, tries=2, timeout=120)
-        if r is not None:
-            _save(r, os.path.join(out, name))
-    # 4) MSCI (niveles mensuales, varios códigos de índice); se guarda lo que responda
-    for code in ("990500", "990100", "990300", "939200", "934200", "990800", "991000"):
-        url = ("https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD"
-               f"&index_variant=GRTR&start_date=19691231&end_date=20261231&data_frequency=END_OF_MONTH&index_codes={code}")
-        r = _get(url, tries=1, timeout=60)
-        if r is not None and r.content[:1] in (b"{", b"["):
-            _save(r, os.path.join(out, f"msci_{code}.json"))
-    # 5) Ken French: archivos internacionales (descubiertos desde la página de la biblioteca)
-    r = _get("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html", tries=2)
+        df = pd.read_csv(io.BytesIO(r.content), low_memory=False)
+        print("  oecd columnas:", list(df.columns)[:30], flush=True)
+        keep = df
+        for col, val in (("SEX", "_T"), ("AGE", "Y_GE15"), ("UNIT_MEASURE", "PT_LF_SUB"), ("FREQ", "M")):
+            if col in keep.columns and (keep[col] == val).any():
+                keep = keep[keep[col] == val]
+        cols = [c for c in ("REF_AREA", "Reference area", "MEASURE", "ADJUSTMENT", "Adjustment", "TRANSFORMATION",
+                            "TIME_PERIOD", "OBS_VALUE") if c in keep.columns]
+        keep[cols].to_csv(os.path.join(out, "oecd_une_m.csv"), index=False)
+        print("  oecd filtrado", keep.shape, flush=True)
+    # 2b) tasas de interés de corto plazo OECD (para la liquidez local), filtradas igual
+    r = _get("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/all"
+             "?startPeriod=1950-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels", tries=2, timeout=300)
     if r is not None:
-        names = sorted(set(re.findall(r'ftp/([A-Za-z0-9_\-]+)_CSV\.zip', r.text)))
-        keep = [n for n in names if re.search(r"Japan|Europe|Asia|North_America|Developed|Global|Int|Country|UK|Germany|France", n)]
-        print("  french intl:", keep, flush=True)
-        for n in keep:
-            dest = os.path.join(out, "french", n + ".csv")
-            if os.path.exists(dest) and not FORCE:
-                continue
-            z = _get(f"https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{n}_CSV.zip", tries=2)
-            if z is None:
-                continue
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            with zipfile.ZipFile(io.BytesIO(z.content)) as zz:
-                open(dest, "wb").write(zz.read(zz.namelist()[0]))
+        df = pd.read_csv(io.BytesIO(r.content), low_memory=False)
+        print("  finmark columnas:", list(df.columns)[:30], flush=True)
+        if "MEASURE" in df.columns:
+            df = df[df.MEASURE.astype(str).str.contains("IR3TIB|IRSTCI", regex=True)]
+        if "FREQ" in df.columns:
+            df = df[df.FREQ == "M"]
+        cols = [c for c in ("REF_AREA", "MEASURE", "TIME_PERIOD", "OBS_VALUE") if c in df.columns]
+        df[cols].to_csv(os.path.join(out, "oecd_tasas_corto.csv"), index=False)
+        print("  finmark filtrado", df.shape, flush=True)
+    # 3) Reino Unido ONS (MGSX desde 1971)
+    r = _get("https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms", tries=2)
+    if r is not None:
+        _save(r, os.path.join(out, "ons_mgsx.csv"))
+    # 4) Ken French: mercados regionales (retorno total en USD, desde 1990)
+    for n in ("Japan_3_Factors", "Japan_3_Factors_Daily", "Europe_3_Factors", "Europe_3_Factors_Daily",
+              "North_America_3_Factors", "Asia_Pacific_ex_Japan_3_Factors"):
+        dest = os.path.join(out, "french", n + ".csv")
+        if os.path.exists(dest) and not FORCE:
+            continue
+        z = _get(f"https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{n}_CSV.zip", tries=2)
+        if z is None:
+            continue
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with zipfile.ZipFile(io.BytesIO(z.content)) as zz:
+            open(dest, "wb").write(zz.read(zz.namelist()[0]))
 
 
 def unrate_pit():
