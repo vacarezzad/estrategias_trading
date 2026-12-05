@@ -2352,3 +2352,38 @@ dbnomics FALTA NEWORDER
   404 https://api.db.nomics.world/v22/series/FRED/WTISPLC?observations=1&format=json
   404 https://api.db.nomics.world/v22/series/FRED/WTISPLC?observations=1&format=json
 dbnomics FALTA WTISPLC
+== earnings1
+ABI: No earnings dates found, symbol may be delisted
+ACV: No earnings dates found, symbol may be delisted
+earnings 1: 50/440 [48s]
+ANV: No earnings dates found, symbol may be delisted
+AT: No earnings dates found, symbol may be delisted
+AV: No earnings dates found, symbol may be delisted
+BAY: No earnings dates found, symbol may be delisted
+earnings 1: 100/440 [96s]
+BOAT: No earnings dates found, symbol may be delisted
+CAM: No earnings dates found, symbol may be delisted
+earnings 1: 150/440 [144s]
+CNXT: No earnings dates found, symbol may be delisted
+earnings 1: 200/440 [193s]
+CPWR: No earnings dates found, symbol may be delisted
+CSRA: No earnings dates found, symbol may be delisted
+DIGI: No earnings dates found, symbol may be delisted
+earnings 1: 250/440 [241s]
+ECH: No earnings dates found, symbol may be delisted
+EFU: No earnings dates found, symbol may be delisted
+EMC: No earnings dates found, symbol may be delisted
+ESGU: No earnings dates found, symbol may be delisted
+ETS: No earnings dates found, symbol may be delisted
+earnings 1: 300/440 [289s]
+FB: No earnings dates found, symbol may be delisted
+FMY: No earnings dates found, symbol may be delisted
+GDT: No earnings dates found, symbol may be delisted
+GENZ: No earnings dates found, symbol may be delisted
+earnings 1: 350/440 [337s]
+GNT: No earnings dates found, symbol may be delisted
+GRN: No earnings dates found, symbol may be delisted
+earnings 1: 400/440 [384s]
+IBIT: No earnings dates found, symbol may be delisted
+INFO: No earnings dates found, symbol may be delisted
+JAVA: No earnings dates found, symbol may be delisted
