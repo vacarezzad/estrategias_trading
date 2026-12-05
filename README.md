@@ -93,3 +93,7 @@ Diego descartó el trading por análisis técnico: en ninguna de las rondas (55 
 QQQ, las 10 y las 30 CEDEARs, con y sin costos) una regla técnica de entrar/salir le ganó al buy & hold del mismo activo.
 Lo único que superó al SPY fue estar en activos más fuertes (fuerza relativa / el modelo de rotacion_cartera).
 El motor queda disponible para probar otras ideas con la misma vara.
+
+## Rotación apalancada S&P 3x + SMA 200 (2026-12-05)
+
+Ver [lev_rotation/README.md](lev_rotation/README.md): regla de Gayed & Bilello implementada con CEDEAR SPXL y caución USD. Con costos IOL la regla exacta no le gana a SPY B&H (13,1% vs 14,5% CAGR 2009-hoy); con banda ±2% sí (21%) pero con MDD -56%.

@@ -28,10 +28,12 @@ jobs:
         run: python -m pytest -q tests
       - name: Backtests
         run: python run_backtests.py
+      - name: Rotación apalancada (señal SPXL/SMA200)
+        run: python lev_rotation/backtest.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data results
+          git add data results lev_rotation
           git diff --cached --quiet || git commit -m "datos y backtests $(date -u +%F) [skip ci]"
           git push
