@@ -416,7 +416,11 @@ def topk_with_buffer(score: pd.DataFrame, dates, k: int, buffer: int = 0, eligib
         new = [t for t in s.index if t not in keep][: max(0, k - len(keep))]
         held = (keep + new)[:k]
         w = pd.Series(0.0, index=score.columns)
-        if weight == "invvol" and inv_vol is not None:
+        if weight == "score":
+            rk = np.arange(len(held), 0, -1, dtype=float)  # pesos lineales por ranking dentro de la cartera
+            order = sorted(held, key=lambda h: rank[h])
+            w[order] = rk / rk.sum()
+        elif weight == "invvol" and inv_vol is not None:
             iv = inv_vol.loc[d, held].fillna(inv_vol.loc[d, held].median())
             w[held] = (iv / iv.sum()).values
         else:
