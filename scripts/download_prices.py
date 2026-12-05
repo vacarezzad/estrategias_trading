@@ -14,7 +14,10 @@ TICKERS = ["NVDA", "GOOGL", "AMD", "QQQ", "MELI", "VIST", "META", "MSFT", "AMZN"
            "XLB", "XLF", "VEA", "EFA", "EEM", "FXI", "GDX", "EWZ", "USO", "TLT", "IEF", "BIL",
            "^VIX3M", "^VIX9D",
            # universo ampliado a 30 CEDEARs líquidos (Supabase cedear_ccl_diario, nov-2026)
-           "MRNA", "GLOB", "KO", "BABA", "INTC", "PEP", "PBR", "V", "IBM", "WMT", "JPM", "ASML", "MRVL", "UNH"]
+           "MRNA", "GLOB", "KO", "BABA", "INTC", "PEP", "PBR", "V", "IBM", "WMT", "JPM", "ASML", "MRVL", "UNH",
+           # tesis nuevas (dic-2026): apalancados y factores con CEDEAR, tasa corta para la liquidez
+           "SPXL", "TQQQ", "UPRO", "SSO", "RSP", "SPHQ", "VIG", "IVE", "IVW", "IJH", "ACWI", "IEMG", "EWJ",
+           "ILF", "IBB", "ITA", "^IRX"]
 import os as _os
 TICKERS = TICKERS + [t for t in _os.environ.get("EXTRA_TICKERS", "").replace(",", " ").split() if t not in TICKERS]
 
