@@ -1669,3 +1669,17 @@ $WMX: possibly delisted; no price data found  (1d 1995-01-01 -> 2026-12-05)
 /home/runner/work/estrategias_trading/estrategias_trading/alpha/scripts/dl_research_data.py:205: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
   w = pd.concat(v, axis=1).sort_index()
 prices: con datos 959 sin datos 461
+== fred
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10
+fred FALTA DGS10
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2
+fred FALTA DGS2
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS3MO
+fred FALTA DGS3MO
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS
+  error HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=25) https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS
+fred FALTA TB3MS
+fred inaccesible desde Actions, abandono
