@@ -1,0 +1,18 @@
+{
+ "A_industrias": 63,
+ "A_factores_estaticos": 31,
+ "B_precio_grilla": 288,
+ "C_ml_precio": 3,
+ "B2_fundamental": 216,
+ "A2_macro": 17,
+ "D_apalancado": 46,
+ "E_grilla_gt": 256,
+ "C_ml_precio_fund": 3,
+ "sector_mom": 192,
+ "overlay": 32,
+ "overlay_dip": 48,
+ "trades_lev": 27,
+ "entradas": 72,
+ "entradas_combo": 4,
+ "revalidacion_expo": 4
+}

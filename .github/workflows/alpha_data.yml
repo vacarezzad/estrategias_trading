@@ -1,0 +1,34 @@
+name: Proyecto Alpha - datos de investigación
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-97vfjc]
+    paths: ["alpha/scripts/dl_*.py", "alpha/data/REQUEST"]
+
+permissions:
+  contents: write
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir pandas pyarrow requests yfinance openpyxl xlrd
+      - name: Descarga por partes (commit después de cada una)
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for p in $(head -1 alpha/data/REQUEST | tr ',' ' '); do
+            echo "=== $p"
+            timeout 100m python -u alpha/scripts/dl_research_data.py $p 2>&1 | tee -a alpha/data/dl_log.txt
+            git add alpha/data
+            git diff --cached --quiet || git commit -m "alpha: datos $p $(date -u +%F) [skip ci]"
+            for i in 1 2 3; do git pull --rebase -X theirs origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done
+          done

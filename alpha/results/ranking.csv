@@ -1,0 +1,11 @@
+rank,estrategia,periodo,cagr,bench_cagr,sharpe,bench_sharpe,mdd,bench_mdd,robustez,factibilidad_cedear
+1,"GT-L 1,5x/0,5x (SPY+SPXL)",1955-2026,0.136,0.11,0.53,0.48,-0.49,-0.55,alta en grilla/WF; alfa no signif.; flojo 5-10a,media
+2,"GT-L 1,25x/0,5x",1955-2026,0.124,0.11,0.53,0.48,-0.44,-0.55,idem,media
+3,"GT-L 2x/0,5x",1955-2026,0.157,0.11,0.53,0.48,-0.59,-0.55,"idem, más riesgo",media
+4,"Curva+tendencia 1,5x/0,5x",1955-2026,0.131,0.11,0.51,0.48,-0.47,-0.55,alternativa,media
+5,GT sin apalancar,1995-2026,0.118,0.11,0.64,0.52,-0.34,-0.55,"defensiva; -4,5pp/año 10a",alta
+6,Accruals top10-20 anual,2011-2026,0.202,0.136,0.86,0.77,-0.42,-0.34,"t 1,8; 15 años; sesgo supervivencia",media
+7,ROE alto,2011-2026,0.158,0.136,0.87,0.77,-0.35,-0.34,OOS ~0,media
+8,E/P quintil alto (French),1963-2026,0.127,0.109,0.53,0.48,-0.52,-0.55,negativo 2008-26,baja
+9,Momentum 12-1 k50 anual,1998-2026,0.097,0.091,0.45,,-0.59,,mediana grilla pierde,baja
+10,Equiponderado S&P (RSP),2003-2026,0.109,,,,,,"prima de tamaño, no alfa",alta
