@@ -13,6 +13,7 @@ Datos de señal (mensuales, al cierre del último día hábil del mes t):
 Señales (todas con datos hasta t inclusive):
   - tendencia_ok   = NIVEL_t > promedio simple de NIVEL en los últimos 10 fines de mes (incluye t).
   - empleo_ok      = DESEMPLEO_(t−1) <= promedio de DESEMPLEO en los 12 meses que terminan en t−1.
+                     Mes sin dato publicado (oct-2025): vale el último publicado y el promedio usa los meses con dato.
   - peligro        = (no tendencia_ok) y (no empleo_ok).
   - caida          = NIVEL_t / máximo histórico de NIVEL hasta t (inclusive) − 1 <= −15%.
   - panico_activo  = en algún mes s de t−11..t se cumplió (caida_s y empleo_ok_s): 12 meses desde la ÚLTIMA señal
@@ -51,14 +52,17 @@ def signals(level_m: pd.Series, unrate_m: pd.Series, emp_ok_override: pd.Series 
     f = FROZEN
     un = unrate_m.reindex(level_m.index)
     trend_ok = level_m > level_m.rolling(f["tendencia_meses"]).mean()
-    emp_ok = un <= un.rolling(f["empleo_meses"]).mean()
+    # meses sin dato publicado (p. ej. oct-2025, cierre del gobierno de EE.UU.): el dato vigente es el último publicado
+    # y el promedio de 12 meses se toma sobre los meses con dato (mínimo 10)
+    emp_ok = un.ffill(limit=2) <= un.rolling(f["empleo_meses"], min_periods=f["empleo_meses"] - 2).mean()
     if emp_ok_override is not None:
         emp_ok = emp_ok_override.reindex(level_m.index).astype("boolean").fillna(emp_ok).astype(bool)
     peak = level_m.cummax()
     caida = level_m / peak - 1 <= f["caida"]
     trig = caida & emp_ok
     panico = trig.astype(float).rolling(f["panico_meses"], min_periods=1).max().astype(bool)
-    valid = level_m.rolling(f["tendencia_meses"]).mean().notna() & un.rolling(f["empleo_meses"]).mean().notna()
+    valid = (level_m.rolling(f["tendencia_meses"]).mean().notna()
+             & un.rolling(f["empleo_meses"], min_periods=f["empleo_meses"] - 2).mean().notna())
     S = pd.DataFrame({"tendencia_ok": trend_ok, "empleo_ok": emp_ok, "peligro": (~trend_ok) & (~emp_ok),
                       "caida": caida, "gatillo_panico": trig, "panico": panico, "valido": valid})
     return S

@@ -83,9 +83,10 @@ def unrate_bls():
     body = {"seriesid": ["LNS14000000"], "startyear": str(y - 3), "endyear": str(y)}
     r = requests.post("https://api.bls.gov/publicAPI/v2/timeseries/data/", json=body, headers=UA, timeout=60)
     data = r.json()["Results"]["series"][0]["data"]
-    s = pd.Series({pd.Timestamp(int(x["year"]), int(x["period"][1:]), 1) + pd.offsets.MonthEnd(0): float(x["value"])
+    s = pd.Series({pd.Timestamp(int(x["year"]), int(x["period"][1:]), 1) + pd.offsets.MonthEnd(0):
+                   pd.to_numeric(x["value"], errors="coerce")
                    for x in data if x["period"].startswith("M") and x["period"] != "M13"}).sort_index()
-    return s
+    return s.dropna()  # BLS publica "-" en meses sin dato (p. ej. oct-2025, cierre del gobierno)
 
 
 def last_month_end(adj, t):
