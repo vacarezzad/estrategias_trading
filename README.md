@@ -93,3 +93,64 @@ Diego descartó el trading por análisis técnico: en ninguna de las rondas (55 
 QQQ, las 10 y las 30 CEDEARs, con y sin costos) una regla técnica de entrar/salir le ganó al buy & hold del mismo activo.
 Lo único que superó al SPY fue estar en activos más fuertes (fuerza relativa / el modelo de rotacion_cartera).
 El motor queda disponible para probar otras ideas con la misma vara.
+
+## Ronda 4: tesis nuevas de baja rotación (2026-12-05)
+
+Pedido de Diego: "seguí buscando opciones para ganarle al S&P 500, al menos 5 nuevas". Se probaron **8 tesis** que
+no son análisis técnico de entrar/salir (ya descartado), todas implementables con CEDEARs (lista BYMA abr-2026:
+hay SPY, EFA, EEM, IWM, IJH, RSP, SPHQ, VIG, IVE, IVW, GLD, SPXL, TQQQ; **no** hay MTUM/QUAL/USMV/SPLV ni bonos USA,
+así que "salir" = liquidez en USD). Código en `bt/tesis.py`, corrida en `tesis_nuevas.py`, resultados en `results_tesis/`.
+
+Misma vara que el resto: señal al cierre y ejecución a la apertura siguiente, 1,14% por lado, test de truncado
+(`tests/test_no_leakage.py`, ahora incluye las tesis), grilla completa, parámetros elegidos hasta 2014 y medidos 2015+.
+Novedades del motor (`bt/data.py`): `SPY3X`, un 3x diario sintético del S&P para backtestear SPXL desde 1998
+(calibrado contra SPXL/UPRO reales: 26,3% vs 26,6% anual 2008-2026, correlación 0,997), y `CASH`, liquidez que rinde
+T-bills − 1 pp (proxy de caución USD), ~1,4% anual.
+
+Para que la comparación sea justa, además del SPY cada tesis tiene una **referencia**: el equiponderado de los mismos
+activos, o el S&P con **apalancamiento fijo** igual a la exposición media de la estrategia. Si una tesis apalancada no
+le gana a "SPY 1,3x fijo", lo que aporta es apalancamiento y no timing.
+
+| Tesis | Desde | CAGR | SPY | Referencia | Sin costos | Caída máx (vs SPY) | Órdenes/año | OOS 2015+ default / elegida en IS vs SPY |
+|---|---|---|---|---|---|---|---|---|
+| 1. Dual momentum GEM (SPY vs EFA, 12m, filtro absoluto) | 2002 | 5,8% | 11,0% | 9,4% (50/50 SPY+EFA) | 9,0% | −34% / −55% | 2,7 | 4,8% / 6,5% vs 13,0% |
+| 2. Accelerating dual momentum (1+3+6m) | 2002 | 4,7% | 9,7% | 8,3% (50/50 SPY+EFA) | 10,3% | −24% / −55% | 4,6 | 3,0% / −1,3% vs 13,0% |
+| 3. Volatility targeting 18% con SPXL (hasta 2x) | 2000 | 5,2% | 8,0% | 8,9% (S&P 1,35x fijo) | 9,0% | −50% / −55% | 11,7 | 9,6% / 8,3% vs 13,0% |
+| 4. Paridad de riesgo SPY + oro, vol 13% (default) | 2005 | 10,2% | 10,7% | | 11,4% | −30% / −55% | 6,9 | 11,2% / 10,1% vs 13,0% |
+| 4b. ídem a la vol del SPY (19%, trimestral, SPXL ≤ 1,5x) | 2005 | 12,7% | 10,7% | | | −40% / −55% | 5,9 | 13,3% vs 13,0% (caída −39% vs −34%) |
+| 5. Halloween (S&P nov-abr, liquidez may-oct) | 2000 | 3,2% | 8,0% | | 5,6% | −36% / −55% | 2,0 | 3,6% / 8,4% vs 13,0% |
+| 6. Comprar el pánico: VIX ≥ 30 → 1,5x por 6 meses | 2000 | 8,6% | 8,0% | 8,5% (S&P 1,21x fijo) | 9,6% | −69% / −55% | 3,2 | 15,6% / 16,7% vs 13,0% (1,23x fijo: 14,3%) |
+| 7. Rotación de factores (RSP, SPHQ, VIG, IVE, IVW, IJH, SPY), top 1 semestral | 2007 | 6,3% | 10,3% | 10,0% (7 factores EW) | 9,3% | −58% / −55% | 2,4 | 9,5% / 5,9% vs 13,0% |
+| 8. Baja volatilidad: 8 menos volátiles de los 30, semestral | 2004 | 11,0% | 10,4% | 22,5% (EW 30) | 11,5% | −29% / −55% | 8,3 | 12,1% / 14,5% vs 13,0% |
+
+"Órdenes/año" cuenta cada compra o venta de un ticker (un cambio de activo son 2). Buy & hold estructural de los ETFs
+de factor contra SPY (mismo período de cada uno): RSP +0,1 pp, IJH +1,2 pp, IVW 0, SPHQ −1,0, VIG −0,5, IVE −0,7;
+desde 2015 todos pierden salvo IVW (+1,6 pp) y QQQ.
+
+**Lectura por tesis**
+- **GEM / ADM**: pierden por costos y por los latigazos (2020: sale abajo y vuelve arriba). ADM sin costos le gana al
+  SPY (10,3% vs 9,8%), pero 4,6 órdenes por año a 1,14% se comen todo. Sin CEDEAR de bonos, "salir" rinde ~1%.
+- **Volatility targeting**: sin costos empata con apalancar fijo 1,35x; los rebalanceos mensuales le cuestan 3,7% por año. Descartada.
+- **Halloween**: pierde incluso sin costos; el verano también rinde.
+- **Comprar el pánico**: le gana al SPY desde 2015 en 32 de 36 combinaciones, pero solo porque está apalancado en un
+  mercado alcista: contra el S&P 1,2x fijo agrega 0,1 a 2,6 pp con t de 0,7 a 1,9, y hasta 2014 pierde contra el SPY con
+  casi todas las combinaciones (en 2008 se apalancó en septiembre y siguió cayendo: −69%). Hoy está activa (VIX ≥ 30 el
+  20-nov-2026) y la regla pediría 1,5x hasta mayo 2027.
+- **Factores con CEDEAR**: ningún ETF de factor le gana al SPY de forma sostenida, y rotar entre ellos pierde 4 pp por año.
+- **Baja volatilidad**: rinde algo más que el SPY con la mitad de caída (Sharpe 0,82 vs 0,63) y gana en 9 de 12
+  combinaciones, pero en OOS el default pierde (12,1% vs 13,0%) y contra el equiponderado de los mismos 30 pierde por 11 pp.
+  Es una versión defensiva del SPY, no una forma de ganarle. Elige hoy: QQQ, GLD, MCD, KO, PEP, V, WMT, JPM.
+- **Paridad de riesgo SPY + oro apalancada**: la mejor de la ronda. Llevada a la volatilidad del SPY rinde 12,7% contra
+  10,7% desde 2005 y gana en ambos tramos (2005-14: 12,1% vs 8,0%; 2015+: 13,3% vs 13,0%). Pero: en la práctica es ~60%
+  oro + ~30% SPXL + ~10% SPY, así que depende de que el oro siga subiendo y descorrelacionado como en 2005-2026
+  (GLD ~10% anual); desde 2015 apenas empata con caída mayor (−39% vs −34%); t = 0,6; y el nivel 19% se agregó a la
+  grilla después de ver el resto. Cartera vigente (abr-2026, trimestral con banda): 51% SPY, 13% SPXL, 36% GLD.
+
+**Ranking (qué seguir)**
+1. Paridad de riesgo SPY + oro apalancada (4b): única que le gana al SPY en ambos tramos con pocas órdenes; vale paper trading, sabiendo que es una apuesta al oro.
+2. Baja volatilidad en acciones: para la parte defensiva (mismo retorno que el SPY, mitad de caída). No supera al SPY.
+3. Comprar el pánico con SPXL: solo si se acepta que es apalancamiento con reglas; no mejora a apalancar fijo de forma significativa.
+4. Descartadas: GEM, ADM, volatility targeting, Halloween, rotación de factores.
+
+Ninguna llega a t ≥ 2 contra su referencia con costos. El modelo E4 + sorpresa de earnings de rotacion_cartera
+(t ≈ 3,5 contra el equiponderado) sigue siendo lo único con evidencia fuerte.
