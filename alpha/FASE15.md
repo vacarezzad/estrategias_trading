@@ -1,5 +1,7 @@
 # Proyecto Alpha, fase 1.5: auditoría, revalidación y nuevas hipótesis
 
+> Los p-values de este documento se calcularon con un bootstrap que no imponía la hipótesis nula. Quedan reemplazados por los de [FASE2.md](FASE2.md).
+
 Fecha: 2026-12-05. Esto es solo investigación: no se tocó Supabase, no hay bot y no se hicieron operaciones.
 El código y los resultados están en `alpha/`. Cada experimento queda contado en `results/conteo_pruebas.json`.
 

@@ -11,7 +11,8 @@ Auditoría de `lib.block_bootstrap_excess` (fase 1 / 1.5):
 Este módulo implementa:
   - `paired_blocks`: índices de bootstrap circular por bloques de largo fijo (6, 12, 24, 36 meses), comunes a
     todas las series para preservar la dependencia cruzada.
-  - `cagr_diff_test`: diferencial de CAGR, intervalo de confianza percentil (90% y 95%) y p-value de H0
+  - `cagr_diff_test` (p principal = `p_h0_sin_student`; la versión studentizada `p_h0` es sensibilidad, da p más
+    chicos y su calibración con 20-35 años de datos es menos confiable): diferencial de CAGR, intervalo de confianza percentil (90% y 95%) y p-value de H0
     con la nula IMPUESTA: H0: E[log(1+r_s) − log(1+r_b)] <= 0 (equivale a CAGR_s <= CAGR_b). Se recentra la serie
     de diferencias logarítmicas en cero y se calcula P*(T* >= T_obs), con T = media de las diferencias
     logarítmicas studentizada por el error estándar de bloques (estadístico pivotal, mejor comportamiento).
