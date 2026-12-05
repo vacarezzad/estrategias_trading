@@ -271,3 +271,31 @@ Los datos se bajan con `.github/workflows/alpha_data.yml`. EDGAR se bajó en una
 - En QQQ no funciona (mediana −0,3%).
 - Limitación: son ~6 episodios (1998, 2002-05, 2010-11, 2020, 2022-23), así que no es estadísticamente
   concluyente.
+
+## Anexo: modelo de entrada/salida en el CEDEAR apalancado ("pánico sin recesión")
+
+`alpha/exp_trades_lev.py` → `results/overlay/operaciones*.csv`.
+
+**Reglas** (se evalúan al cierre del último día hábil del mes y se ejecutan al día hábil siguiente):
+- **Entrada:** el SPY está 15% o más debajo de su máximo histórico **y** el desempleo del último dato es menor o
+  igual a su media de 12 meses → comprar SPXL.
+- **Salida:** a los 12 meses, o antes si aparece la zona de peligro (SPY bajo su media de 10 meses y desempleo
+  sobre su media de 12) → vender SPXL y volver a SPY.
+
+**Historia 1955-2026** (mercado CRSP y 3x sintético, 1,14% por lado):
+- 14 operaciones; 11 le ganaron al mercado en su ventana (79%).
+- Exceso medio +31 pp por operación, mediano +27 pp.
+- Peores: 1973 −20 pp y 2000-01 −18 pp. En ambos la recesión llegó después y la regla de salida cortó la pérdida.
+
+**Ventanas de 12 meses al azar con 3x:** 61% ganan, exceso medio +12 pp, peor −54 pp.
+- p (bootstrap) de un exceso medio ≥ 31 pp en 14 ventanas al azar: 0,03.
+- Grilla de umbral 10/15/20% × 6/12/18 meses: las 9 variantes tienen exceso medio positivo (+9 a +31 pp) y ganan
+  en 63-79% de las operaciones.
+
+**Instrumentos reales (2000-2026), señal SPY:**
+- Con SPXL: 7 operaciones, 6 ganadas, exceso medio +31 pp, caída máxima dentro de una operación −45% (2022).
+- Con TQQQ: exceso medio +37 pp, pero la peor operación da −21 pp y la peor caída dentro de una operación, −58%.
+- Usar la caída del propio QQQ como señal no funciona.
+
+**Limitaciones:** pocas operaciones (14). No sobrevive a un Deflated Sharpe con más de 1.800 pruebas. Dentro de
+cada operación hay caídas fuertes.
