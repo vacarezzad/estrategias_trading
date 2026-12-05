@@ -375,7 +375,138 @@ def earnings2():
     _earnings(2)
 
 
-PARTS = {"french": french, "aqr": aqr, "fred": fred, "shiller": shiller, "prices": prices, "edgar": edgar, "splits": splits, "earnings1": earnings1, "earnings2": earnings2}
+# ---------------------------------------------------------------- fase 2: cross-market, desempleo PIT, CEDEARs
+INTL_YF = ["^N225", "^FTSE", "^GDAXI", "^FCHI", "^STOXX50E", "^GSPTSE", "^AXJO", "^HSI", "^KS11", "^SSMI", "^AEX",
+           "^IBEX", "^STOXX", "EWJ", "EZU", "VGK", "IEV", "EWG", "EWU", "EWC", "EWA", "EWQ", "EWI", "EWP", "EWL",
+           "EWN", "EWD", "EWY", "EWH", "JPY=X", "EURUSD=X", "GBPUSD=X", "CAD=X", "AUD=X"]
+OECD_UNE = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_LFS@DF_IALFS_UNE_M,1.0/all"
+            "?startPeriod=1950-01&dimensionAtObservation=AllDimensions&format=csvfilewithlabels")
+
+
+def _save(r, dest):
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, "wb").write(r.content)
+    print("  ok", os.path.basename(dest), len(r.content), "bytes", flush=True)
+
+
+def intl():
+    """Índices internacionales, desempleo local (OECD, ONS, Eurostat) y carteras internacionales de Ken French."""
+    import re
+    import yfinance as yf
+    out = os.path.join(DATA, "intl")
+    os.makedirs(out, exist_ok=True)
+    # 1) precios diarios (cierre ajustado y cierre) desde el inicio
+    px_ = yf.download(INTL_YF, period="max", auto_adjust=False, progress=False, threads=True)
+    for f in ("Adj Close", "Close"):
+        d = px_[f].dropna(how="all")
+        d.to_parquet(os.path.join(out, f"px_{f.replace(' ', '').lower()}.parquet"))
+        print("  yf", f, d.shape, {c: str(d[c].first_valid_index())[:10] for c in d.columns}, flush=True)
+    # 2) desempleo armonizado OECD (todas las series mensuales; se filtra total / 15+ / desestacionalizado)
+    r = _get(OECD_UNE, tries=3, timeout=300)
+    if r is not None:
+        _save(r, os.path.join(out, "oecd_une_m_raw.csv"))
+    # 3) Reino Unido ONS (MGSX desde 1971) y Eurostat (une_rt_m)
+    for name, url in {
+        "ons_mgsx.csv": "https://www.ons.gov.uk/generator?format=csv&uri=/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+        "eurostat_une_rt_m.csv": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_m/M.SA.TOTAL.PC_ACT.T.EA20+EU27_2020+DE+FR+IT+ES+NL+SE?format=SDMX-CSV",
+        "fred_LRUNTTTTJPM156S.csv": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRUNTTTTJPM156S",
+        "fred_LRHUTTTTJPM156S.csv": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=LRHUTTTTJPM156S",
+    }.items():
+        r = _get(url, tries=2, timeout=120)
+        if r is not None:
+            _save(r, os.path.join(out, name))
+    # 4) MSCI (niveles mensuales, varios códigos de índice); se guarda lo que responda
+    for code in ("990500", "990100", "990300", "939200", "934200", "990800", "991000"):
+        url = ("https://app2.msci.com/products/service/index/indexmaster/getLevelDataForGraph?currency_symbol=USD"
+               f"&index_variant=GRTR&start_date=19691231&end_date=20261231&data_frequency=END_OF_MONTH&index_codes={code}")
+        r = _get(url, tries=1, timeout=60)
+        if r is not None and r.content[:1] in (b"{", b"["):
+            _save(r, os.path.join(out, f"msci_{code}.json"))
+    # 5) Ken French: archivos internacionales (descubiertos desde la página de la biblioteca)
+    r = _get("https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html", tries=2)
+    if r is not None:
+        names = sorted(set(re.findall(r'ftp/([A-Za-z0-9_\-]+)_CSV\.zip', r.text)))
+        keep = [n for n in names if re.search(r"Japan|Europe|Asia|North_America|Developed|Global|Int|Country|UK|Germany|France", n)]
+        print("  french intl:", keep, flush=True)
+        for n in keep:
+            dest = os.path.join(out, "french", n + ".csv")
+            if os.path.exists(dest) and not FORCE:
+                continue
+            z = _get(f"https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/{n}_CSV.zip", tries=2)
+            if z is None:
+                continue
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            with zipfile.ZipFile(io.BytesIO(z.content)) as zz:
+                open(dest, "wb").write(zz.read(zz.namelist()[0]))
+
+
+def unrate_pit():
+    """Desempleo EE.UU. point-in-time: Philadelphia Fed Real-Time Data Set (vintages mensuales de RUC)."""
+    out = os.path.join(DATA, "pit")
+    base = "https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/real-time-data/data-files/xlsx/"
+    for fn in ("rucmvmd.xlsx", "rucqvmd.xlsx", "ruc_first_second_third.xlsx"):
+        r = _get(base + fn, tries=2, timeout=120)
+        if r is not None and r.content[:2] == b"PK":
+            _save(r, os.path.join(out, fn))
+
+
+def cedear():
+    """CEDEARs apalancados y base: historia diaria (yfinance .BA), subyacentes, y foto del libro (BYMA open data / data912)."""
+    import json
+    import warnings
+    import yfinance as yf
+    warnings.filterwarnings("ignore")
+    out = os.path.join(DATA, "cedear")
+    os.makedirs(out, exist_ok=True)
+    tick = ["SPXL.BA", "SPY.BA", "QQQ.BA", "TQQQ.BA", "GGAL.BA", "AAPL.BA", "SPXL", "SPY", "QQQ", "TQQQ", "GGAL", "AAPL", "ARS=X"]
+    d = yf.download(tick, period="max", auto_adjust=False, progress=False, threads=True)
+    d.to_parquet(os.path.join(out, "yf_daily.parquet"))
+    print("  yf daily", d.shape, flush=True)
+    try:
+        h = yf.download(["SPXL.BA", "SPY.BA", "SPXL", "SPY"], period="60d", interval="5m", auto_adjust=False, progress=False)
+        h.to_parquet(os.path.join(out, "yf_5m.parquet"))
+        print("  yf 5m", h.shape, flush=True)
+    except Exception as e:  # noqa: BLE001
+        print("  5m error", e)
+    for t in ("SPXL.BA", "SPY.BA"):
+        try:
+            info = yf.Ticker(t).info
+            json.dump({k: info.get(k) for k in ("bid", "ask", "bidSize", "askSize", "regularMarketPrice", "averageVolume",
+                                                 "averageVolume10days", "regularMarketVolume", "currency")},
+                      open(os.path.join(out, f"yf_info_{t}.json"), "w"))
+        except Exception as e:  # noqa: BLE001
+            print("  info error", t, e)
+    ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    body = {"excludeZeroPxAndQty": False, "T2": True, "T1": False, "T0": False, "Content-Type": "application/json"}
+    for name, url in {"byma_cedears": "https://open.bymadata.com.ar/vanoms-be-core/rest/api/bymadata/free/cedears",
+                      "byma_etf": "https://open.bymadata.com.ar/vanoms-be-core/rest/api/bymadata/free/etf"}.items():
+        try:
+            r = requests.post(url, json=body, headers={**BROWSER, "Content-Type": "application/json"}, timeout=60, verify=False)
+            print("  ", name, r.status_code, len(r.content), flush=True)
+            if r.status_code == 200:
+                open(os.path.join(out, f"{name}_{ts}.json"), "wb").write(r.content)
+        except Exception as e:  # noqa: BLE001
+            print("  ", name, "error", e)
+    for name, url in {"data912_cedears": "https://data912.com/live/arg_cedears",
+                      "data912_hist_SPXL": "https://data912.com/historical/cedears/SPXL"}.items():
+        r = _get(url, tries=2, timeout=60)
+        if r is not None:
+            _save(r, os.path.join(out, f"{name}_{ts}.json"))
+
+
+def probe():
+    for u in ("https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE", "https://alfred.stlouisfed.org/",
+              "https://sdmx.oecd.org/public/rest/dataflow/all", "https://www.ons.gov.uk/", "https://ec.europa.eu/eurostat/",
+              "https://app2.msci.com/", "https://open.bymadata.com.ar/", "https://data912.com/", "https://www.philadelphiafed.org/",
+              "https://api.bls.gov/publicAPI/v2/timeseries/data/LNS14000000", "https://www.e-stat.go.jp/", "https://api.statistiken.bundesbank.de/"):
+        try:
+            r = requests.get(u, headers=BROWSER, timeout=30, verify=False)
+            print("  probe", r.status_code, u, flush=True)
+        except Exception as e:  # noqa: BLE001
+            print("  probe ERR", u, str(e)[:100], flush=True)
+
+
+PARTS = {"french": french, "aqr": aqr, "fred": fred, "shiller": shiller, "prices": prices, "edgar": edgar, "splits": splits, "earnings1": earnings1, "earnings2": earnings2, "intl": intl, "unrate_pit": unrate_pit, "cedear": cedear, "probe": probe}
 
 if __name__ == "__main__":
     want = sys.argv[1].split(",") if len(sys.argv) > 1 else list(PARTS)
