@@ -241,3 +241,33 @@ Los datos se bajan con `.github/workflows/alpha_data.yml`. EDGAR se bajó en una
 - Concentrarse en un sector suma volatilidad y rotación (costos de 2-7% por año).
 - Lo que "le gana" al SPY se explica porque la lista de CEDEARs es la de hoy, o sea empresas que sobrevivieron y
   crecieron. Comprarlas todas en partes iguales rinde más que cualquier selección por momentum o sector.
+
+## Anexo: ¿cuándo sumar apalancamiento sobre SPY/QQQ ya en cartera? (pedido posterior)
+
+`alpha/exp_overlay.py` → `results/overlay/`.
+- **Base:** 1x siempre invertido.
+- **Overlay:** sube a 1,5x con SPXL o TQQQ (sintéticos antes de existir) cuando se cumple la condición.
+- Período 2000-2026, costos 1,14% por lado.
+
+**Retorno del mes siguiente según régimen (2000-2026):**
+- La única zona con retorno esperado negativo es *tendencia bajista + desempleo subiendo*: SPY −0,34%/mes,
+  QQQ −0,59%/mes.
+- La mejor para SPY es *caída ≥15% desde el máximo sin deterioro del empleo*: +1,58%/mes, Sharpe 1,33.
+- Para QQQ, la mejor es *volatilidad baja*: Sharpe 1,05 vs 0,11.
+
+**Overlay +0,5x:**
+
+| Condición | SPY: exceso 2000-26 / 10a / 5a | MDD (B&H −55%) | QQQ: exceso 2000-26 / 10a / 5a | MDD (B&H −83%) |
+|---|---|---|---|---|
+| Siempre 1,5x | +0,4 / +3,8 / +1,2 | −75% | −0,9 / +5,3 / −0,3 | −95% |
+| Salvo en zona de peligro (GT) | +1,7 / +1,1 / −2,1 | −58% | +1,3 / +3,2 / −3,4 | −91% |
+| Caída ≥15% sin recesión, 12 meses | **+2,0 / +3,4 / +1,8** | **−55%** | +0,1 / +2,3 / +1,3 | −91% |
+| Volatilidad baja | 0 / +0,1 / −0,1 | −58% | +1,2 / −0,2 / −0,5 | −85% |
+
+**Robustez de "caída sin recesión" en SPY:**
+- Umbral 10-25% y mantenimiento de 6-18 meses (12 variantes): las 12 positivas, mediana +1,1%/año, sin empeorar
+  el MDD.
+- Sin el filtro de empleo, la mediana queda en ~0.
+- En QQQ no funciona (mediana −0,3%).
+- Limitación: son ~6 episodios (1998, 2002-05, 2010-11, 2020, 2022-23), así que no es estadísticamente
+  concluyente.

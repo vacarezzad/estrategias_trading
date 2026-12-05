@@ -8,5 +8,7 @@
  "D_apalancado": 46,
  "E_grilla_gt": 256,
  "C_ml_precio_fund": 3,
- "sector_mom": 192
+ "sector_mom": 192,
+ "overlay": 32,
+ "overlay_dip": 48
 }
