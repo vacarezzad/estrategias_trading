@@ -140,7 +140,7 @@ def metrics(r: pd.Series, bench: pd.Series | None = None, rf: pd.Series | None =
     vol = r.std() * math.sqrt(ppy)
     rfx = rf.reindex(r.index).fillna(0) if rf is not None else 0.0
     ex = r - rfx
-    sharpe = ex.mean() / r.std() * math.sqrt(ppy) if r.std() > 0 else np.nan
+    sharpe = ex.mean() / ex.std() * math.sqrt(ppy) if ex.std() > 0 else np.nan
     dn = ex[ex < 0]
     sortino = ex.mean() * ppy / (math.sqrt((dn ** 2).sum() / len(ex)) * math.sqrt(ppy)) if len(dn) else np.nan
     dd = eq / eq.cummax() - 1
@@ -288,8 +288,12 @@ class BT:
     cost_drag: float        # costo anual medio
 
 
-def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, start=None, end=None,
-             cash_rate: pd.Series | None = None, lag: int = 1, keep_drift: bool = True, trim: float = 2.0) -> BT:
+DELIST_RETURN = -0.30  # retorno terminal si una serie deja de cotizar antes del final (Shumway 1997)
+
+
+def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost=COST, start=None, end=None,
+             cash_rate: pd.Series | None = None, lag: int = 1, keep_drift: bool = True, trim: float = 2.0,
+             delist_return: float = DELIST_RETURN, clip: tuple | None = None) -> BT:
     """Backtest de pesos objetivo por fecha de señal (cierre t). Ejecuta al cierre de t+lag días hábiles.
     Entre rebalanceos los pesos derivan con los precios. Lo no invertido rinde cash_rate (diaria) o 0.
     Costos: cost × Σ|w_nuevo − w_derivado| en cada ejecución (incluye la compra inicial).
@@ -302,9 +306,23 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, sta
         idx = idx[idx <= pd.Timestamp(end)]
     P = P.loc[idx]
     P = P.where(P > 0)
-    R = P.pct_change(fill_method=None).values
+    # retornos contra el último precio válido (un hueco no borra el movimiento ocurrido durante el hueco)
+    R = P.ffill().pct_change(fill_method=None).values
     R = np.where(np.isfinite(R), R, 0.0)
-    R = np.clip(R, -0.95, 3.0)  # protección contra errores de datos (splits mal ajustados)
+    if clip is not None:
+        R = np.clip(R, clip[0], clip[1])
+    # deslistado: si la serie termina antes del final del período, el día siguiente al último precio se aplica
+    # el retorno terminal y la posición pasa a liquidez
+    lastv = P.apply(lambda x: x.last_valid_index())
+    dead_at = {}
+    for j, d in enumerate(lastv.values):
+        if pd.notna(d):
+            k = P.index.get_loc(d)
+            if k < len(P) - 1:
+                dead_at.setdefault(k + 1, []).append(j)
+                R[k + 1, j] = delist_return
+    cvec = (cost.reindex(P.columns).fillna(COST).values if isinstance(cost, pd.Series)
+            else np.full(P.shape[1], float(cost)))
     pos = {d: i for i, d in enumerate(idx)}
     exec_w = {}
     for d, row in target.iterrows():
@@ -336,6 +354,10 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, sta
             tot = 1 + port
             w = w * (1 + rt) / tot
             cash = cash * (1 + cr[t]) / tot
+            if t in dead_at:
+                for j in dead_at[t]:
+                    cash += w[j]
+                    w[j] = 0.0
         if t in exec_w:
             tgt = exec_w[t]
             alive = ~np.isnan(Pv[t])
@@ -353,8 +375,9 @@ def backtest(target: pd.DataFrame, prices: pd.DataFrame, cost: float = COST, sta
                 elif tgt2.sum() > 0 and room > 0:
                     tgt2 = tgt2 * tgt.sum() / tgt2.sum()
                 tgt = tgt2
-            dw = np.abs(tgt - w).sum()
-            c = cost * dw
+            dwv = np.abs(tgt - w)
+            dw = dwv.sum()
+            c = float(cvec @ dwv)
             net[t] = (1 + net[t]) * (1 - c) - 1 if t > 0 else -c
             tot_turn += dw / 2
             tot_cost += c

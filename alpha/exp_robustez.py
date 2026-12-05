@@ -41,9 +41,13 @@ def exposure(off_sig, L, off):
     return E
 
 
-def memmel(r1, r2):
-    """Test de igualdad de Sharpe (Jobson-Korkie con corrección de Memmel 2003). Devuelve z y p (una cola, r1>r2)."""
+def memmel(r1, r2, rf=None):
+    """Test de igualdad de Sharpe (Jobson-Korkie con corrección de Memmel 2003) sobre retornos en exceso de la tasa
+    libre de riesgo. H0: SR1 = SR2; H1: SR1 > SR2. Devuelve z y p (una cola)."""
     a, b = r1.align(r2, join="inner")
+    if rf is not None:
+        f = rf.reindex(a.index).fillna(0)
+        a, b = a - f, b - f
     s1, s2 = a.mean() / a.std(), b.mean() / b.std()
     rho = np.corrcoef(a, b)[0, 1]
     T = len(a)
@@ -110,7 +114,7 @@ def main():
     for L, off in ((1.25, 0.5), (1.5, 0.5), (1.5, 0.25), (2.0, 0.5)):
         r = cache[(12, 10, L, off)]
         rm = (1 + r).resample("ME").prod() - 1
-        z, p = memmel(rm, mb)
+        z, p = memmel(rm, mb, (1 + rf).resample("ME").prod() - 1)
         bs = lib.block_bootstrap_excess(rm, mb, n_boot=3000, block=12)
         dsr = lib.deflated_sharpe(rm, lib.n_trials(), ppy=12)
         dsr_act = lib.deflated_sharpe(rm, lib.n_trials(), ppy=12, bench=mb, var_sr_annual=0.04)
