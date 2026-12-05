@@ -69,3 +69,10 @@ french ok Emerging_5_Factors
 french ok Emerging_MOM_Factor
 == shiller
 shiller ok http://www.econ.yale.edu/~shiller/data/ie_data.xls
+== aqr
+aqr ok qmj
+aqr ok bab
+aqr ok tsmom
+aqr ok vme
+aqr ok century
+aqr ok hml_devil
