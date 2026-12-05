@@ -13,5 +13,6 @@
  "overlay_dip": 48,
  "trades_lev": 27,
  "entradas": 72,
- "entradas_combo": 4
+ "entradas_combo": 4,
+ "revalidacion_expo": 4
 }
