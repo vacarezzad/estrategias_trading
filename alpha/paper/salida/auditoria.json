@@ -1,0 +1,118 @@
+{
+ "controles": [
+  {
+   "control": "cadena de hash: corridas.csv",
+   "ok": true,
+   "n": 1,
+   "detalle": "ok"
+  },
+  {
+   "control": "cadena de hash: macro.csv",
+   "ok": true,
+   "n": 46,
+   "detalle": "ok"
+  },
+  {
+   "control": "cadena de hash: mercado.csv",
+   "ok": true,
+   "n": 18,
+   "detalle": "ok"
+  },
+  {
+   "control": "cadena de hash: senales.csv",
+   "ok": true,
+   "n": 4,
+   "detalle": "ok"
+  },
+  {
+   "control": "cadena de hash: ejecuciones.csv",
+   "ok": true,
+   "n": 0,
+   "detalle": "ok"
+  },
+  {
+   "control": "cadena de hash: carteras.csv",
+   "ok": true,
+   "n": 0,
+   "detalle": "ok"
+  },
+  {
+   "control": "cadena de hash: incidentes.csv",
+   "ok": true,
+   "n": 1,
+   "detalle": "ok"
+  },
+  {
+   "control": "fase2_spec.py sin cambios (sha256 = SPEC_SHA256)",
+   "ok": true,
+   "n": 1,
+   "detalle": "a0f199b47164e3b772b3e3738cc7c8ab01257199ca6ce4f647b1174aa1cc29c0"
+  },
+  {
+   "control": "cada señal se calculó con la spec congelada",
+   "ok": true,
+   "n": 4,
+   "detalle": "0 distintas"
+  },
+  {
+   "control": "señales re-derivadas desde insumos congelados",
+   "ok": true,
+   "n": 4,
+   "detalle": ""
+  },
+  {
+   "control": "ejecuciones: punta registrada, cantidad disponible, rueda y costos",
+   "ok": true,
+   "n": 0,
+   "detalle": ""
+  },
+  {
+   "control": "carteras: estado y valuación reconstruidos desde ejecuciones y mercado",
+   "ok": true,
+   "n": 0,
+   "detalle": ""
+  },
+  {
+   "control": "sin duplicados en señales",
+   "ok": true,
+   "n": 4,
+   "detalle": ""
+  },
+  {
+   "control": "sin duplicados en fotos diarias",
+   "ok": true,
+   "n": 0,
+   "detalle": ""
+  },
+  {
+   "control": "sin duplicados en ejecuciones",
+   "ok": true,
+   "n": 0,
+   "detalle": ""
+  },
+  {
+   "control": "sin duplicados en corridas",
+   "ok": true,
+   "n": 1,
+   "detalle": ""
+  }
+ ],
+ "resumen": {
+  "corridas": 1,
+  "corridas_por_estado": {
+   "ok": 1
+  },
+  "dias_habiles_sin_corrida": [],
+  "senales_mensuales": [
+   "2026-11-30"
+  ],
+  "ejecuciones": 0,
+  "ejecuciones_incompletas": 0,
+  "incidentes_por_tipo": {
+   "inicio_tardio": 1
+  },
+  "primera_corrida": "2026-12-05T21:07:22-03:00",
+  "ultima_corrida": "2026-12-05T21:07:22-03:00"
+ },
+ "ok": true
+}

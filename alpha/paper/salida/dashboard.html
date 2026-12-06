@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang='es'><head><meta charset='utf-8'><title>Proyecto Alpha — Fase 3</title><style>.viz-root{color-scheme:light;--surface-1:#fff;--page:#f9f9f9;--text-primary:#191919;--text-secondary:#666;
+--grid:#e7e7e7;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text-primary);
+margin:0;padding:24px}.card{background:var(--surface-1);border:1px solid rgba(11,11,11,.1);border-radius:8px;padding:16px;
+margin-bottom:16px;overflow-x:auto}table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}th{color:var(--text-secondary);
+font-weight:600}td:first-child,th:first-child{text-align:left}.aviso{color:var(--text-secondary)}img{max-width:100%}</style></head><body class='viz-root'><h1>Proyecto Alpha — Fase 3: paper trading</h1><p class='aviso'>Todavía no hay ejecuciones: las carteras arrancan en la primera corrida con BYMA en rueda posterior a la primera señal. Las métricas aparecen desde ese día.</p><p>Corridas registradas: 1; última: 2026-12-05T21:07:22-03:00 (ok)</p><div class='card'><h2>Detalle</h2><pre style='white-space:pre-wrap;font-size:11px'>
+
+| Fin de mes | Registrada | Estrategia | Exposición | SPY | SPXL | Liquidez | Tendencia ok | Empleo ok | Peligro | Pánico | Caída desde máx. |
+|---|---|---|---:|---:|---:|---:|---|---|---|---|---:|
+| 2026-11-30 | 2026-12-05T21:07:22-03:00 | A GT-L 1,5x/0,5x | 1.50x | 75% | 25% | 0% | True | True | False | False | -4.2% |
+| 2026-11-30 | 2026-12-05T21:07:22-03:00 | B Pánico 1x/1,5x | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
+| 2026-11-30 | 2026-12-05T21:07:22-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
+| 2026-11-30 | 2026-12-05T21:07:22-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | True | True | False | False | -4.2% |
+
+## Último libro registrado (2026-12-05T21:07:22-03:00)
+
+| Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SPY | 21290.0 | 21340.0 | 7500.0 | 7500.0 | 0.23% | +0.19% | 387059.0 |
+| SPXL | 16400.0 | 16440.0 | 11.0 | 3004.0 | 0.24% | +0.32% | 26432.0 |
+| GGAL | 4792.5 | 4800.0 | 3720.0 | 6700.0 | 0.16% | n/d | 3240898.0 |
+
+CCL GGAL 1753.0153117706 · CCL SPY 1756.3448241698
+
+## Incidentes (últimos 15)
+
+| Hora | Tipo | Severidad | Detalle |
+|---|---|---|---|
+| 2026-12-05T21:07:22-03:00 | inicio_tardio | bajo | La señal de 2026-11-30 se registra el 2026-12-05 porque el sistema se activó después del día hábil t+1; su ejecución será en la primera rueda disponible |
+
+## Corridas (últimas 10)
+
+| Inicio | Evento | Rueda | BYMA abierto | CCL | Estado | Incidentes |
+|---|---|---|---|---:|---|---:|
+| 2026-12-05T21:07:22-03:00 | workflow_dispatch | False | False | 1753.0153117706 | ok | 1 |
+
+</pre></div></body></html>
