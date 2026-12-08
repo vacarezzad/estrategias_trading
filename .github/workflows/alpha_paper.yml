@@ -1,0 +1,77 @@
+name: Proyecto Alpha - paper trading prospectivo (fase 3, sin dinero real)
+
+# Simulación: registra mercado, señales y ejecuciones VIRTUALES. No envía órdenes, no conecta cuentas, no usa Supabase.
+# Los cron de GitHub solo corren desde la rama por defecto y pueden demorarse horas (el 7-dic-2026 se demoraron
+# 11,5 h y se perdió la rueda). Por eso hay 12 horarios entre las 15:00 y las 16:50 hora argentina (cierre de la rueda
+# de BYMA a las 17:00): la primera corrida en rueda de cada día ejecuta y valúa; las demás solo registran el mercado
+# (claves idempotentes: un intento de ejecución y una foto por cartera y día).
+on:
+  schedule:
+    - cron: "*/10 18-19 * * 1-5"   # 15:00, 15:10, ..., 16:50 hora argentina
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Prueba en carpeta temporal: no guarda nada en el repositorio"
+        type: boolean
+        default: false
+  push:
+    paths: ["alpha/paper/RUN"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alpha-paper
+  cancel-in-progress: false
+
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sincronizar con la última versión de la rama (evita correr sobre registros viejos)
+        run: git fetch origin "${GITHUB_REF_NAME}" && git reset --hard FETCH_HEAD && git log --oneline -1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --no-cache-dir pandas pyarrow requests yfinance matplotlib
+      - name: Modo prueba (registros en carpeta temporal)
+        if: env.PRUEBA == 'true'
+        run: |
+          echo "ALPHA_PAPER_DATOS=$RUNNER_TEMP/datos" >> "$GITHUB_ENV"
+          echo "ALPHA_PAPER_SALIDA=$RUNNER_TEMP/salida" >> "$GITHUB_ENV"
+      - name: Corrida (mercado, macro, señal, ejecución virtual, carteras)
+        id: corrida
+        run: python -u alpha/paper/registro.py || echo "fallo=1" >> "$GITHUB_OUTPUT"
+      - name: Tablero (derivado)
+        if: always()
+        run: python -u alpha/paper/dashboard.py || echo "tablero falló"
+      - name: Auditoría (reconstruye todo desde los registros)
+        id: auditoria
+        if: always()
+        run: python -u alpha/paper/auditar.py || echo "fallo=1" >> "$GITHUB_OUTPUT"
+      - name: Mostrar resultado de la prueba
+        if: always() && env.PRUEBA == 'true'
+        run: |
+          for f in "$RUNNER_TEMP"/datos/*.csv; do echo "== $f"; cut -c1-400 "$f" | head -30; done
+          cat "$RUNNER_TEMP"/salida/auditoria.md || true
+      - name: Guardar registros
+        if: always() && env.PRUEBA != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add alpha/paper/datos alpha/paper/salida
+          git diff --cached --quiet || git commit -m "alpha paper: corrida $(date -u +%FT%H%MZ) [skip ci]"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Marcar fallo (notifica por mail de GitHub)
+        if: steps.corrida.outputs.fallo == '1' || steps.auditoria.outputs.fallo == '1'
+        run: |
+          echo "La corrida o la auditoría reportaron un problema crítico: ver alpha/paper/datos/incidentes.csv"
+          exit 1

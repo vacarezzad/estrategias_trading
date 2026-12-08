@@ -1,0 +1,481 @@
+periodo,escenario,desempleo,benchmark,bloque,estrategia,t_obs,p_individual,p_romano_wolf,dif_cagr,p_rc_mejor,p_spa_mejor
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,12,"A GT-L 1,5x/0,5x",1.5425002805059786,0.0616,0.1014,0.019118719881264346,0.0524,0.0524
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,12,"B Pánico 1x/1,5x",0.3907722768964927,0.3518,0.3518,0.003251716853219788,0.0524,0.0524
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,12,B2 Pánico con salida por peligro,1.7003847582301292,0.045,0.0906,0.009073605469083645,0.0524,0.0524
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,12,C Combinado (exploratoria),2.0150507922396015,0.0234,0.0524,0.01936930047884089,0.0524,0.0524
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,24,"A GT-L 1,5x/0,5x",2.020020481954308,0.0228,0.0476,0.019118719881264346,0.0232,0.0232
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,24,"B Pánico 1x/1,5x",0.36373291283868314,0.3864,0.3864,0.003251716853219788,0.0232,0.0232
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,24,B2 Pánico con salida por peligro,1.6436966659100147,0.0534,0.0548,0.009073605469083645,0.0232,0.0232
+P1 1955-1992 CRSP (3x sintético),base,revisado,B&H,24,C Combinado (exploratoria),2.4234059052131474,0.009,0.0232,0.01936930047884089,0.0232,0.0232
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",0.8706786513152501,0.1912,0.3604,0.008909952012950084,0.205,0.205
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,12,"B Pánico 1x/1,5x",0.08298750052379208,0.4802,0.4802,0.0006316743103689237,0.205,0.205
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.3347943135557996,0.0844,0.2088,0.006802585439041442,0.205,0.205
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,12,C Combinado (exploratoria),1.3891240758622907,0.0898,0.205,0.012788050621345581,0.205,0.205
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",0.992586913770153,0.1616,0.3138,0.008909952012950084,0.1564,0.1564
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,24,"B Pánico 1x/1,5x",0.07765807013035962,0.4994,0.4994,0.0006316743103689237,0.1564,0.1564
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,24,B2 Pánico con salida por peligro,1.299068272652487,0.1052,0.2288,0.006802585439041442,0.1564,0.1564
+P1 1955-1992 CRSP (3x sintético),base,revisado,Exposición constante,24,C Combinado (exploratoria),1.5656665199178506,0.0632,0.1564,0.012788050621345581,0.1564,0.1564
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",1.13060398203323,0.1382,0.2512,0.011081613461403794,0.127,0.127
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",0.03276078692720617,0.4972,0.4972,0.0002479815372287142,0.127,0.127
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,1.3808923647142928,0.0768,0.1934,0.0070155751570064595,0.127,0.127
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,12,C Combinado (exploratoria),1.6595412262677443,0.0556,0.127,0.014658555563120679,0.127,0.127
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",1.3432945270775023,0.0988,0.2142,0.011081613461403794,0.082,0.082
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",0.0307931560772413,0.5156,0.5156,0.0002479815372287142,0.082,0.082
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,1.3396940924962446,0.0986,0.2142,0.0070155751570064595,0.082,0.082
+P1 1955-1992 CRSP (3x sintético),base,revisado,Beta equivalente,24,C Combinado (exploratoria),1.9033983239109546,0.0312,0.082,0.014658555563120679,0.082,0.082
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",0.9544119295929977,0.1708,0.3212,0.00957727307863565,0.192,0.192
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",-0.036387774623041665,0.5252,0.5252,-0.00027441012911788576,0.192,0.192
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.2908306339822344,0.0902,0.2254,0.006606889059288745,0.192,0.192
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,12,C Combinado (exploratoria),1.429972353848187,0.0808,0.192,0.013051922592935084,0.192,0.192
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",1.100839091088011,0.1382,0.266,0.00957727307863565,0.1468,0.1468
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",-0.03446835478060943,0.5364,0.5364,-0.00027441012911788576,0.1468,0.1468
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.2604874343431556,0.1114,0.2424,0.006606889059288745,0.1468,0.1468
+P1 1955-1992 CRSP (3x sintético),base,revisado,Vol. equivalente,24,C Combinado (exploratoria),1.6151091930958963,0.0578,0.1468,0.013051922592935084,0.1468,0.1468
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,12,"A GT-L 1,5x/0,5x",2.740620916997129,0.0024,0.0122,0.04847936496205918,0.0066,0.0066
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,12,"B Pánico 1x/1,5x",1.531104683725351,0.0714,0.0714,0.012662674096760806,0.0066,0.0066
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,12,B2 Pánico con salida por peligro,1.7281416629868858,0.0524,0.063,0.012967414502166985,0.0066,0.0066
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,12,C Combinado (exploratoria),3.1288341128752153,0.0014,0.0066,0.04997620515590495,0.0066,0.0066
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,24,"A GT-L 1,5x/0,5x",2.83015497126832,0.0,0.0072,0.04847936496205918,0.0026,0.0026
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,24,"B Pánico 1x/1,5x",1.663402234283931,0.058,0.058,0.012662674096760806,0.0026,0.0026
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,24,B2 Pánico con salida por peligro,1.7892558704918549,0.0456,0.0532,0.012967414502166985,0.0026,0.0026
+P2 1993-2008 SPY real (3x sintético),base,revisado,B&H,24,C Combinado (exploratoria),3.1849551481304523,0.0,0.0026,0.04997620515590495,0.0026,0.0026
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",2.1769258460780185,0.02,0.0368,0.054724341263174825,0.0292,0.0292
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.6883812486890288,0.0478,0.0478,0.015427467137195228,0.0292,0.0292
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.7934396344508183,0.0396,0.0468,0.01552095968369982,0.0292,0.0292
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,12,C Combinado (exploratoria),2.353522155248609,0.0152,0.0292,0.05474284931858797,0.0292,0.0292
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",2.130870307749051,0.0142,0.0214,0.054724341263174825,0.0188,0.0188
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.60194206012092,0.0424,0.0428,0.015427467137195228,0.0188,0.0188
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,24,B2 Pánico con salida por peligro,1.6771175055146839,0.0374,0.0428,0.01552095968369982,0.0188,0.0188
+P2 1993-2008 SPY real (3x sintético),base,revisado,Exposición constante,24,C Combinado (exploratoria),2.225593008201479,0.01,0.0188,0.05474284931858797,0.0188,0.0188
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.7406775085014137,0.0034,0.0114,0.04918301972753247,0.0048,0.0048
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.7945315289075983,0.0436,0.0436,0.014385934001369227,0.0048,0.0048
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,1.9486717122420159,0.0308,0.0388,0.014436724934181022,0.0048,0.0048
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,12,C Combinado (exploratoria),3.2115479798268467,0.0008,0.0048,0.050624710273081464,0.0048,0.0048
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.8417790652537316,0.0004,0.0028,0.04918301972753247,0.0004,0.0004
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",1.8222593520896793,0.0296,0.0296,0.014385934001369227,0.0004,0.0004
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,1.92873936757192,0.0262,0.0296,0.014436724934181022,0.0004,0.0004
+P2 1993-2008 SPY real (3x sintético),base,revisado,Beta equivalente,24,C Combinado (exploratoria),3.277218298936023,0.0,0.0004,0.050624710273081464,0.0004,0.0004
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",2.5664451402597313,0.0084,0.0182,0.051422182286135376,0.0104,0.0104
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.774641842237415,0.0434,0.0434,0.014723197139075772,0.0104,0.0104
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.922848391671511,0.0314,0.0378,0.01473515028356176,0.0104,0.0104
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,12,C Combinado (exploratoria),2.8664856633297906,0.0038,0.0104,0.051738263251626115,0.0104,0.0104
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",2.620775760393474,0.0028,0.0064,0.051422182286135376,0.0034,0.0034
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.7591001346351727,0.0328,0.0328,0.014723197139075772,0.0034,0.0034
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.8708234973828888,0.0258,0.0306,0.01473515028356176,0.0034,0.0034
+P2 1993-2008 SPY real (3x sintético),base,revisado,Vol. equivalente,24,C Combinado (exploratoria),2.833305466435539,0.0012,0.0034,0.051738263251626115,0.0034,0.0034
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,12,"A GT-L 1,5x/0,5x",1.5499796345197188,0.057,0.061,0.026080304762473583,0.0538,0.0538
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,12,"B Pánico 1x/1,5x",2.1067906691263483,0.029,0.0538,0.02645391993862578,0.0538,0.0538
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,12,B2 Pánico con salida por peligro,1.9547873139222922,0.0364,0.061,0.01997056195962732,0.0538,0.0538
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,12,C Combinado (exploratoria),1.8740451224211558,0.0298,0.061,0.028852440959756143,0.0538,0.0538
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,24,"A GT-L 1,5x/0,5x",1.7627274601870007,0.0298,0.0396,0.026080304762473583,0.0384,0.0384
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,24,"B Pánico 1x/1,5x",2.200249446538989,0.022,0.0384,0.02645391993862578,0.0384,0.0384
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,24,B2 Pánico con salida por peligro,2.0759222779202444,0.028,0.0396,0.01997056195962732,0.0384,0.0384
+P3 2008-2026 SPY + SPXL reales,base,revisado,B&H,24,C Combinado (exploratoria),2.208033736459682,0.014,0.0384,0.028852440959756143,0.0384,0.0384
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",-0.8034955668977803,0.7936,0.7936,-0.010867807708054844,0.2664,0.2664
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.1867314619148597,0.1178,0.2664,0.013981863111525383,0.2664,0.2664
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,12,B2 Pánico con salida por peligro,0.8271246947001076,0.1998,0.3702,0.00791478347647634,0.2664,0.2664
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,12,C Combinado (exploratoria),-0.027149109548186074,0.5102,0.6348,-0.00037414757054921033,0.2664,0.2664
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",-0.8732243741506936,0.826,0.826,-0.010867807708054844,0.2378,0.2378
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.2415550428857591,0.114,0.2378,0.013981863111525383,0.2378,0.2378
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,24,B2 Pánico con salida por peligro,0.8908914886573881,0.186,0.3598,0.00791478347647634,0.2378,0.2378
+P3 2008-2026 SPY + SPXL reales,base,revisado,Exposición constante,24,C Combinado (exploratoria),-0.033285379839232916,0.5132,0.6782,-0.00037414757054921033,0.2378,0.2378
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",0.4304231906472816,0.3286,0.3286,0.005719087104471887,0.2442,0.2442
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.2626602945669518,0.1084,0.2442,0.014866620589971014,0.2442,0.2442
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,0.9632403376195697,0.166,0.3064,0.00918409231903583,0.2442,0.2442
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,12,C Combinado (exploratoria),0.9882096001091913,0.1632,0.3064,0.013222891690587213,0.2442,0.2442
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",0.4643842410384145,0.3162,0.3162,0.005719087104471887,0.2148,0.2148
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",1.3186023529795126,0.1024,0.2148,0.014866620589971014,0.2148,0.2148
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,1.0326955866786833,0.1566,0.2842,0.00918409231903583,0.2148,0.2148
+P3 2008-2026 SPY + SPXL reales,base,revisado,Beta equivalente,24,C Combinado (exploratoria),1.1770134337508136,0.1092,0.245,0.013222891690587213,0.2148,0.2148
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",-0.007636364083948357,0.498,0.498,-9.898612967695897e-05,0.2916,0.2916
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.103330391701584,0.1304,0.2916,0.01302158034505907,0.2916,0.2916
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,0.771387000943004,0.2118,0.391,0.0073979649657121005,0.2916,0.2916
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,12,C Combinado (exploratoria),0.4859240158538367,0.3062,0.424,0.006456790409053115,0.2916,0.2916
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",-0.008188178206214392,0.5208,0.5208,-9.898612967695897e-05,0.2728,0.2728
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.1569256019584717,0.1286,0.2728,0.01302158034505907,0.2728,0.2728
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,0.8325943121791459,0.2016,0.3948,0.0073979649657121005,0.2728,0.2728
+P3 2008-2026 SPY + SPXL reales,base,revisado,Vol. equivalente,24,C Combinado (exploratoria),0.586258555869641,0.256,0.3984,0.006456790409053115,0.2728,0.2728
+P23 1993-2026 SPY real,base,revisado,B&H,12,"A GT-L 1,5x/0,5x",2.859423934649924,0.0018,0.008,0.03680597714929501,0.002,0.002
+P23 1993-2026 SPY real,base,revisado,B&H,12,"B Pánico 1x/1,5x",2.568517766066098,0.0108,0.0146,0.019811887187579202,0.002,0.002
+P23 1993-2026 SPY real,base,revisado,B&H,12,B2 Pánico con salida por peligro,2.5781301773179854,0.01,0.0146,0.01660585559661043,0.002,0.002
+P23 1993-2026 SPY real,base,revisado,B&H,12,C Combinado (exploratoria),3.318897255674315,0.0006,0.002,0.03897183950290639,0.002,0.002
+P23 1993-2026 SPY real,base,revisado,B&H,24,"A GT-L 1,5x/0,5x",3.022231621649214,0.0018,0.0062,0.03680597714929501,0.0008,0.0008
+P23 1993-2026 SPY real,base,revisado,B&H,24,"B Pánico 1x/1,5x",2.6702093845248096,0.0078,0.01,0.019811887187579202,0.0008,0.0008
+P23 1993-2026 SPY real,base,revisado,B&H,24,B2 Pánico con salida por peligro,2.696874927649132,0.0078,0.01,0.01660585559661043,0.0008,0.0008
+P23 1993-2026 SPY real,base,revisado,B&H,24,C Combinado (exploratoria),3.604969082657207,0.0002,0.0008,0.03897183950290639,0.0008,0.0008
+P23 1993-2026 SPY real,base,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",1.3576755546057433,0.0998,0.0998,0.024175985409842893,0.0796,0.0796
+P23 1993-2026 SPY real,base,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.9283207434707048,0.0302,0.0796,0.014650013060626188,0.0796,0.0796
+P23 1993-2026 SPY real,base,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.7678395588305351,0.0416,0.093,0.01170563675827574,0.0796,0.0796
+P23 1993-2026 SPY real,base,revisado,Exposición constante,12,C Combinado (exploratoria),1.7752767787136223,0.051,0.093,0.02885557785508186,0.0796,0.0796
+P23 1993-2026 SPY real,base,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",1.3181914718005765,0.1016,0.1016,0.024175985409842893,0.0714,0.0714
+P23 1993-2026 SPY real,base,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.9836341914879052,0.0288,0.0714,0.014650013060626188,0.0714,0.0714
+P23 1993-2026 SPY real,base,revisado,Exposición constante,24,B2 Pánico con salida por peligro,1.813701175109303,0.0352,0.0812,0.01170563675827574,0.0714,0.0714
+P23 1993-2026 SPY real,base,revisado,Exposición constante,24,C Combinado (exploratoria),1.760652494133026,0.053,0.0812,0.02885557785508186,0.0714,0.0714
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.3416128780898715,0.0166,0.0334,0.03165449318320124,0.0102,0.0102
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",2.1341076959564496,0.0184,0.0334,0.015697920365989715,0.0102,0.0102
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,2.0558908323925267,0.0242,0.0334,0.012883093396534262,0.0102,0.0102
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,12,C Combinado (exploratoria),2.890624707351762,0.004,0.0102,0.03579259686622671,0.0102,0.0102
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.385781726502213,0.0126,0.0276,0.03165449318320124,0.0066,0.0066
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",2.212345106160688,0.0178,0.0276,0.015697920365989715,0.0066,0.0066
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,2.1348721366284154,0.0184,0.0276,0.012883093396534262,0.0066,0.0066
+P23 1993-2026 SPY real,base,revisado,Beta equivalente,24,C Combinado (exploratoria),3.0464716119722377,0.002,0.0066,0.03579259686622671,0.0066,0.0066
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",1.9206293063788311,0.0396,0.068,0.028517722754202834,0.0364,0.0364
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",2.001471015470782,0.0262,0.0656,0.01500880431459839,0.0364,0.0364
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.8995187718162967,0.0326,0.068,0.012231190867961539,0.0364,0.0364
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,12,C Combinado (exploratoria),2.333507945149237,0.018,0.0364,0.03239199523031644,0.0364,0.0364
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",1.9101391753816022,0.038,0.0576,0.028517722754202834,0.0326,0.0326
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",2.0647658574227847,0.0244,0.0554,0.01500880431459839,0.0326,0.0326
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.9598332870214128,0.0258,0.0576,0.012231190867961539,0.0326,0.0326
+P23 1993-2026 SPY real,base,revisado,Vol. equivalente,24,C Combinado (exploratoria),2.377193635043399,0.0144,0.0326,0.03239199523031644,0.0326,0.0326
+SIM 1955-2026 encadenada,base,revisado,B&H,12,"A GT-L 1,5x/0,5x",3.0548430883679307,0.001,0.0044,0.027457184270078816,0.0008,0.0008
+SIM 1955-2026 encadenada,base,revisado,B&H,12,"B Pánico 1x/1,5x",1.9044224209405558,0.0264,0.0264,0.011020150326378708,0.0008,0.0008
+SIM 1955-2026 encadenada,base,revisado,B&H,12,B2 Pánico con salida por peligro,3.026991271883481,0.0034,0.0044,0.012606007891196924,0.0008,0.0008
+SIM 1955-2026 encadenada,base,revisado,B&H,12,C Combinado (exploratoria),3.762945597074787,0.0,0.0008,0.028571461145277866,0.0008,0.0008
+SIM 1955-2026 encadenada,base,revisado,B&H,24,"A GT-L 1,5x/0,5x",3.539605513969783,0.0,0.0008,0.027457184270078816,0.0002,0.0002
+SIM 1955-2026 encadenada,base,revisado,B&H,24,"B Pánico 1x/1,5x",1.8240997374826686,0.029,0.029,0.011020150326378708,0.0002,0.0002
+SIM 1955-2026 encadenada,base,revisado,B&H,24,B2 Pánico con salida por peligro,3.0265725079451165,0.0026,0.0026,0.012606007891196924,0.0002,0.0002
+SIM 1955-2026 encadenada,base,revisado,B&H,24,C Combinado (exploratoria),4.189860215205326,0.0,0.0002,0.028571461145277866,0.0002,0.0002
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",1.6110663134868874,0.0612,0.108,0.0160786493543148,0.036,0.036
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.3597832434683235,0.0828,0.108,0.007292777464800837,0.036,0.036
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,12,B2 Pánico con salida por peligro,2.260592009329423,0.0146,0.037,0.009194827500505598,0.036,0.036
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,12,C Combinado (exploratoria),2.2974007825893494,0.0126,0.036,0.020399214923003228,0.036,0.036
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",1.6249621763896205,0.063,0.107,0.0160786493543148,0.0338,0.0338
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.3151492161847678,0.0906,0.107,0.007292777464800837,0.0338,0.0338
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,24,B2 Pánico con salida por peligro,2.278286856540125,0.013,0.0348,0.009194827500505598,0.0338,0.0338
+SIM 1955-2026 encadenada,base,revisado,Exposición constante,24,C Combinado (exploratoria),2.354902749189517,0.0162,0.0338,0.020399214923003228,0.0338,0.0338
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.488414773203879,0.0104,0.0214,0.021282752504173885,0.0022,0.0022
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.3870446689155367,0.0772,0.0772,0.007432866149729822,0.0022,0.0022
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,2.397228524219027,0.0112,0.0214,0.00961210375130106,0.0022,0.0022
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,12,C Combinado (exploratoria),3.247821945889077,0.0004,0.0022,0.024869186160835,0.0022,0.0022
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.6674705371832985,0.0072,0.0138,0.021282752504173885,0.002,0.002
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",1.3401361356341381,0.085,0.085,0.007432866149729822,0.002,0.002
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,2.4103350123997074,0.0096,0.0138,0.00961210375130106,0.002,0.002
+SIM 1955-2026 encadenada,base,revisado,Beta equivalente,24,C Combinado (exploratoria),3.4709364693059466,0.0004,0.002,0.024869186160835,0.002,0.002
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",2.091878143425671,0.0256,0.045,0.018836612295296096,0.014,0.014
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.2658644175092493,0.0994,0.0994,0.006823978919240137,0.014,0.014
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,2.216312101223563,0.0156,0.041,0.009063909743485699,0.014,0.014
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,12,C Combinado (exploratoria),2.7050392556966116,0.0048,0.014,0.02224583088139198,0.014,0.014
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",2.168322915172889,0.022,0.0358,0.018836612295296096,0.0136,0.0136
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.228953536409446,0.1068,0.1068,0.006823978919240137,0.0136,0.0136
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,2.2354144440644066,0.0136,0.0358,0.009063909743485699,0.0136,0.0136
+SIM 1955-2026 encadenada,base,revisado,Vol. equivalente,24,C Combinado (exploratoria),2.8126095433412677,0.0062,0.0136,0.02224583088139198,0.0136,0.0136
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,12,"A GT-L 1,5x/0,5x",0.9859485936496504,0.173,0.2948,0.012375730298795684,0.1966,0.1966
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,12,"B Pánico 1x/1,5x",0.11541717764780525,0.4826,0.4826,0.0009608842913393367,0.1966,0.1966
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,12,B2 Pánico con salida por peligro,1.3518882391646028,0.0836,0.1966,0.00696719825321801,0.1966,0.1966
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,12,C Combinado (exploratoria),1.3181285237797618,0.0966,0.1966,0.01278095485254127,0.1966,0.1966
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,24,"A GT-L 1,5x/0,5x",1.2746651621801321,0.1024,0.1898,0.012375730298795684,0.1254,0.1254
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,24,"B Pánico 1x/1,5x",0.10707212133509712,0.5024,0.5024,0.0009608842913393367,0.1254,0.1254
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,24,B2 Pánico con salida por peligro,1.3330248052124507,0.0932,0.1898,0.00696719825321801,0.1254,0.1254
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,B&H,24,C Combinado (exploratoria),1.5889477620896013,0.0536,0.1254,0.01278095485254127,0.1254,0.1254
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",0.5601087632556248,0.274,0.5314,0.005800548961823804,0.2954,0.2954
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,12,"B Pánico 1x/1,5x",-0.09139419419864116,0.5558,0.5558,-0.0006918458766405067,0.2954,0.2954
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.1408037359118406,0.1162,0.2954,0.00553582652082274,0.2954,0.2954
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,12,C Combinado (exploratoria),0.9351762392646515,0.1768,0.3576,0.008587112746688552,0.2954,0.2954
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",0.6327755656147241,0.2524,0.5132,0.005800548961823804,0.3064,0.3064
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,24,"B Pánico 1x/1,5x",-0.08527975241297134,0.5686,0.5686,-0.0006918458766405067,0.3064,0.3064
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,24,B2 Pánico con salida por peligro,1.1368814097016697,0.1344,0.3064,0.00553582652082274,0.3064,0.3064
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Exposición constante,24,C Combinado (exploratoria),1.0595245315783572,0.1448,0.3166,0.008587112746688552,0.3064,0.3064
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",0.7277229490253632,0.2278,0.4324,0.007238949129238836,0.2808,0.2808
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",-0.1247143119512132,0.5688,0.5688,-0.0009379115070644595,0.2808,0.2808
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,1.1699350116703557,0.1106,0.2808,0.0056638236082169335,0.2808,0.2808
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,12,C Combinado (exploratoria),1.1073077334002894,0.1358,0.2858,0.009793100838813684,0.2808,0.2808
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",0.8549018762371765,0.1902,0.383,0.007238949129238836,0.2458,0.2458
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",-0.11690885538447025,0.5774,0.5774,-0.0009379115070644595,0.2458,0.2458
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,1.1620206961400665,0.1302,0.2828,0.0056638236082169335,0.2458,0.2458
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Beta equivalente,24,C Combinado (exploratoria),1.2771487324842932,0.0998,0.2458,0.009793100838813684,0.2458,0.2458
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",0.6129731330257869,0.2572,0.494,0.006233525222371306,0.3084,0.3084
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",-0.17104714953638017,0.5856,0.5856,-0.0012799175628392945,0.3084,0.3084
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.106476436184181,0.122,0.3084,0.005393572579941441,0.3084,0.3084
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,12,C Combinado (exploratoria),0.9577214365714649,0.1704,0.3474,0.008733365559731254,0.3084,0.3084
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",0.699966437201371,0.2324,0.469,0.006233525222371306,0.32,0.32
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",-0.16166971550035544,0.5902,0.5902,-0.0012799175628392945,0.32,0.32
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.1073442876215038,0.14,0.32,0.005393572579941441,0.32,0.32
+P1 1955-1992 CRSP (3x sintético),conservador,revisado,Vol. equivalente,24,C Combinado (exploratoria),1.0871240621758784,0.1376,0.32,0.008733365559731254,0.32,0.32
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,12,"A GT-L 1,5x/0,5x",2.4629776788816997,0.0052,0.0236,0.04397018251604701,0.011,0.011
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,12,"B Pánico 1x/1,5x",1.2970686619793645,0.1028,0.1028,0.010252967159970927,0.011,0.011
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,12,B2 Pánico con salida por peligro,1.521586810407956,0.0738,0.0876,0.010669749173370269,0.011,0.011
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,12,C Combinado (exploratoria),2.8363518903545444,0.0034,0.011,0.045155947212127234,0.011,0.011
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,24,"A GT-L 1,5x/0,5x",2.5552221729630595,0.001,0.0152,0.04397018251604701,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,24,"B Pánico 1x/1,5x",1.4548005642000772,0.0808,0.0808,0.010252967159970927,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,24,B2 Pánico con salida por peligro,1.6079221365909937,0.0626,0.0728,0.010669749173370269,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,B&H,24,C Combinado (exploratoria),2.8863001098928462,0.0002,0.0068,0.045155947212127234,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",2.1018927203318376,0.0226,0.0424,0.05304709927774942,0.034,0.034
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.6062177899581789,0.0574,0.0574,0.01444509731686261,0.034,0.034
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.7149079624128785,0.0464,0.0558,0.014552581998229952,0.034,0.034
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,12,C Combinado (exploratoria),2.241837588212516,0.0176,0.034,0.05220300085971341,0.034,0.034
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",2.066664506701432,0.017,0.0282,0.05304709927774942,0.025,0.025
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.5391586263320105,0.051,0.051,0.01444509731686261,0.025,0.025
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,24,B2 Pánico con salida por peligro,1.612000238853595,0.0434,0.0492,0.014552581998229952,0.025,0.025
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Exposición constante,24,C Combinado (exploratoria),2.1234719340356096,0.0136,0.025,0.05220300085971341,0.025,0.025
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.4898413222065567,0.005,0.0192,0.045061558755299824,0.0076,0.0076
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.6606124104548412,0.0536,0.0536,0.012876395068034396,0.0076,0.0076
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,1.8270271469609691,0.0372,0.0484,0.01291962746471742,0.0076,0.0076
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,12,C Combinado (exploratoria),2.922892874065009,0.002,0.0076,0.04588604834163612,0.0076,0.0076
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.595269423385474,0.001,0.006,0.045061558755299824,0.0016,0.0016
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",1.7240308448538013,0.0392,0.0392,0.012876395068034396,0.0016,0.0016
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,1.8327538053503143,0.0312,0.0378,0.01291962746471742,0.0016,0.0016
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Beta equivalente,24,C Combinado (exploratoria),2.9808356200641155,0.0,0.0016,0.04588604834163612,0.0016,0.0016
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",2.401253404017162,0.0094,0.0238,0.04841829993212854,0.0174,0.0174
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.659241835186984,0.0526,0.0526,0.013387217136022977,0.0174,0.0174
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.814054059061794,0.039,0.049,0.0133746123670766,0.0174,0.0174
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,12,C Combinado (exploratoria),2.655753310562149,0.0074,0.0174,0.04784934621512171,0.0174,0.0174
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",2.4663597143372895,0.005,0.01,0.04841829993212854,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.6734976152306993,0.0406,0.0406,0.013387217136022977,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.7832250690756715,0.0316,0.0394,0.0133746123670766,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),conservador,revisado,Vol. equivalente,24,C Combinado (exploratoria),2.628366956973096,0.0024,0.0068,0.04784934621512171,0.0068,0.0068
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,12,"A GT-L 1,5x/0,5x",1.0731508928595948,0.1404,0.1404,0.018505922099402383,0.0798,0.0798
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,12,"B Pánico 1x/1,5x",1.92444166334492,0.0396,0.0798,0.022929325825873592,0.0798,0.0798
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,12,B2 Pánico con salida por peligro,1.6385137492692985,0.0636,0.1132,0.015317909226035153,0.0798,0.0798
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,12,C Combinado (exploratoria),1.333943626208021,0.0952,0.1334,0.020334936368175294,0.0798,0.0798
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,24,"A GT-L 1,5x/0,5x",1.2008859264412421,0.1112,0.1112,0.018505922099402383,0.0592,0.0592
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,24,"B Pánico 1x/1,5x",2.032363866619153,0.031,0.0592,0.022929325825873592,0.0592,0.0592
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,24,B2 Pánico con salida por peligro,1.771030646897356,0.0518,0.0878,0.015317909226035153,0.0592,0.0592
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,B&H,24,C Combinado (exploratoria),1.5667275503289402,0.0586,0.0878,0.020334936368175294,0.0592,0.0592
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",-0.9427225825909804,0.8314,0.8314,-0.013396481400914872,0.2982,0.2982
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.0989481012743385,0.1316,0.2982,0.012294136107748654,0.2982,0.2982
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,12,B2 Pánico con salida por peligro,0.5719263214080244,0.2756,0.4778,0.005039687878946486,0.2982,0.2982
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,12,C Combinado (exploratoria),-0.34501855962478817,0.6344,0.7436,-0.00479506222462156,0.2982,0.2982
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",-1.0096086513390137,0.857,0.857,-0.013396481400914872,0.2752,0.2752
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.163599196725139,0.1258,0.2752,0.012294136107748654,0.2752,0.2752
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,24,B2 Pánico con salida por peligro,0.6311262836646305,0.2596,0.486,0.005039687878946486,0.2752,0.2752
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Exposición constante,24,C Combinado (exploratoria),-0.4203504359228801,0.6836,0.8062,-0.00479506222462156,0.2752,0.2752
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",0.0775495844304778,0.4744,0.4744,0.0010765473096780998,0.2776,0.2776
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.1680737760442403,0.1192,0.2776,0.013049266775799984,0.2776,0.2776
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,0.6990904762596609,0.2338,0.4266,0.006120377741999805,0.2776,0.2776
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,12,C Combinado (exploratoria),0.5230137703792089,0.301,0.4266,0.006983654667292782,0.2776,0.2776
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",0.08224327994560457,0.4808,0.4808,0.0010765473096780998,0.253,0.253
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",1.2343211834506034,0.1172,0.253,0.013049266775799984,0.253,0.253
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,0.7671676373103826,0.217,0.418,0.006120377741999805,0.253,0.253
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Beta equivalente,24,C Combinado (exploratoria),0.6193902518448973,0.2562,0.418,0.006983654667292782,0.253,0.253
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",-0.29461371698499994,0.6186,0.6186,-0.004007944354745163,0.3258,0.3258
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.020802906078031,0.1464,0.3258,0.011450881543782598,0.3258,0.3258
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,0.5145661596878496,0.2934,0.5138,0.004552138205823564,0.3258,0.3258
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,12,C Combinado (exploratoria),0.0815066578139714,0.4662,0.5892,0.0010868953580953633,0.3258,0.3258
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",-0.31081155478280176,0.6432,0.6432,-0.004007944354745163,0.3096,0.3096
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.0836304819755294,0.1428,0.3096,0.011450881543782598,0.3096,0.3096
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,0.5693781157204758,0.2836,0.5236,0.004552138205823564,0.3096,0.3096
+P3 2008-2026 SPY + SPXL reales,conservador,revisado,Vol. equivalente,24,C Combinado (exploratoria),0.09774048414437621,0.4604,0.614,0.0010868953580953633,0.3096,0.3096
+P23 1993-2026 SPY real,conservador,revisado,B&H,12,"A GT-L 1,5x/0,5x",2.3409801461472286,0.0102,0.0346,0.03068735625065888,0.0146,0.0146
+P23 1993-2026 SPY real,conservador,revisado,B&H,12,"B Pánico 1x/1,5x",2.2954811039715826,0.0188,0.0346,0.01682461093955312,0.0146,0.0146
+P23 1993-2026 SPY real,conservador,revisado,B&H,12,B2 Pánico con salida por peligro,2.2091853495192937,0.0244,0.0346,0.013086662499707025,0.0146,0.0146
+P23 1993-2026 SPY real,conservador,revisado,B&H,12,C Combinado (exploratoria),2.7468358811397646,0.0038,0.0146,0.03221106049573241,0.0146,0.0146
+P23 1993-2026 SPY real,conservador,revisado,B&H,24,"A GT-L 1,5x/0,5x",2.4626404322784365,0.0066,0.0252,0.03068735625065888,0.0074,0.0074
+P23 1993-2026 SPY real,conservador,revisado,B&H,24,"B Pánico 1x/1,5x",2.427115149912527,0.0154,0.0252,0.01682461093955312,0.0074,0.0074
+P23 1993-2026 SPY real,conservador,revisado,B&H,24,B2 Pánico con salida por peligro,2.359747227380731,0.0162,0.0252,0.013086662499707025,0.0074,0.0074
+P23 1993-2026 SPY real,conservador,revisado,B&H,24,C Combinado (exploratoria),2.966226208779641,0.0012,0.0074,0.03221106049573241,0.0074,0.0074
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",1.2154713529174435,0.1186,0.1318,0.02196695170912011,0.0972,0.0972
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.8132773851229904,0.0392,0.0972,0.013303488582887546,0.0972,0.0972
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.5401608019481337,0.0658,0.1318,0.009745277394020757,0.0972,0.0972
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,12,C Combinado (exploratoria),1.540447362699795,0.0732,0.1318,0.02525709155997191,0.0972,0.0972
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",1.180286477321517,0.1248,0.1248,0.02196695170912011,0.0854,0.0854
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.8827568721191996,0.036,0.0854,0.013303488582887546,0.0854,0.0854
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,24,B2 Pánico con salida por peligro,1.5889691471011405,0.0556,0.1118,0.009745277394020757,0.0854,0.0854
+P23 1993-2026 SPY real,conservador,revisado,Exposición constante,24,C Combinado (exploratoria),1.523103165245307,0.0722,0.1118,0.02525709155997191,0.0854,0.0854
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",1.9718317105639167,0.0312,0.064,0.027176162256872027,0.031,0.031
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.9898307606509362,0.026,0.064,0.01403244666295822,0.031,0.031
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,1.7912126670018562,0.041,0.064,0.010558437918032348,0.031,0.031
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,12,C Combinado (exploratoria),2.4199817545021722,0.013,0.031,0.030056276599943477,0.031,0.031
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.0042037029947597,0.0302,0.0534,0.027176162256872027,0.024,0.024
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",2.0890176319002443,0.0254,0.0534,0.01403244666295822,0.024,0.024
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,1.8808744750131783,0.0308,0.0534,0.010558437918032348,0.024,0.024
+P23 1993-2026 SPY real,conservador,revisado,Beta equivalente,24,C Combinado (exploratoria),2.5361895212716874,0.0082,0.024,0.030056276599943477,0.024,0.024
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",1.6530676138980298,0.064,0.1102,0.02500106683439074,0.0716,0.0716
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.8767053575243835,0.0328,0.0822,0.013554097622723082,0.0716,0.0716
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.6527631689710105,0.0534,0.1102,0.010102791994195837,0.0716,0.0716
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,12,C Combinado (exploratoria),1.981482170914047,0.0328,0.0716,0.02770801691894831,0.0716,0.0716
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",1.6422927092632624,0.0598,0.087,0.02500106683439074,0.0688,0.0688
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.9564507288090758,0.0326,0.072,0.013554097622723082,0.0688,0.0688
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.7185992109983945,0.0422,0.087,0.010102791994195837,0.0688,0.0688
+P23 1993-2026 SPY real,conservador,revisado,Vol. equivalente,24,C Combinado (exploratoria),2.0093504072579567,0.0318,0.0688,0.02770801691894831,0.0688,0.0688
+SIM 1955-2026 encadenada,conservador,revisado,B&H,12,"A GT-L 1,5x/0,5x",2.301433313328619,0.0106,0.0204,0.021010289676055116,0.0088,0.0088
+SIM 1955-2026 encadenada,conservador,revisado,B&H,12,"B Pánico 1x/1,5x",1.4825859126918883,0.0624,0.0624,0.00840623871618873,0.0088,0.0088
+SIM 1955-2026 encadenada,conservador,revisado,B&H,12,B2 Pánico con salida por peligro,2.513436301230935,0.0088,0.0172,0.00983847615443234,0.0088,0.0088
+SIM 1955-2026 encadenada,conservador,revisado,B&H,12,C Combinado (exploratoria),2.876552885867348,0.0024,0.0088,0.021908283513043525,0.0088,0.0088
+SIM 1955-2026 encadenada,conservador,revisado,B&H,24,"A GT-L 1,5x/0,5x",2.6426145378550414,0.0048,0.0128,0.021010289676055116,0.0028,0.0028
+SIM 1955-2026 encadenada,conservador,revisado,B&H,24,"B Pánico 1x/1,5x",1.4218250045582816,0.0686,0.0686,0.00840623871618873,0.0028,0.0028
+SIM 1955-2026 encadenada,conservador,revisado,B&H,24,B2 Pánico con salida por peligro,2.5635552333017237,0.0082,0.0128,0.00983847615443234,0.0028,0.0028
+SIM 1955-2026 encadenada,conservador,revisado,B&H,24,C Combinado (exploratoria),3.19900064174901,0.001,0.0028,0.021908283513043525,0.0028,0.0028
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,12,"A GT-L 1,5x/0,5x",1.3230117449323786,0.099,0.1776,0.013393725158714176,0.072,0.072
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,12,"B Pánico 1x/1,5x",1.1346676963610431,0.1282,0.1776,0.005950975711581208,0.072,0.072
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,12,B2 Pánico con salida por peligro,1.97579597038212,0.0276,0.072,0.007592798835966308,0.072,0.072
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,12,C Combinado (exploratoria),1.847784322570729,0.0404,0.0794,0.01647748997677101,0.072,0.072
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,24,"A GT-L 1,5x/0,5x",1.3310553023768783,0.0996,0.179,0.013393725158714176,0.0616,0.0616
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,24,"B Pánico 1x/1,5x",1.0995616275037374,0.1362,0.179,0.005950975711581208,0.0616,0.0616
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,24,B2 Pánico con salida por peligro,2.029326619946368,0.0232,0.0616,0.007592798835966308,0.0616,0.0616
+SIM 1955-2026 encadenada,conservador,revisado,Exposición constante,24,C Combinado (exploratoria),1.8911573655239957,0.039,0.0712,0.01647748997677101,0.0616,0.0616
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,12,"A GT-L 1,5x/0,5x",1.9439199516303325,0.0314,0.0556,0.016927941253051415,0.0204,0.0204
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,12,"B Pánico 1x/1,5x",1.1544488314113612,0.123,0.123,0.0060486996434068185,0.0204,0.0204
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,12,B2 Pánico con salida por peligro,2.083673810201841,0.0218,0.0538,0.00786979601978155,0.0204,0.0204
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,12,C Combinado (exploratoria),2.532992975676739,0.0066,0.0204,0.019473801007334535,0.0204,0.0204
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.0719321359755214,0.024,0.043,0.016927941253051415,0.0146,0.0146
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,24,"B Pánico 1x/1,5x",1.1174863297056528,0.1326,0.1326,0.0060486996434068185,0.0146,0.0146
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,24,B2 Pánico con salida por peligro,2.1367891977871243,0.018,0.043,0.00786979601978155,0.0146,0.0146
+SIM 1955-2026 encadenada,conservador,revisado,Beta equivalente,24,C Combinado (exploratoria),2.703399467009523,0.0072,0.0146,0.019473801007334535,0.0146,0.0146
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,12,"A GT-L 1,5x/0,5x",1.6667255864946784,0.054,0.0976,0.015268687168985107,0.0528,0.0528
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,12,"B Pánico 1x/1,5x",1.0687585949736014,0.145,0.145,0.005637602022078081,0.0528,0.0528
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,12,B2 Pánico con salida por peligro,1.9370172550196016,0.03,0.0718,0.007497233319994079,0.0528,0.0528
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,12,C Combinado (exploratoria),2.142156363970775,0.022,0.0528,0.017707479057171183,0.0528,0.0528
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,24,"A GT-L 1,5x/0,5x",1.720584765526926,0.0512,0.086,0.015268687168985107,0.0424,0.0424
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,24,"B Pánico 1x/1,5x",1.0397442306939364,0.1482,0.1482,0.005637602022078081,0.0424,0.0424
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,24,B2 Pánico con salida por peligro,1.9906010412355684,0.0246,0.0586,0.007497233319994079,0.0424,0.0424
+SIM 1955-2026 encadenada,conservador,revisado,Vol. equivalente,24,C Combinado (exploratoria),2.2236531572117118,0.0218,0.0424,0.017707479057171183,0.0424,0.0424
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,12,"A GT-L 1,5x/0,5x",1.7698059316871868,0.0406,0.0824,0.02073511351912516,0.0436,0.0436
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,12,"B Pánico 1x/1,5x",0.2775786301960057,0.3908,0.3908,0.002417044550489189,0.0436,0.0436
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,12,B2 Pánico con salida por peligro,1.3264182890432996,0.0852,0.1128,0.007618612058208685,0.0436,0.0436
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,12,C Combinado (exploratoria),2.1190783715656205,0.0186,0.0436,0.019722858103417895,0.0436,0.0436
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,24,"A GT-L 1,5x/0,5x",2.2910543347491927,0.013,0.0256,0.02073511351912516,0.0142,0.0142
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,24,"B Pánico 1x/1,5x",0.2810821083505294,0.409,0.409,0.002417044550489189,0.0142,0.0142
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,24,B2 Pánico con salida por peligro,1.3395733042498708,0.0912,0.1092,0.007618612058208685,0.0142,0.0142
+P1 1955-1992 CRSP (3x sintético),base,PIT,B&H,24,C Combinado (exploratoria),2.55143630830414,0.0062,0.0142,0.019722858103417895,0.0142,0.0142
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,12,"A GT-L 1,5x/0,5x",1.052542982157962,0.151,0.3166,0.01031149772974227,0.1794,0.1794
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,12,"B Pánico 1x/1,5x",-0.05553148416830254,0.5306,0.5306,-0.00042398698224555,0.1794,0.1794
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,12,B2 Pánico con salida por peligro,1.031082357277633,0.1414,0.3166,0.005475040149508947,0.1794,0.1794
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,12,C Combinado (exploratoria),1.496627872605648,0.0718,0.1794,0.013083043583518084,0.1794,0.1794
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,24,"A GT-L 1,5x/0,5x",1.1804349683257835,0.1248,0.273,0.01031149772974227,0.1334,0.1334
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,24,"B Pánico 1x/1,5x",-0.05632895928739955,0.5308,0.5308,-0.00042398698224555,0.1334,0.1334
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,24,B2 Pánico con salida por peligro,1.0326881620296928,0.1526,0.273,0.005475040149508947,0.1334,0.1334
+P1 1955-1992 CRSP (3x sintético),base,PIT,Exposición constante,24,C Combinado (exploratoria),1.6715906829593814,0.053,0.1334,0.013083043583518084,0.1334,0.1334
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,12,"A GT-L 1,5x/0,5x",1.350932620147683,0.1024,0.21,0.012438033751298372,0.1078,0.1078
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,12,"B Pánico 1x/1,5x",-0.14407438813528348,0.5612,0.5612,-0.0010805497188870472,0.1078,0.1078
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,12,B2 Pánico con salida por peligro,1.05101968617598,0.1366,0.21,0.005585576719584706,0.1078,0.1078
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,12,C Combinado (exploratoria),1.7651500483639766,0.041,0.1078,0.014819314866454603,0.1078,0.1078
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,24,"A GT-L 1,5x/0,5x",1.5717050101080057,0.0668,0.1374,0.012438033751298372,0.0718,0.0718
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,24,"B Pánico 1x/1,5x",-0.1469538028978773,0.561,0.561,-0.0010805497188870472,0.0718,0.0718
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,24,B2 Pánico con salida por peligro,1.052137542397109,0.1476,0.1858,0.005585576719584706,0.0718,0.0718
+P1 1955-1992 CRSP (3x sintético),base,PIT,Beta equivalente,24,C Combinado (exploratoria),2.007679497769666,0.0252,0.0718,0.014819314866454603,0.0718,0.0718
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,12,"A GT-L 1,5x/0,5x",1.153511065730448,0.1356,0.2826,0.011001256355958056,0.1706,0.1706
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,12,"B Pánico 1x/1,5x",-0.2213833411219427,0.5898,0.5898,-0.0016439833132657622,0.1706,0.1706
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,12,B2 Pánico con salida por peligro,0.9755459846554798,0.1542,0.2826,0.0051788458522035175,0.1706,0.1706
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,12,C Combinado (exploratoria),1.5287132439848925,0.067,0.1706,0.013275614147485904,0.1706,0.1706
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,24,"A GT-L 1,5x/0,5x",1.307265547185296,0.1036,0.225,0.011001256355958056,0.1262,0.1262
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,24,"B Pánico 1x/1,5x",-0.22731972315476134,0.588,0.588,-0.0016439833132657622,0.1262,0.1262
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,24,B2 Pánico con salida por peligro,0.9789077209318002,0.1672,0.225,0.0051788458522035175,0.1262,0.1262
+P1 1955-1992 CRSP (3x sintético),base,PIT,Vol. equivalente,24,C Combinado (exploratoria),1.7103153792330226,0.0492,0.1262,0.013275614147485904,0.1262,0.1262
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,12,"A GT-L 1,5x/0,5x",2.887882490550809,0.002,0.0098,0.05413095700881909,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,12,"B Pánico 1x/1,5x",1.5029700755483748,0.0746,0.0746,0.01253742210159503,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,12,B2 Pánico con salida por peligro,1.7041436376622052,0.0548,0.064,0.014908984956000682,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,12,C Combinado (exploratoria),3.0979356504021522,0.0012,0.0068,0.05689848544561782,0.0068,0.0068
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,24,"A GT-L 1,5x/0,5x",2.8617438710716576,0.0002,0.0064,0.05413095700881909,0.006,0.006
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,24,"B Pánico 1x/1,5x",1.6434371646483599,0.06,0.06,0.01253742210159503,0.006,0.006
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,24,B2 Pánico con salida por peligro,1.7610580199937789,0.0506,0.0598,0.014908984956000682,0.006,0.006
+P2 1993-2008 SPY real (3x sintético),base,PIT,B&H,24,C Combinado (exploratoria),2.971385044224762,0.0006,0.006,0.05689848544561782,0.006,0.006
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,12,"A GT-L 1,5x/0,5x",2.33016814270083,0.0146,0.0284,0.06073336455419054,0.023,0.023
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,12,"B Pánico 1x/1,5x",1.6655835869420754,0.0508,0.0508,0.015355277452631988,0.023,0.023
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,12,B2 Pánico con salida por peligro,1.8313356241379177,0.0376,0.0462,0.017620815846712157,0.023,0.023
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,12,C Combinado (exploratoria),2.4558463796749366,0.0106,0.023,0.0620930974666587,0.023,0.023
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,24,"A GT-L 1,5x/0,5x",2.1878187092703465,0.0128,0.0206,0.06073336455419054,0.0192,0.0192
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,24,"B Pánico 1x/1,5x",1.5826060255416374,0.0442,0.0468,0.015355277452631988,0.0192,0.0192
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,24,B2 Pánico con salida por peligro,1.6817882642315154,0.0394,0.0468,0.017620815846712157,0.0192,0.0192
+P2 1993-2008 SPY real (3x sintético),base,PIT,Exposición constante,24,C Combinado (exploratoria),2.2192687424371376,0.0094,0.0192,0.0620930974666587,0.0192,0.0192
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.88512779239368,0.0022,0.0078,0.05541395041003838,0.0062,0.0062
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,12,"B Pánico 1x/1,5x",1.7665449584615913,0.0446,0.0446,0.014405943347709504,0.0062,0.0062
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,12,B2 Pánico con salida por peligro,1.9336553979190738,0.0318,0.04,0.01667081981155971,0.0062,0.0062
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,12,C Combinado (exploratoria),3.077459748279825,0.0014,0.0062,0.05726674822890687,0.0062,0.0062
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.849142254446043,0.0006,0.0032,0.05541395041003838,0.0022,0.0022
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,24,"B Pánico 1x/1,5x",1.786415568178465,0.0318,0.0362,0.014405943347709504,0.0022,0.0022
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,24,B2 Pánico con salida por peligro,1.8602846211981634,0.0314,0.0362,0.01667081981155971,0.0022,0.0022
+P2 1993-2008 SPY real (3x sintético),base,PIT,Beta equivalente,24,C Combinado (exploratoria),2.9365577816425255,0.0006,0.0022,0.05726674822890687,0.0022,0.0022
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,12,"A GT-L 1,5x/0,5x",2.6980514746440023,0.0052,0.012,0.05761048622056575,0.0102,0.0102
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,12,"B Pánico 1x/1,5x",1.7400400058040997,0.0454,0.0454,0.014761462012077509,0.0102,0.0102
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,12,B2 Pánico con salida por peligro,1.908770094194287,0.0334,0.0416,0.017012059381926514,0.0102,0.0102
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,12,C Combinado (exploratoria),2.8318457775212518,0.0032,0.0102,0.05942268688180419,0.0102,0.0102
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,24,"A GT-L 1,5x/0,5x",2.610401975997006,0.0038,0.008,0.05761048622056575,0.008,0.008
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,24,"B Pánico 1x/1,5x",1.7152027327628196,0.034,0.0414,0.014761462012077509,0.008,0.008
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,24,B2 Pánico con salida por peligro,1.8028505480560992,0.0338,0.0414,0.017012059381926514,0.008,0.008
+P2 1993-2008 SPY real (3x sintético),base,PIT,Vol. equivalente,24,C Combinado (exploratoria),2.623106747611786,0.0038,0.008,0.05942268688180419,0.008,0.008
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,12,"A GT-L 1,5x/0,5x",1.741151885126777,0.0326,0.0532,0.029019639201334213,0.0528,0.0528
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,12,"B Pánico 1x/1,5x",2.1067906691263483,0.029,0.0528,0.02645391993862578,0.0528,0.0528
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,12,B2 Pánico con salida por peligro,1.9547873139222922,0.0364,0.0532,0.01997056195962732,0.0528,0.0528
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,12,C Combinado (exploratoria),2.057522642460708,0.0186,0.0528,0.031169566937349735,0.0528,0.0528
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,24,"A GT-L 1,5x/0,5x",2.0712657792067226,0.0122,0.0394,0.029019639201334213,0.0224,0.0224
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,24,"B Pánico 1x/1,5x",2.200249446538989,0.022,0.035,0.02645391993862578,0.0224,0.0224
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,24,B2 Pánico con salida por peligro,2.0759222779202444,0.028,0.0394,0.01997056195962732,0.0224,0.0224
+P3 2008-2026 SPY + SPXL reales,base,PIT,B&H,24,C Combinado (exploratoria),2.4523079161346035,0.0064,0.0224,0.031169566937349735,0.0224,0.0224
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,12,"A GT-L 1,5x/0,5x",-0.6163649129198838,0.7356,0.7356,-0.008314049107164267,0.2642,0.2642
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,12,"B Pánico 1x/1,5x",1.1867314619148597,0.1178,0.2642,0.013981863111525383,0.2642,0.2642
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,12,B2 Pánico con salida por peligro,0.8271246947001076,0.1998,0.3688,0.00791478347647634,0.2642,0.2642
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,12,C Combinado (exploratoria),0.12096825936979111,0.4478,0.5744,0.001646104578349794,0.2642,0.2642
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,24,"A GT-L 1,5x/0,5x",-0.6935887677047098,0.774,0.774,-0.008314049107164267,0.2334,0.2334
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,24,"B Pánico 1x/1,5x",1.2415550428857591,0.114,0.2334,0.013981863111525383,0.2334,0.2334
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,24,B2 Pánico con salida por peligro,0.8908914886573881,0.186,0.359,0.00791478347647634,0.2334,0.2334
+P3 2008-2026 SPY + SPXL reales,base,PIT,Exposición constante,24,C Combinado (exploratoria),0.14771308415678172,0.4372,0.6022,0.001646104578349794,0.2334,0.2334
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,12,"A GT-L 1,5x/0,5x",0.6534093493721663,0.2466,0.3016,0.008581441379689414,0.2412,0.2412
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,12,"B Pánico 1x/1,5x",1.2626602945669518,0.1084,0.2412,0.014866620589971014,0.2412,0.2412
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,12,B2 Pánico con salida por peligro,0.9632403376195697,0.166,0.3016,0.00918409231903583,0.2412,0.2412
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,12,C Combinado (exploratoria),1.1794216391182661,0.1216,0.246,0.015481184858478603,0.2412,0.2412
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,24,"A GT-L 1,5x/0,5x",0.740847856742501,0.214,0.278,0.008581441379689414,0.185,0.185
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,24,"B Pánico 1x/1,5x",1.3186023529795126,0.1024,0.1952,0.014866620589971014,0.185,0.185
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,24,B2 Pánico con salida por peligro,1.0326955866786833,0.1566,0.278,0.00918409231903583,0.185,0.185
+P3 2008-2026 SPY + SPXL reales,base,PIT,Beta equivalente,24,C Combinado (exploratoria),1.4123488002036417,0.0678,0.185,0.015481184858478603,0.185,0.185
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,12,"A GT-L 1,5x/0,5x",0.217217541532893,0.4062,0.4062,0.00278690066153775,0.2904,0.2904
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,12,"B Pánico 1x/1,5x",1.103330391701584,0.1304,0.2904,0.01302158034505907,0.2904,0.2904
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,12,B2 Pánico con salida por peligro,0.771387000943004,0.2118,0.394,0.0073979649657121005,0.2904,0.2904
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,12,C Combinado (exploratoria),0.6694362714789273,0.247,0.394,0.008737724342700703,0.2904,0.2904
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,24,"A GT-L 1,5x/0,5x",0.24399374131672744,0.4092,0.4092,0.00278690066153775,0.2704,0.2704
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,24,"B Pánico 1x/1,5x",1.1569256019584717,0.1286,0.2704,0.01302158034505907,0.2704,0.2704
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,24,B2 Pánico con salida por peligro,0.8325943121791459,0.2016,0.3882,0.0073979649657121005,0.2704,0.2704
+P3 2008-2026 SPY + SPXL reales,base,PIT,Vol. equivalente,24,C Combinado (exploratoria),0.8081877143937188,0.1872,0.3882,0.008737724342700703,0.2704,0.2704
+P23 1993-2026 SPY real,base,PIT,B&H,12,"A GT-L 1,5x/0,5x",3.117075004290392,0.0012,0.0034,0.04103529251338367,0.0014,0.0014
+P23 1993-2026 SPY real,base,PIT,B&H,12,"B Pánico 1x/1,5x",2.5542475940948677,0.0106,0.0142,0.019751244081509745,0.0014,0.0014
+P23 1993-2026 SPY real,base,PIT,B&H,12,B2 Pánico con salida por peligro,2.584934786311568,0.0102,0.0142,0.017542485746729675,0.0014,0.0014
+P23 1993-2026 SPY real,base,PIT,B&H,12,C Combinado (exploratoria),3.4866555998404145,0.0004,0.0014,0.043478964803368214,0.0014,0.0014
+P23 1993-2026 SPY real,base,PIT,B&H,24,"A GT-L 1,5x/0,5x",3.270753808548499,0.0008,0.0038,0.04103529251338367,0.0006,0.0006
+P23 1993-2026 SPY real,base,PIT,B&H,24,"B Pánico 1x/1,5x",2.6595508564761388,0.008,0.01,0.019751244081509745,0.0006,0.0006
+P23 1993-2026 SPY real,base,PIT,B&H,24,B2 Pánico con salida por peligro,2.7034484339370186,0.0072,0.01,0.017542485746729675,0.0006,0.0006
+P23 1993-2026 SPY real,base,PIT,B&H,24,C Combinado (exploratoria),3.6283234519827783,0.0,0.0006,0.043478964803368214,0.0006,0.0006
+P23 1993-2026 SPY real,base,PIT,Exposición constante,12,"A GT-L 1,5x/0,5x",1.5489643968150224,0.0768,0.079,0.028105487789241712,0.0752,0.0752
+P23 1993-2026 SPY real,base,PIT,Exposición constante,12,"B Pánico 1x/1,5x",1.9108058528025091,0.031,0.0774,0.014545870162933516,0.0752,0.0752
+P23 1993-2026 SPY real,base,PIT,Exposición constante,12,B2 Pánico con salida por peligro,1.807736938117976,0.0368,0.079,0.012511298629529044,0.0752,0.0752
+P23 1993-2026 SPY real,base,PIT,Exposición constante,12,C Combinado (exploratoria),1.9480132033520106,0.0386,0.0752,0.03300644008592002,0.0752,0.0752
+P23 1993-2026 SPY real,base,PIT,Exposición constante,24,"A GT-L 1,5x/0,5x",1.4762422363107246,0.0826,0.0826,0.028105487789241712,0.0712,0.0712
+P23 1993-2026 SPY real,base,PIT,Exposición constante,24,"B Pánico 1x/1,5x",1.9681669848204006,0.0294,0.0712,0.014545870162933516,0.0712,0.0712
+P23 1993-2026 SPY real,base,PIT,Exposición constante,24,B2 Pánico con salida por peligro,1.8240182339241329,0.0354,0.0744,0.012511298629529044,0.0712,0.0712
+P23 1993-2026 SPY real,base,PIT,Exposición constante,24,C Combinado (exploratoria),1.8663601494384592,0.0448,0.0744,0.03300644008592002,0.0712,0.0712
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.5462731815707156,0.0114,0.0214,0.035373601251060593,0.0074,0.0074
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,12,"B Pánico 1x/1,5x",2.1016115467895236,0.02,0.027,0.015514916283351665,0.0074,0.0074
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,12,B2 Pánico con salida por peligro,2.0541871730938652,0.023,0.027,0.013570488584992546,0.0074,0.0074
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,12,C Combinado (exploratoria),2.996680031624826,0.0028,0.0074,0.0396501087285992,0.0074,0.0074
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.5424112764401574,0.0102,0.0214,0.035373601251060593,0.007,0.007
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,24,"B Pánico 1x/1,5x",2.1807850138327907,0.0208,0.0254,0.015514916283351665,0.007,0.007
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,24,B2 Pánico con salida por peligro,2.098744374771299,0.021,0.0254,0.013570488584992546,0.007,0.007
+P23 1993-2026 SPY real,base,PIT,Beta equivalente,24,C Combinado (exploratoria),3.005896423734822,0.0024,0.007,0.0396501087285992,0.007,0.007
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,12,"A GT-L 1,5x/0,5x",2.1271463918938096,0.0278,0.0502,0.032361272959830156,0.0266,0.0266
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,12,"B Pánico 1x/1,5x",1.9659989675213108,0.0272,0.0502,0.01481629654726424,0.0266,0.0266
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,12,B2 Pánico con salida por peligro,1.8989883814117277,0.0316,0.0502,0.01289394311248282,0.0266,0.0266
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,12,C Combinado (exploratoria),2.466516394302404,0.012,0.0266,0.03632633371460514,0.0266,0.0266
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,24,"A GT-L 1,5x/0,5x",2.0728884015259705,0.0304,0.0576,0.032361272959830156,0.0308,0.0308
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,24,"B Pánico 1x/1,5x",2.029520383159692,0.0264,0.0576,0.01481629654726424,0.0308,0.0308
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,24,B2 Pánico con salida por peligro,1.9247977218527519,0.0286,0.0576,0.01289394311248282,0.0308,0.0308
+P23 1993-2026 SPY real,base,PIT,Vol. equivalente,24,C Combinado (exploratoria),2.4069205352001264,0.0138,0.0308,0.03632633371460514,0.0308,0.0308
+SIM 1955-2026 encadenada,base,PIT,B&H,12,"A GT-L 1,5x/0,5x",3.4252001931044855,0.0002,0.0018,0.030292140785615373,0.0006,0.0006
+SIM 1955-2026 encadenada,base,PIT,B&H,12,"B Pánico 1x/1,5x",1.7706685816503522,0.0356,0.0356,0.010548191600960655,0.0006,0.0006
+SIM 1955-2026 encadenada,base,PIT,B&H,12,B2 Pánico con salida por peligro,2.7615395808914958,0.005,0.0058,0.012274867202021422,0.0006,0.0006
+SIM 1955-2026 encadenada,base,PIT,B&H,12,C Combinado (exploratoria),3.9674097992989332,0.0,0.0006,0.030861987466780594,0.0006,0.0006
+SIM 1955-2026 encadenada,base,PIT,B&H,24,"A GT-L 1,5x/0,5x",3.8872996641180393,0.0,0.0002,0.030292140785615373,0.0002,0.0002
+SIM 1955-2026 encadenada,base,PIT,B&H,24,"B Pánico 1x/1,5x",1.7822414567513978,0.0378,0.0378,0.010548191600960655,0.0002,0.0002
+SIM 1955-2026 encadenada,base,PIT,B&H,24,B2 Pánico con salida por peligro,2.8095621502076176,0.0046,0.0048,0.012274867202021422,0.0002,0.0002
+SIM 1955-2026 encadenada,base,PIT,B&H,24,C Combinado (exploratoria),4.260017925972071,0.0,0.0002,0.030861987466780594,0.0002,0.0002
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,12,"A GT-L 1,5x/0,5x",1.8663607292823832,0.0422,0.0732,0.01866012322442412,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,12,"B Pánico 1x/1,5x",1.2441491797284716,0.1084,0.1084,0.006672605571065082,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,12,B2 Pánico con salida por peligro,2.1027520343107993,0.0208,0.0528,0.008882338812776114,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,12,C Combinado (exploratoria),2.495875413668411,0.0096,0.0256,0.022502299564102657,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,24,"A GT-L 1,5x/0,5x",1.840048740594826,0.0428,0.0732,0.01866012322442412,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,24,"B Pánico 1x/1,5x",1.254972236060746,0.1086,0.1086,0.006672605571065082,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,24,B2 Pánico con salida por peligro,2.1191061131291007,0.0196,0.0526,0.008882338812776114,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Exposición constante,24,C Combinado (exploratoria),2.4682050484580054,0.0122,0.0256,0.022502299564102657,0.0256,0.0256
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,12,"A GT-L 1,5x/0,5x",2.80113187692873,0.005,0.0106,0.023718627109298618,0.0012,0.0012
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,12,"B Pánico 1x/1,5x",1.249063440770389,0.1078,0.1078,0.00669901906503223,0.0012,0.0012
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,12,B2 Pánico con salida por peligro,2.1776174504408474,0.0164,0.0232,0.009141914158384168,0.0012,0.0012
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,12,C Combinado (exploratoria),3.4011352392122074,0.0002,0.0012,0.026704426975258988,0.0012,0.0012
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,24,"A GT-L 1,5x/0,5x",2.906876954221297,0.0046,0.008,0.023718627109298618,0.0022,0.0022
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,24,"B Pánico 1x/1,5x",1.2598330524983106,0.107,0.107,0.00669901906503223,0.0022,0.0022
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,24,B2 Pánico con salida por peligro,2.1947112147895975,0.0168,0.0214,0.009141914158384168,0.0022,0.0022
+SIM 1955-2026 encadenada,base,PIT,Beta equivalente,24,C Combinado (exploratoria),3.4754915378446776,0.0008,0.0022,0.026704426975258988,0.0022,0.0022
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,12,"A GT-L 1,5x/0,5x",2.3829944254862725,0.0154,0.03,0.021373498177444272,0.008,0.008
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,12,"B Pánico 1x/1,5x",1.1283086007574012,0.1318,0.1318,0.006069517497621746,0.008,0.008
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,12,B2 Pánico con salida por peligro,2.011391037379802,0.0248,0.033,0.008577154972341683,0.008,0.008
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,12,C Combinado (exploratoria),2.865164622620617,0.002,0.008,0.024150469549469422,0.008,0.008
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,24,"A GT-L 1,5x/0,5x",2.401260012650473,0.017,0.0262,0.021373498177444272,0.0118,0.0118
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,24,"B Pánico 1x/1,5x",1.140367408267942,0.1318,0.1318,0.006069517497621746,0.0118,0.0118
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,24,B2 Pánico con salida por peligro,2.0271932251547296,0.0234,0.0302,0.008577154972341683,0.0118,0.0118
+SIM 1955-2026 encadenada,base,PIT,Vol. equivalente,24,C Combinado (exploratoria),2.860551457602084,0.0058,0.0118,0.024150469549469422,0.0118,0.0118
