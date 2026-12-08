@@ -164,7 +164,7 @@ bollinger_reversion,2026,-0.1013,0.0760
 bollinger_breakout,2000,-0.1028,-0.0868
 bollinger_breakout,2001,-0.0087,-0.1176
 bollinger_breakout,2002,-0.1122,-0.2158
-bollinger_breakout,2003,-0.1368,0.2818
+bollinger_breakout,2003,-0.1367,0.2818
 bollinger_breakout,2004,-0.0418,0.1070
 bollinger_breakout,2005,-0.1315,0.0483
 bollinger_breakout,2006,-0.1349,0.1584
@@ -465,10 +465,10 @@ af_sma_filter,2015,-0.1181,0.0123
 af_sma_filter,2016,0.1727,0.1200
 af_sma_filter,2017,0.2170,0.2170
 af_sma_filter,2018,-0.0942,-0.0457
-af_sma_filter,2019,0.1031,0.3122
+af_sma_filter,2019,0.1032,0.3122
 af_sma_filter,2020,-0.0198,0.1833
 af_sma_filter,2021,0.2872,0.2873
-af_sma_filter,2022,-0.3048,-0.1817
+af_sma_filter,2022,-0.3049,-0.1817
 af_sma_filter,2023,0.0744,0.2618
 af_sma_filter,2024,0.2488,0.2489
 af_sma_filter,2025,0.1317,0.1772
@@ -505,7 +505,7 @@ af_per_stock,2010,0.0887,0.1505
 af_per_stock,2011,0.0276,0.0189
 af_per_stock,2012,0.1090,0.1599
 af_per_stock,2013,0.3921,0.3230
-af_per_stock,2014,0.1574,0.1346
+af_per_stock,2014,0.1575,0.1346
 af_per_stock,2015,0.0887,0.0123
 af_per_stock,2016,0.2191,0.1200
 af_per_stock,2017,0.3639,0.2170
@@ -527,7 +527,7 @@ rel_strength,2009,0.3204,0.2635
 rel_strength,2010,0.1110,0.1505
 rel_strength,2011,-0.0034,0.0189
 rel_strength,2012,0.0482,0.1599
-rel_strength,2013,0.4660,0.3231
+rel_strength,2013,0.4660,0.3230
 rel_strength,2014,0.2789,0.1346
 rel_strength,2015,0.2222,0.0123
 rel_strength,2016,0.5445,0.1200
@@ -550,7 +550,7 @@ ew_universe,2009,0.7350,0.2635
 ew_universe,2010,0.0996,0.1505
 ew_universe,2011,0.0551,0.0189
 ew_universe,2012,0.1027,0.1599
-ew_universe,2013,0.4164,0.3231
+ew_universe,2013,0.4164,0.3230
 ew_universe,2014,0.1786,0.1346
 ew_universe,2015,0.1406,0.0123
 ew_universe,2016,0.3920,0.1200
@@ -573,7 +573,7 @@ rel10_strength,2009,0.8656,0.2635
 rel10_strength,2010,0.1182,0.1505
 rel10_strength,2011,-0.1644,0.0189
 rel10_strength,2012,0.0609,0.1599
-rel10_strength,2013,0.3179,0.3231
+rel10_strength,2013,0.3179,0.3230
 rel10_strength,2014,0.1162,0.1346
 rel10_strength,2015,0.2771,0.0123
 rel10_strength,2016,1.2894,0.1200
@@ -596,7 +596,7 @@ ew10_universe,2009,1.1444,0.2635
 ew10_universe,2010,0.0887,0.1505
 ew10_universe,2011,0.0050,0.0189
 ew10_universe,2012,0.0711,0.1599
-ew10_universe,2013,0.4766,0.3231
+ew10_universe,2013,0.4766,0.3230
 ew10_universe,2014,0.1115,0.1346
 ew10_universe,2015,0.3459,0.0123
 ew10_universe,2016,0.5383,0.1200
