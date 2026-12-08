@@ -29,6 +29,8 @@ class Fake:
         monkeypatch.setattr(R, "fetch_yf_quote", self.quote)
         monkeypatch.setattr(R, "fetch_daily", self.daily)
         monkeypatch.setattr(R, "fetch_bls", self.bls)
+        monkeypatch.setattr(R, "fetch_eventos_yf", lambda: [])
+        monkeypatch.setattr(R, "fetch_irx", lambda: ("2026-12-04", 3.6))
         idx = pd.bdate_range("1993-02-01", "2026-12-04")
         rng = np.random.default_rng(0)
         spy = pd.Series(30 * np.cumprod(1 + 0.0004 + 0.01 * rng.standard_normal(len(idx))), idx)
@@ -56,7 +58,7 @@ class Fake:
         d = self.hoy if self.abierto else "2026-12-04"
         h = f"{d}T15:40:00-03:00"
         return {"SPY": {"ultimo": 852.0, "hora_dato": h, "volumen": 1e6},
-                "SPXL": {"ultimo": 985.0, "hora_dato": h, "volumen": 1e5},
+                "SPXL": {"ultimo": 273.6666666667, "hora_dato": h, "volumen": 1e5},
                 "GGAL": {"ultimo": 50.0, "hora_dato": h, "volumen": 1e5},
                 "SPY.BA": {"ultimo": 21300.0, "hora_dato": h, "volumen": 1e3}}
 
@@ -119,6 +121,8 @@ def test_flujo_completo(fk):
     R.main(_ts("2026-12-10 15:47"))
     e2 = _csv("ejecuciones")
     nuevas = e2.iloc[len(e):]
+    assert set(nuevas[nuevas.lado == "interes"].cartera) == set(motor.IDS)  # 1 día de interés sobre el efectivo
+    nuevas = nuevas[~nuevas.lado.isin(["interes", "dividendo", "ajuste_ratio"])]
     assert set(nuevas.cartera) == {"A", "C", "CTE_A", "CTE_C"}  # solo las que tenían SPXL pendiente
     assert nuevas[nuevas.cartera == "A"].objetivo_completo.all()
     # segunda corrida el mismo día: sin ejecuciones ni fotos duplicadas

@@ -8,7 +8,7 @@ mostraba en el momento de cada corrida; nada se recalcula hacia atrás.
 |---|---|
 | Especificación | `alpha/fase2_spec.py`, sha256 `a0f199b47164e3b772b3e3738cc7c8ab01257199ca6ce4f647b1174aa1cc29c0` (en `SPEC_SHA256`) |
 | Período | señales de fin de mes desde 2026-11-30 hasta 2028-11-30 (25 señales, 24 meses de tenencia) |
-| Automatización | `.github/workflows/alpha_paper.yml` en la rama por defecto, días hábiles 15:47 y 16:17 (hora argentina) |
+| Automatización | `.github/workflows/alpha_paper.yml` en la rama por defecto, días hábiles cada 10 minutos de 15:00 a 16:50 (hora argentina); ejecuta la primera corrida en rueda del día |
 | Registros | `alpha/paper/datos/*.csv` (solo agregado, encadenados con hash) + `datos/insumos/senal_*.json` |
 | Derivados | `alpha/paper/salida/` (tablero, métricas, auditoría; se regeneran en cada corrida) |
 | Protocolo | [`PROTOCOLO.md`](PROTOCOLO.md) |
@@ -22,6 +22,9 @@ mostraba en el momento de cada corrida; nada se recalcula hacia atrás.
 1. **Control de la especificación.** Calcula el sha256 de `fase2_spec.py` y lo compara con `SPEC_SHA256`. Si
    difiere, registra un incidente crítico, no calcula señales ni ejecuta, y el job falla (GitHub avisa por mail).
 2. **Huecos.** Registra un incidente por cada día hábil sin corrida desde la última.
+2b. **Eventos corporativos.** Registra en `eventos.csv` los dividendos y desdoblamientos de SPY y SPXL que publica
+   Yahoo y los cambios de ratio de CEDEAR cargados a mano en `eventos_cedear.csv` (fecha efectiva, símbolo, ratio
+   anterior, nuevo, fuente). Va antes del mercado para que un ratio cargado hoy ya se use en el valor teórico.
 3. **Mercado.** Consulta y guarda en `mercado.csv`, con la hora de consulta:
    - data912 (BYMA, liquidación 24 hs): mejor compra y venta, cantidades en cada punta, último, volumen y número de
      operaciones de los CEDEARs SPY, SPXL, SPYD y SPXLD, y de GGAL;
@@ -29,7 +32,11 @@ mostraba en el momento de cada corrida; nada se recalcula hacia atrás.
    - Yahoo Finance 1 minuto: último precio y hora del dato de SPY, SPXL y GGAL (NYSE) y SPY.BA, SPXL.BA, GGAL.BA;
    - Yahoo Finance cotización: bid/ask y tamaños en NYSE cuando Yahoo los informa;
    - CCL implícito de GGAL (GGAL BYMA × 10 / GGAL NYSE) y del CEDEAR SPY (SPY BYMA × 60 / SPY NYSE);
-   - valor teórico de cada CEDEAR (precio NYSE / ratio × CCL GGAL) y su prima o descuento.
+   - valor teórico de cada CEDEAR (precio NYSE / ratio vigente × CCL GGAL) y su prima o descuento;
+   - **guardia de ratio:** si la prima de SPY o SPXL supera ±15%, incidente crítico `posible_cambio_ratio` y la corrida
+     no ejecuta ni valúa hasta que se cargue el cambio en `eventos_cedear.csv` (la prima normal es de ±1-3%);
+   - **precio de respaldo:** si un CEDEAR no tiene punto medio ni último, se valúa con el último medio registrado en
+     `carteras.csv` (incidente `precio_de_respaldo`) y ese símbolo no se opera; los demás sí.
 4. **Macro.** Descarga el desempleo de BLS (LNS14000000) y agrega a `macro.csv` solo las observaciones nuevas o
    revisadas, con la hora en que el sistema las vio por primera vez (`carga_inicial` en la primera corrida, después
    `nueva_publicacion` o `revision`). Esa hora es una cota superior de la publicación real.
@@ -39,8 +46,16 @@ mostraba en el momento de cada corrida; nada se recalcula hacia atrás.
    insumos completos en `datos/insumos/senal_AAAA-MM-DD.json` (archivo de una sola escritura) y escribe 4 filas en
    `senales.csv` (indicadores, señales, exposición objetivo, pesos SPY/SPXL/liquidez, precios de referencia, hash de
    la spec, commit del código y hash de los insumos).
-6. **Ejecución virtual** (solo si BYMA está en rueda: día hábil, 11:00-17:00, y alguna fuente confirma operaciones
-   del día). Para cada una de las 9 carteras con objetivo pendiente, `motor.rebalancear` lleva la cartera hacia los
+5b. **Dividendos, ratios e interés** (solo en rueda; también registra la tasa ^IRX en `macro.csv`). Como filas de
+   `ejecuciones.csv` con `lado` = `ajuste_ratio`, `dividendo` o `interes` y una clave única en `senal`:
+   - interés de la liquidez en USD: max(^IRX − 1 pp, 0) × días corridos / 365 desde el último devengamiento, con la
+     última tasa publicada (como dice la spec);
+   - dividendo: CEDEARs al cierre previo a la fecha ex / ratio × dividendo por acción × (1 − 30% de retención), en
+     USD, acreditado en la fecha ex (convención de retorno total; el cobro real llega días después);
+   - cambio de ratio: la cantidad se multiplica por ratio nuevo / anterior; la fracción se liquida en USD al medio.
+6. **Ejecución virtual** (solo si BYMA está en rueda: día hábil, 11:00-17:00, Yahoo tiene barras .BA **fechadas
+   hoy** y la guardia de ratio no bloqueó. El volumen de BYMA open data no trae fecha y en un feriado muestra el de la
+   rueda anterior, así que no cuenta; sin Yahoo no se ejecuta y queda el incidente `apertura_no_verificable`). Para cada una de las 9 carteras con objetivo pendiente, `motor.rebalancear` lleva la cartera hacia los
    pesos objetivo con el libro registrado en el paso 3 (ver sección 3). Cada intento queda en `ejecuciones.csv`.
 7. **Carteras.** Una foto por cartera y día de rueda en `carteras.csv`: cantidades, efectivo, precios, valor en
    pesos y en USD, pesos efectivos, exposición efectiva, costos y monto operado acumulados, orden pendiente.
@@ -83,9 +98,9 @@ SPXL. Todas usan los mismos supuestos de costos, financiación y liquidez.
 - **Costo modelado vs observado:** cada ejecución registra también `costs.per_side(tipo) × monto` (el supuesto de las
   fases 1.5 y 2: 0,82% por lado en SPY, 1,27% en SPXL) para comparar el modelo con lo observado.
 - **Shortfall:** diferencia entre el precio ejecutado y el cierre del CEDEAR del día de la señal (`ref_*_ars`).
-- **Liquidez (efectivo):** se mantiene en USD y se convierte al CCL de GGAL de la corrida, sin costo de conversión y
-  sin interés. El backtest suponía T-bills − 1 pp; la diferencia afecta solo cuando la exposición es < 1 (A y C en
-  peligro) y se informa en las revisiones.
+- **Liquidez (efectivo):** se mantiene en USD y se convierte al CCL de GGAL de la corrida, sin costo de conversión.
+  Rinde T-bills − 1 pp (piso 0) por días corridos, como en la spec (desde la corrección del 2026-12-08).
+- **Dividendos:** netos de 30% de retención, en USD, en la fecha ex. Los gastos del ETF ya están en su precio.
 - **Financiación del 3x:** está dentro del precio real de SPXL; no se agrega nada.
 - **Independencia:** cada cartera se evalúa como si operara sola. Cuando la demanda conjunta supera la punta se
   registra un incidente informativo.
@@ -109,9 +124,12 @@ SPXL. Todas usan los mismos supuestos de costos, financiación y liquidez.
 `salida/dashboard.md` (se ve en GitHub) y `salida/dashboard.html` (autocontenido) con, por cartera: capital inicial y
 actual, retorno acumulado en USD y en pesos, CAGR, drawdown actual y máximo, volatilidad anual, Sharpe, diferencia
 contra SPY y contra la exposición constante equivalente, costos observados y modelados, rotación, exposición media y
-máxima, señales, cambios de exposición, rebalanceos, incidentes de liquidez y ejecuciones incompletas; gráficos de
-capital, drawdown y exposición; señales, último libro, incidentes y corridas. El CAGR aparece desde 90 días, la
-volatilidad desde 20 ruedas y el Sharpe desde 60, para no extrapolar pocas semanas.
+máxima, señales, cambios de exposición, rebalanceos, incidentes de liquidez y ejecuciones incompletas; beta contra SPY B&H, tracking
+error y alfa; diferencia contra dos referencias analíticas **ex post** (β-equivalente: β·SPY + (1−β)·liquidez; y
+vol-equivalente: k·SPY + (1−k)·liquidez con k = σ cartera / σ SPY), que no son carteras operadas; gráficos de capital,
+drawdown y exposición; señales, último libro, incidentes y corridas. El CAGR aparece desde 90 días, la volatilidad
+desde 20 ruedas, el Sharpe, la beta, el tracking error y las referencias equivalentes desde 60, y el alfa anual desde
+252, para no extrapolar pocas semanas.
 
 ## 6. Limitaciones conocidas
 
@@ -119,9 +137,13 @@ volatilidad desde 20 ruedas y el Sharpe desde 60, para no extrapolar pocas seman
 - data912 y Yahoo son fuentes no oficiales; Yahoo tiene demora. Cada fuente se registra por separado y su caída
   queda como incidente.
 - La hora de "publicación" macro es la primera vez que el sistema vio el dato, no la hora oficial de BLS.
-- GitHub puede demorar o saltear corridas programadas; por eso hay dos horarios y detección de huecos.
-- El 7 de diciembre de 2026 es día no laborable y el 8 feriado nacional en Argentina; la primera señal (fin de noviembre)
-  se registró el 5 de diciembre, y su ejecución ocurre en la primera rueda disponible (incidente `inicio_tardio`).
+- GitHub puede demorar o saltear corridas programadas (el 7-dic las corrió 11,5 horas tarde); por eso hay 12
+  horarios por día y detección de huecos.
+- La primera señal (fin de noviembre) se registró el 5 de diciembre y su ejecución ocurre en la primera rueda
+  disponible (incidente `inicio_tardio`). Corrección: el 7 de diciembre de 2026 BYMA **sí operó** (día no laborable
+  no es feriado bursátil) y esa rueda se perdió por la demora de GitHub; el 8 fue feriado.
+- Profundidad de mercado, impuesto a las ganancias y cambios de ratio de CEDEAR: estos últimos dependen de cargarlos
+  a mano (la guardia de prima evita valuar mal mientras tanto).
 - El impuesto a las ganancias no se modela.
 - Los archivos `alpha/paper/libro.csv` y `alpha/paper/senales.csv` de la rama del PR son el piloto de fase 2 y no
   forman parte del registro de fase 3.

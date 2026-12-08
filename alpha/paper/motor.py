@@ -98,7 +98,7 @@ class Estado:
 
 def valuar(est: Estado, libro: dict, fx: float) -> dict:
     """Valor a punto medio (o último si no hay puntas). fx = ARS por USD (CCL)."""
-    v = {s: est.qty[s] * libro[s].medio for s in SIMBOLOS}
+    v = {s: (est.qty[s] * libro[s].medio if est.qty[s] else 0.0) for s in SIMBOLOS}  # 0 × precio faltante = 0
     cash_ars = est.cash_usd * fx
     tot = sum(v.values()) + cash_ars
     w = {s: (v[s] / tot if tot > 0 else 0.0) for s in SIMBOLOS}
@@ -131,8 +131,11 @@ def rebalancear(est: Estado, pesos_obj: dict, libro: dict, fx: float, ref_ars: d
     deseo = {}
     for s in SIMBOLOS:
         m = libro[s].medio
-        tgt = int(math.floor(pesos_obj[s] * V / m + 1e-9)) if m and m > 0 and not math.isnan(m) else est.qty[s]
+        ok = m and m > 0 and not math.isnan(m) and not math.isnan(V)
+        tgt = int(math.floor(pesos_obj[s] * V / m + 1e-9)) if ok else est.qty[s]
         deseo[s] = tgt - est.qty[s]
+        if not ok and pesos_obj[s] > 0 and est.qty[s] == 0:
+            deseo[s] = 0  # sin precio no se puede dimensionar: queda pendiente (ver abajo)
     filas, completo = {}, True
     # ventas primero (liberan efectivo); en compras va primero SPXL: cada CEDEAR SPXL mueve 3 veces más exposición,
     # así el faltante por redondeo o por comisiones cae sobre SPY, que es más fino
@@ -148,7 +151,8 @@ def rebalancear(est: Estado, pesos_obj: dict, libro: dict, fx: float, ref_ars: d
                 "costo_spread_ars": 0.0, "slippage_ars": 0.0, "costo_total_ars": 0.0, "costo_modelo_ars": 0.0,
                 "precio_referencia_ars": ref_ars.get(s, float("nan")), "shortfall_vs_ref_ars": 0.0,
                 "fx_ccl": fx, "cash_usd_delta": 0.0}
-        if d != 0 and not p.valida:
+        sin_precio = not (p.medio and p.medio > 0 and not math.isnan(p.medio)) or math.isnan(V)
+        if (d != 0 and not p.valida) or (sin_precio and pesos_obj[s] > 0):
             fila.update(cant_pendiente=abs(d), motivo_pendiente="libro_invalido")
             completo = False
         elif d < 0:
@@ -202,7 +206,8 @@ def _ejec(q, px, p: Punta, monto, f, s, ref_ars, venta: bool) -> dict:
 
 
 def estado_desde_ejecuciones(filas_ejec: list[dict]) -> dict:
-    """Reconstruye el estado de cada cartera solo desde el registro de ejecuciones (aportes + operaciones).
+    """Reconstruye el estado de cada cartera solo desde el registro de ejecuciones (aportes, operaciones, dividendos,
+    intereses de la liquidez y ajustes por cambio de ratio).
     Se usa para continuar entre corridas y, en la auditoría, para verificar las fotos diarias de carteras."""
     st = {k: Estado() for k in IDS}
     for r in filas_ejec:
@@ -210,7 +215,7 @@ def estado_desde_ejecuciones(filas_ejec: list[dict]) -> dict:
         if k not in st:
             continue
         q = int(float(r.get("cant_ejecutada") or 0))
-        if r["lado"] == "compra":
+        if r["lado"] in ("compra", "ajuste_ratio"):   # ajuste_ratio: cantidad con signo (cambio de ratio del CEDEAR)
             st[k].qty[r["simbolo"]] += q
         elif r["lado"] == "venta":
             st[k].qty[r["simbolo"]] -= q

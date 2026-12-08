@@ -166,7 +166,7 @@ def auditar(datos: str | None = None) -> dict:
     # 6. duplicados y huecos
     for nombre, k, key in (("senales", "señales", ("fin_de_mes", "estrategia_id")),
                            ("carteras", "fotos diarias", ("fecha", "cartera")),
-                           ("ejecuciones", "ejecuciones", ("run_id", "cartera", "simbolo")),
+                           ("ejecuciones", "ejecuciones", ("run_id", "cartera", "simbolo", "lado", "senal")),
                            ("corridas", "corridas", ("run_id",))):
         cnt = Counter(tuple(r[c] for c in key) for r in rows[nombre])
         dup = [x for x, v in cnt.items() if v > 1]
