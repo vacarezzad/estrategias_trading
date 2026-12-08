@@ -3,6 +3,10 @@
 Estado: **parte 1 de 2 (señal inicial), 2026-12-05.** La parte 2, sobre las primeras ejecuciones y fotos de cartera,
 se agrega cuando corra la primera rueda disponible (prevista el miércoles 2026-12-09).
 
+> **Corrección 2026-12-08** (auditoría independiente pre-ejecución): esta parte dice que el 7 de diciembre era no
+> laborable y que no habría rueda. Es un error: BYMA operó ese día. Las corridas programadas arrancaron 11,5 horas
+> tarde y la rueda se perdió. El texto original se mantiene abajo sin cambios.
+
 ## 1. Activación
 
 | Ítem | Valor |

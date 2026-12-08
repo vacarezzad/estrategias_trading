@@ -37,8 +37,12 @@ class Mercado:
         self.book = {"SPY": [9990, 10010, 10_000, 10_000, 10_000], "SPXL": [4990, 5010, 10_000, 10_000, 5000]}
         self.ggal_ba, self.ggal_ny = 10_000.0, 100.0
         self.caidas = set()           # fuentes que fallan
+        self.eventos = []
+        self.ny_fijo = {}             # dividendos / desdoblamientos que publica "Yahoo"
+        self.irx = ("2026-12-04", 3.6)
         mp.setattr(R, "DATOS", str(tmp / "datos"))
-        for n in ("fetch_data912", "fetch_byma", "fetch_yf_intraday", "fetch_yf_quote", "fetch_daily", "fetch_bls"):
+        for n in ("fetch_data912", "fetch_byma", "fetch_yf_intraday", "fetch_yf_quote", "fetch_daily", "fetch_bls",
+                  "fetch_eventos_yf", "fetch_irx"):
             mp.setattr(R, n, getattr(self, n))
         idx = pd.bdate_range("1993-02-01", "2026-12-04")
         lvl = pd.Series(np.linspace(30, 700, len(idx)), idx)  # tendencia alcista sin caídas
@@ -69,9 +73,9 @@ class Mercado:
         self._chk("yahoo")
         d = self.hoy if self.abierto else "2026-12-04"
         h = f"{d}T15:40:00-03:00"
-        spy_ny = self.book["SPY"][4] * 60 / 1000
+        spy_ny = self.ny_fijo.get("SPY", self.book["SPY"][4] * 60 / 1000)
         return {"SPY": {"ultimo": spy_ny, "hora_dato": h, "volumen": 1}, "GGAL": {"ultimo": self.ggal_ny, "hora_dato": h,
-                "volumen": 1}, "SPXL": {"ultimo": 200.0, "hora_dato": h, "volumen": 1},
+                "volumen": 1}, "SPXL": {"ultimo": self.book["SPXL"][4] * 25 / 1000, "hora_dato": h, "volumen": 1},
                 "SPY.BA": {"ultimo": 10000.0, "hora_dato": h, "volumen": 1}}
 
     def fetch_yf_quote(self, t):
@@ -80,6 +84,14 @@ class Mercado:
     def fetch_daily(self):
         self._chk("yahoo_diario")
         return self.adj, self.adj
+
+    def fetch_eventos_yf(self):
+        self._chk("yahoo")
+        return list(self.eventos)
+
+    def fetch_irx(self):
+        self._chk("yahoo")
+        return self.irx
 
     def fetch_bls(self):
         self._chk("bls")
@@ -168,7 +180,8 @@ def test_shock_de_precios_sin_crear_ni_destruir_patrimonio(mk):
     hoy = {r["cartera"]: r for r in csv_("carteras") if r["fecha"] == "2026-12-10"}
     for k, r in hoy.items():
         if k in ("A", "B", "B2", "C", "SPY_BH", "CTE_A", "CTE_B", "CTE_B2", "CTE_C"):
-            esperado = int(q[k]["qty_SPY"]) * 8000 + int(q[k]["qty_SPXL"]) * 2000 + float(q[k]["cash_usd"]) * 1000
+            cash = float(q[k]["cash_usd"]) * (1 + (0.036 - 0.01) / 365)   # 1 día de interés: IRX 3,6% − 1 pp
+            esperado = int(q[k]["qty_SPY"]) * 8000 + int(q[k]["qty_SPXL"]) * 2000 + cash * 1000
             assert abs(float(r["valor_ars"]) - esperado) < 1e-6, k
 
 
@@ -180,8 +193,9 @@ def test_shock_ccl_solo_cambia_la_conversion(mk):
     hoy = {r["cartera"]: r for r in csv_("carteras") if r["fecha"] == "2026-12-10"}
     for k, r in hoy.items():
         ced = int(q[k]["qty_SPY"]) * 10_000 + int(q[k]["qty_SPXL"]) * 5_000
-        assert abs(float(r["valor_usd"]) - (ced / 1300 + float(q[k]["cash_usd"]))) < 1e-9
-        assert abs(float(r["valor_ars"]) - (ced + float(q[k]["cash_usd"]) * 1300)) < 1e-6
+        cash = float(q[k]["cash_usd"]) * (1 + 0.026 / 365)
+        assert abs(float(r["valor_usd"]) - (ced / 1300 + cash)) < 1e-9
+        assert abs(float(r["valor_ars"]) - (ced + cash * 1300)) < 1e-6
 
 
 def test_parcial_y_pendiente_se_completa(mk):
@@ -193,7 +207,7 @@ def test_parcial_y_pendiente_se_completa(mk):
     assert a["motivo_pendiente"] == "cantidad_insuficiente_en_punta" and a["objetivo_completo"] == "False"
     mk.book["SPXL"] = [4990, 5010, 10_000, 10_000, 5000]
     dia(mk, "2026-12-10")
-    a2 = [r for r in csv_("ejecuciones") if r["cartera"] == "A" and r["fecha"] == "2026-12-10"]
+    a2 = [r for r in csv_("ejecuciones") if r["cartera"] == "A" and r["fecha"] == "2026-12-10" and r["lado"] != "interes"]
     assert a2 and all(r["objetivo_completo"] == "True" for r in a2)
     assert O.reconstruir(R.DATOS)["errores"] == []
 
@@ -362,14 +376,24 @@ def test_ccl_de_respaldo_si_falla_ggal(mk):
     assert c["fx_fuente"] == "CCL_SPY" and abs(float(c["fx_ccl"]) - 1000) < 1e-9
 
 
-@HALLAZGO
-def test_H_sin_cotizacion_de_spxl_no_debe_anular_carteras_sin_spxl(mk):
-    """Si SPXL no tiene puntas ni último, las carteras sin SPXL (B, B2, SPY_BH) deberían operar y valuarse."""
+def test_A4_sin_cotizacion_de_spxl_no_anula_carteras_sin_spxl(mk):
+    """A4 (corregido): si SPXL no tiene puntas ni último, las carteras sin SPXL (B, B2, SPY_BH) operan y se valúan;
+    las que necesitan SPXL compran SPY y dejan SPXL pendiente."""
     dia(mk, "2026-12-05", "19:00")
     mk.book["SPXL"] = [0, 0, 0, 0, 0]
     dia(mk, "2026-12-09")
+    mk.book["SPXL"] = [4990, 5010, 10_000, 10_000, 5000]
     fotos = {r["cartera"]: r for r in csv_("carteras")}
     assert "SPY_BH" in fotos and not math.isnan(float(fotos["SPY_BH"]["valor_ars"]))
+    a = [r for r in csv_("ejecuciones") if r["cartera"] == "A" and r["simbolo"] == "SPXL"][0]
+    assert a["motivo_pendiente"] == "libro_invalido" and a["objetivo_completo"] == "False"
+    # al día siguiente con SPXL cotizando, completa; y si vuelve a faltar, valúa con el último medio registrado
+    dia(mk, "2026-12-10")
+    mk.book["SPXL"] = [0, 0, 0, 0, 0]
+    dia(mk, "2026-12-11")
+    f11 = {r["cartera"]: r for r in csv_("carteras") if r["fecha"] == "2026-12-11"}
+    assert float(f11["A"]["px_SPXL_medio"]) == 5000.0 and len(f11) == 9
+    assert O.reconstruir(R.DATOS)["errores"] == []
 
 
 @HALLAZGO
@@ -382,43 +406,109 @@ def test_H_spread_extraordinario_no_debe_ejecutarse(mk):
     assert int(a["cant_ejecutada"]) == 0
 
 
-@HALLAZGO
-def test_H_volumen_de_la_rueda_anterior_no_debe_abrir_el_mercado(mk):
-    """Feriado en BYMA: Yahoo no tiene barras de hoy, pero BYMA open data sigue mostrando el volumen de la rueda
-    anterior (pasó el 8-dic a las 03:17). Hoy eso habilita una ejecución con el libro viejo."""
+def test_A3_volumen_de_la_rueda_anterior_no_abre_el_mercado(mk):
+    """A3 (corregido). Feriado en BYMA: Yahoo no tiene barras de hoy, pero BYMA open data sigue mostrando el volumen de la rueda
+    anterior (pasó el 8-dic a las 03:17). Antes eso habilitaba una ejecución con el libro viejo."""
     dia(mk, "2026-12-05", "19:00")
     mk.abierto, mk.byma_vol = False, 6893.0
     dia(mk, "2026-12-08")
     assert csv_("ejecuciones") == []
 
 
-@HALLAZGO
-def test_H_dividendo_de_spy_debe_acreditarse(mk):
-    """Ex-dividendo: el CEDEAR baja ~0,3% y el tenedor cobra el dividendo. Hoy la cartera solo ve la baja."""
+def test_A1_dividendo_de_spy_se_acredita_neto_de_retencion(mk):
+    """A1 (corregido). Ex-dividendo el 10-dic: USD 1,80 por acción. B&H tenía 99 CEDEARs SPY (ratio 60) al cierre
+    del 9: cobra 99/60 × 1,80 × 0,70 = USD 2,079. Quien compra el mismo día ex no cobra."""
     arrancar(mk)
     antes = {r["cartera"]: r for r in csv_("carteras")}
-    mk.book["SPY"] = [9960, 9980, 10_000, 10_000, 9970]          # −30 ARS por CEDEAR = dividendo
+    mk.eventos = [{"tipo": "dividendo", "simbolo": "SPY", "fecha_ex": "2026-12-10", "valor": 1.80}]
+    mk.book["SPY"] = [9960, 9980, 10_000, 10_000, 9970]          # el CEDEAR baja ~0,3%
     dia(mk, "2026-12-10")
+    div = {r["cartera"]: r for r in csv_("ejecuciones") if r["lado"] == "dividendo"}
+    assert abs(float(div["SPY_BH"]["cash_usd_delta"]) - 99 / 60 * 1.80 * 0.70) < 1e-12
     hoy = {r["cartera"]: r for r in csv_("carteras") if r["fecha"] == "2026-12-10"}
-    assert float(hoy["SPY_BH"]["valor_ars"]) >= float(antes["SPY_BH"]["valor_ars"]) - 1e-6
+    caida = 99 * 30                                                 # ARS
+    cobro = 99 / 60 * 1.80 * 0.70 * 1000
+    interes = float(antes["SPY_BH"]["cash_usd"]) * 0.026 / 365 * 1000
+    assert abs(float(hoy["SPY_BH"]["valor_ars"]) - (float(antes["SPY_BH"]["valor_ars"]) - caida + cobro + interes)) < 1e-6
+    dia(mk, "2026-12-11")                                           # no se acredita dos veces
+    assert len([r for r in csv_("ejecuciones") if r["lado"] == "dividendo"]) == len(div)
+    assert O.reconstruir(R.DATOS)["errores"] == []
 
 
-@HALLAZGO
-def test_H_cambio_de_ratio_del_cedear_no_debe_destruir_patrimonio(mk):
-    """BYMA cambia el ratio del CEDEAR SPY (desdoblamiento 2:1): el precio se divide por 2 y la cantidad se duplica."""
+def test_A1_cambio_de_ratio_sin_cargar_bloquea_y_cargado_ajusta(mk, monkeypatch, tmp_path):
+    """A1 (corregido). Si el CEDEAR SPY pasa de 60:1 a 120:1 sin cargarlo, la prima da −50% y la corrida se bloquea
+    (no se valúa ni se opera). Cargado en eventos_cedear.csv, la cantidad se duplica y el patrimonio se conserva."""
+    from alpha.paper import eventos as EV
     arrancar(mk)
     antes = {r["cartera"]: r for r in csv_("carteras")}
+    mk.ny_fijo["SPY"] = 600.0                                       # el subyacente no se mueve
     mk.book["SPY"] = [4995, 5005, 10_000, 10_000, 5000]
     dia(mk, "2026-12-10")
-    hoy = {r["cartera"]: r for r in csv_("carteras") if r["fecha"] == "2026-12-10"}
-    assert abs(float(hoy["SPY_BH"]["valor_ars"]) / float(antes["SPY_BH"]["valor_ars"]) - 1) < 0.01
+    assert not [r for r in csv_("carteras") if r["fecha"] == "2026-12-10"]
+    assert any(r["tipo"] == "posible_cambio_ratio" for r in csv_("incidentes"))
+    man = tmp_path / "eventos_cedear.csv"
+    man.write_text("fecha_efectiva,simbolo,ratio_anterior,ratio_nuevo,fuente\n2026-12-10,SPY,60,120,prueba\n")
+    monkeypatch.setattr(EV, "MANUAL", str(man))
+    dia(mk, "2026-12-11")
+    hoy = {r["cartera"]: r for r in csv_("carteras") if r["fecha"] == "2026-12-11"}
+    assert int(hoy["SPY_BH"]["qty_SPY"]) == 2 * int(antes["SPY_BH"]["qty_SPY"])
+    assert abs(float(hoy["SPY_BH"]["valor_ars"]) / float(antes["SPY_BH"]["valor_ars"]) - 1) < 0.001
 
 
-@HALLAZGO
-def test_H_liquidez_debe_rendir_lo_que_dice_la_spec(mk):
-    """fase2_spec: 'La liquidez rinde la tasa de T-bills − 1 pp (piso 0)'. El motor no acredita interés."""
-    est = motor.Estado(cash_usd=1000.0)
-    libro = {"SPY": motor.Punta(9990, 10010, 1e4, 1e4), "SPXL": motor.Punta(4990, 5010, 1e4, 1e4)}
-    assert hasattr(motor, "devengar_liquidez")
-    v0 = motor.valuar(est, libro, 1000.0)["valor_usd"]
-    assert v0 == 1000.0
+def test_A2_liquidez_rinde_tbills_menos_1pp(mk):
+    """A2 (corregido). fase2_spec: la liquidez rinde T-bills − 1 pp (piso 0), por días corridos / 365."""
+    arrancar(mk)
+    c0 = {r["cartera"]: float(r["cash_usd"]) for r in csv_("carteras")}
+    mk.irx = ("2026-12-11", 0.5)                      # tasa bajo 1%: piso 0
+    dia(mk, "2026-12-14")                             # lunes: 5 días desde el 9 con IRX 3,6% registrado el 9
+    i = {r["cartera"]: float(r["cash_usd_delta"]) for r in csv_("ejecuciones") if r["lado"] == "interes"}
+    # la tasa vigente al devengar es la última registrada (0,5% -> piso 0)
+    assert all(v == 0.0 for v in i.values())
+    mk.irx = ("2026-12-14", 4.6)
+    dia(mk, "2026-12-16")
+    i2 = [r for r in csv_("ejecuciones") if r["lado"] == "interes" and r["fecha"] == "2026-12-16"]
+    for r in i2:
+        assert abs(float(r["cash_usd_delta"]) - c0[r["cartera"]] * 0.036 * 2 / 365) < 1e-9   # 10 decimales
+    assert O.reconstruir(R.DATOS)["errores"] == []
+
+
+# ============================================================================ A5: métricas relativas
+def test_A5_beta_te_alfa_y_referencias_equivalentes():
+    """Serie sintética: la estrategia rinde exactamente 1,5 × SPY por día y la liquidez 0. Entonces β = 1,5,
+    TE = 0,5·σ_SPY·√252, la referencia β-equivalente y la vol-equivalente coinciden con la estrategia (dif. 0) y el
+    alfa anual no se muestra con menos de 252 ruedas."""
+    import random
+    from alpha.paper import dashboard as D
+    rnd = random.Random(7)
+    for n, alfa_visible in ((70, False), (260, True)):
+        fechas = [str(d.date()) for d in pd.bdate_range("2027-01-04", periods=n + 1)]
+        rb = [0.0] + [rnd.gauss(0.0004, 0.01) for _ in range(n)]
+        vb, vs = [1000.0], [1000.0]
+        for r in rb[1:]:
+            vb.append(vb[-1] * (1 + r))
+            vs.append(vs[-1] * (1 + 1.5 * r))
+        g = pd.DataFrame({"fecha": fechas, "valor_usd": vs})
+        bh = pd.DataFrame({"fecha": fechas, "valor_usd": vb})
+        res = D.relativas(g, bh, None)
+        m = sum(rb[1:]) / n
+        sd = (sum((r - m) ** 2 for r in rb[1:]) / (n - 1)) ** 0.5
+        assert res["n_obs_rel"] == n
+        assert abs(res["beta"] - 1.5) < 1e-9 and abs(res["k_vol"] - 1.5) < 1e-9
+        assert abs(res["te_anual"] - 0.5 * sd * 252 ** 0.5) < 1e-9
+        assert abs(res["dif_vs_beta_eq_pp"]) < 1e-9 and abs(res["dif_vs_vol_eq_pp"]) < 1e-9
+        assert (not math.isnan(res["alfa_anual"])) == alfa_visible
+        if alfa_visible:
+            assert abs(res["alfa_anual"]) < 1e-12
+    # con pocas observaciones no se informa nada relativo
+    corto = D.relativas(g.head(30), bh.head(30), None)
+    assert math.isnan(corto["beta"]) and math.isnan(corto["te_anual"])
+
+
+def test_A5_liquidez_de_referencia_sin_mirar_adelante():
+    """La tasa de la liquidez entre t−1 y t usa el último ^IRX publicado hasta t−1, nunca uno posterior."""
+    from alpha.paper import dashboard as D
+    mac = pd.DataFrame({"serie": ["^IRX", "^IRX"], "periodo": ["2027-01-04", "2027-01-06"], "valor": ["5.0", "50.0"]})
+    r = D.tasa_liquidez_diaria(pd.Series(["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07"]), mac)
+    assert r[0] == 0.0
+    assert abs(r[1] - 0.04 / 365) < 1e-15 and abs(r[2] - 0.04 / 365) < 1e-15   # el 50% del 6 no se usa el 6
+    assert abs(r[3] - 0.49 / 365) < 1e-15

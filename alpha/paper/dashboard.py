@@ -25,6 +25,8 @@ SALIDA = os.environ.get("ALPHA_PAPER_SALIDA") or os.path.join(HERE, "salida")
 MIN_DIAS_CAGR = 90       # días corridos
 MIN_OBS_VOL = 20         # observaciones diarias
 MIN_OBS_SHARPE = 60
+MIN_OBS_BETA = 60        # beta, tracking error y referencias equivalentes (ex post)
+MIN_OBS_ALFA_ANUAL = 252 # alfa anualizado: recién con un año de ruedas
 # paleta categórica validada (3 series por panel: estrategia, su exposición constante, SPY)
 COL = {"estr": "#257de0", "cte": "#f47230", "spy": "#00b894"}
 INK, INK2, GRID, BASE = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
@@ -42,8 +44,60 @@ def _num(df, cols):
     return df
 
 
-def metricas(car: pd.DataFrame, eje: pd.DataFrame, sen: pd.DataFrame) -> pd.DataFrame:
+def tasa_liquidez_diaria(fechas: pd.Series, mac: pd.DataFrame | None) -> pd.Series:
+    """Rendimiento de la liquidez entre fechas consecutivas: max(IRX − 1 pp, 0) × días / 365, con la última tasa
+    ^IRX publicada hasta la fecha anterior (sin mirar adelante). Sin datos de tasa: 0."""
+    f = pd.to_datetime(pd.Series(fechas).reset_index(drop=True))
+    out = pd.Series(0.0, index=range(len(f)))
+    if mac is None or mac.empty or "serie" not in mac:
+        return out
+    irx = mac[mac.serie == "^IRX"].copy()
+    if irx.empty:
+        return out
+    irx["periodo"] = pd.to_datetime(irx.periodo)
+    irx["valor"] = pd.to_numeric(irx.valor, errors="coerce")
+    irx = irx.dropna(subset=["valor"]).sort_values("periodo")
+    for i in range(1, len(f)):
+        prev = irx[irx.periodo <= f[i - 1]]
+        if len(prev):
+            out[i] = max(prev.valor.iloc[-1] / 100 - 0.01, 0.0) * (f[i] - f[i - 1]).days / 365
+    return out
+
+
+def relativas(g: pd.DataFrame, bh: pd.DataFrame, mac: pd.DataFrame | None) -> dict:
+    """A5: beta, tracking error y alfa contra SPY B&H, y dos referencias analíticas EX POST (no carteras operadas):
+    beta-equivalente r = β·r_SPY + (1−β)·r_liq y vol-equivalente k = σ_s/σ_SPY, r = k·r_SPY + (1−k)·r_liq."""
+    nan = float("nan")
+    res = {"n_obs_rel": 0, "beta": nan, "te_anual": nan, "alfa_anual": nan,
+           "dif_vs_beta_eq_pp": nan, "dif_vs_vol_eq_pp": nan, "k_vol": nan}
+    if bh is None or bh.empty:
+        return res
+    a = g[["fecha", "valor_usd"]].merge(bh[["fecha", "valor_usd"]], on="fecha", suffixes=("_s", "_b")).sort_values("fecha")
+    if len(a) < 2:
+        return res
+    rs = a.valor_usd_s.pct_change().iloc[1:].reset_index(drop=True)
+    rb = a.valor_usd_b.pct_change().iloc[1:].reset_index(drop=True)
+    rc = tasa_liquidez_diaria(a.fecha, mac).iloc[1:].reset_index(drop=True)
+    n = len(rs)
+    res["n_obs_rel"] = n
+    if n < MIN_OBS_BETA or rb.var() <= 0:
+        return res
+    beta = float(((rs - rs.mean()) * (rb - rb.mean())).sum() / ((rb - rb.mean()) ** 2).sum())
+    k = float(rs.std() / rb.std())
+    r_beta = beta * rb + (1 - beta) * rc
+    r_vol = k * rb + (1 - k) * rc
+    acum = lambda r: float((1 + r).prod() - 1)  # noqa: E731
+    res.update(beta=beta, k_vol=k, te_anual=float((rs - rb).std() * math.sqrt(252)),
+               dif_vs_beta_eq_pp=(acum(rs) - acum(r_beta)) * 100,
+               dif_vs_vol_eq_pp=(acum(rs) - acum(r_vol)) * 100)
+    if n >= MIN_OBS_ALFA_ANUAL:
+        res["alfa_anual"] = float((rs - rc - beta * (rb - rc)).mean() * 252)
+    return res
+
+
+def metricas(car: pd.DataFrame, eje: pd.DataFrame, sen: pd.DataFrame, mac: pd.DataFrame | None = None) -> pd.DataFrame:
     out = []
+    bh = car[car.cartera == "SPY_BH"]
     ret_final = {}
     for k in motor.IDS:
         g = car[car.cartera == k].sort_values("fecha")
@@ -88,6 +142,7 @@ def metricas(car: pd.DataFrame, eje: pd.DataFrame, sen: pd.DataFrame) -> pd.Data
             "incidentes_liquidez": int(len(incompletas)),
             "ejecuciones_incompletas": int(incompletas.fecha.nunique()) if len(incompletas) else 0,
             "orden_pendiente": str(g.orden_pendiente.iloc[-1]) == "True",
+            **relativas(g, bh, mac),
         })
     M = pd.DataFrame(out)
     if M.empty:
@@ -166,6 +221,8 @@ COLS = [("nombre", "Cartera", "s"), ("capital_inicial_usd", "Capital inicial USD
         ("retorno_acum_ars", "Retorno acum. (ARS)", "pct"), ("cagr", "CAGR", "pct"),
         ("dd_actual", "DD actual", "pct"), ("dd_max", "DD máx.", "pct"), ("vol_anual", "Vol. anual", "pct"),
         ("sharpe", "Sharpe", "f2"), ("dif_vs_spy_pp", "Dif. vs SPY", "pp"), ("dif_vs_cte_pp", "Dif. vs constante", "pp"),
+        ("beta", "Beta vs SPY", "f2"), ("te_anual", "Tracking error", "pct"), ("alfa_anual", "Alfa anual", "pct"),
+        ("dif_vs_beta_eq_pp", "Dif. vs β-equiv. (ex post)", "pp"), ("dif_vs_vol_eq_pp", "Dif. vs vol-equiv. (ex post)", "pp"),
         ("costos_obs_ars", "Costos obs. ARS", "usd"), ("costos_modelo_ars", "Costos modelo ARS", "usd"),
         ("turnover", "Rotación", "x"), ("expo_media", "Expo. media", "x"), ("expo_max", "Expo. máx.", "x"),
         ("senales", "Señales", "s"), ("cambios_exposicion", "Cambios expo.", "s"), ("rebalanceos", "Rebalanceos", "s"),
@@ -178,7 +235,7 @@ def construir() -> dict:
     eje = _num(_df("ejecuciones"), ["cant_ejecutada", "cant_deseada", "costo_total_ars", "costo_modelo_ars"])
     sen = _num(_df("senales"), ["exposicion"])
     cor, inc, mer = _df("corridas"), _df("incidentes"), _df("mercado")
-    M = metricas(car, eje, sen) if not car.empty else pd.DataFrame()
+    M = metricas(car, eje, sen, _df("macro")) if not car.empty else pd.DataFrame()
     os.makedirs(SALIDA, exist_ok=True)
     if not M.empty:
         M.to_csv(os.path.join(SALIDA, "metricas.csv"), index=False)
@@ -205,7 +262,8 @@ def secciones(d: dict) -> dict:
     else:
         info["aviso"] = (f"Datos prospectivos desde {M.inicio.min()} ({int(M.dias_obs.max())} ruedas). CAGR se muestra "
                          f"desde {MIN_DIAS_CAGR} días, volatilidad desde {MIN_OBS_VOL} ruedas y Sharpe desde "
-                         f"{MIN_OBS_SHARPE}. Con menos de 24 meses ninguna diferencia es evidencia estadística "
+                         f"{MIN_OBS_SHARPE}; beta, tracking error y referencias equivalentes desde {MIN_OBS_BETA} y alfa anual "
+                         f"desde {MIN_OBS_ALFA_ANUAL}. Con menos de 24 meses ninguna diferencia es evidencia estadística "
                          "(ver PROTOCOLO.md).")
     return info
 
@@ -220,7 +278,11 @@ def escribir_md(d: dict):
     if not M.empty:
         L += ["## Métricas por cartera", ""] + _tabla_md(M, COLS) + [""]
         L += ["Costos: observados = comisión + derechos + IVA + medio spread pagado; modelo = `costs.per_side` "
-              "(escenario base de fase 1.5) sobre el mismo monto. Rotación = monto operado acumulado / valor medio.", ""]
+              "(escenario base de fase 1.5) sobre el mismo monto. Rotación = monto operado acumulado / valor medio.", "",
+              "Retorno absoluto (USD) y diferencias son cosas distintas: \"Dif. vs SPY\" es retorno acumulado menos el de "
+              "SPY B&H; \"Dif. vs constante\" compara con la cartera de exposición constante operada con los mismos "
+              "costos. β-equivalente y vol-equivalente son referencias analíticas EX POST (β y σ se estiman con los "
+              "mismos datos que se evalúan; la liquidez rinde T-bills − 1 pp): no son carteras operadas ni ex ante.", ""]
         L += ["![Carteras](graficos/carteras.png)", ""]
     if not sen.empty:
         L += ["## Señales mensuales", "", "| Fin de mes | Registrada | Estrategia | Exposición | SPY | SPXL | Liquidez | "

@@ -19,8 +19,9 @@ Un cambio en las reglas, parámetros o supuestos de ejecución es una estrategia
 
 ## 2. Calendario de revisiones
 
-La fecha base es la primera rueda con ejecución (prevista el 2026-12-09: el 7 de diciembre es día no laborable y el
-8 feriado nacional).
+La fecha base es la primera rueda con ejecución efectiva, sea cual sea (prevista el 2026-12-09). Corrección del
+2026-12-08: el 7 de diciembre BYMA operó, pero GitHub corrió los horarios de ese día 11,5 horas tarde y la rueda se
+perdió (incidente `corrida_faltante`); el 8 fue feriado. Las fechas de la tabla se corren si la base cambia.
 
 | Revisión | Fecha aproximada | Foco |
 |---|---|---|

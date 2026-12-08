@@ -18,6 +18,13 @@ import os
 COMISION, DERECHOS, IVA = 0.005, 0.0005, 0.21     # README §3 (tarifario IOL, escenario base)
 TASA = (COMISION + DERECHOS) * (1 + IVA)           # 0,006655 por lado
 CAPITAL_ARS = 1_000_000.0
+RETENCION = 0.30                                    # retención de EE.UU. sobre dividendos (README)
+RATIO = {"SPY": 60.0, "SPXL": 25.0}
+
+
+def _fecha(x):
+    import datetime as _dt
+    return _dt.date.fromisoformat(x[:10])
 EXPO_CTE = {"CTE_A": 1.379, "CTE_B": 1.120, "CTE_B2": 1.104, "CTE_C": 1.263, "SPY_BH": 1.0}
 
 
@@ -125,6 +132,11 @@ def f(x, default=float("nan")):
 
 
 # ----------------------------------------------------------------------------- contabilidad independiente
+def _medio(m):
+    b, a, u = f(m["bid"]), f(m["ask"]), f(m["ultimo"])
+    return (b + a) / 2 if b > 0 and a >= b else u
+
+
 def reconstruir(datos: str) -> dict:
     """Recorre corridas en orden; para cada corrida aplica sus ejecuciones con los precios de mercado.csv de esa
     corrida y compara con lo registrado. Devuelve errores y el estado final por cartera."""
@@ -136,6 +148,26 @@ def reconstruir(datos: str) -> dict:
     for r in mercado:
         if r["fuente"] == "data912" and r["simbolo"] in ("SPY", "SPXL"):
             libro[(r["run_id"], r["simbolo"])] = r
+    macro = leer(datos, "macro")
+    eventos = leer(datos, "eventos")
+    orden = {c["run_id"]: i for i, c in enumerate(corridas)}
+
+    def tenencia(k, sym, fecha_ex):
+        q = 0
+        for e in ejec:
+            if e["cartera"] == k and e["simbolo"] == sym and e["fecha"] < fecha_ex:
+                n = int(f(e["cant_ejecutada"], 0))
+                q += n if e["lado"] in ("compra", "ajuste_ratio") else (-n if e["lado"] == "venta" else 0)
+        return q
+
+    def ratio_al(sym, fecha):
+        r = RATIO[sym]
+        for ev in sorted((x for x in eventos if x["tipo"] == "ratio_cedear" and x["simbolo"] == sym),
+                         key=lambda x: x["fecha_ex"]):
+            if ev["fecha_ex"] <= fecha:
+                r = f(ev["valor"])
+        return r
+
     errores, st, conservacion = [], {}, []
     for c in corridas:
         run = c["run_id"]
@@ -158,6 +190,31 @@ def reconstruir(datos: str) -> dict:
                         errores.append(f"{run} {k}: aporte {e['cash_usd_delta']} != {usd}")
                     s["cash_usd"] += usd
                     s["aporte_ars"] += CAPITAL_ARS
+                elif e["lado"] == "interes":
+                    # T-bills − 1 pp (piso 0) × días corridos / 365 sobre el efectivo previo
+                    irx = [r for r in macro if r["serie"] == "^IRX" and orden[r["run_id"]] <= orden[run]]
+                    tasa = max(f(sorted(irx, key=lambda r: r["periodo"])[-1]["valor"]) / 100 - 0.01, 0) if irx else 0
+                    ult = s.get("ult_interes", s.get("inicio"))
+                    dias = (_fecha(e["fecha"]) - _fecha(ult)).days
+                    esperado = s["cash_usd"] * tasa * dias / 365
+                    if abs(f(e["cash_usd_delta"]) - esperado) > 1e-9:
+                        errores.append(f"{run} {k}: interés {e['cash_usd_delta']} != {esperado}")
+                    s["cash_usd"] += esperado
+                    s["ult_interes"] = e["fecha"]
+                elif e["lado"] == "dividendo":
+                    sym, fex = e["simbolo"], e["senal"].split(":")[2]
+                    ev = [r for r in eventos if r["tipo"] == "dividendo" and r["simbolo"] == sym and r["fecha_ex"] == fex
+                          and orden[r["run_id"]] <= orden[run]]
+                    q_ex = tenencia(k, sym, fex)
+                    esperado = q_ex / ratio_al(sym, fex) * f(ev[-1]["valor"]) * (1 - RETENCION) if ev else float("nan")
+                    if not abs(f(e["cash_usd_delta"]) - esperado) <= 1e-9:
+                        errores.append(f"{run} {k}: dividendo {e['cash_usd_delta']} != {esperado}")
+                    s["cash_usd"] += esperado
+                elif e["lado"] == "ajuste_ratio":
+                    s[e["simbolo"]] += int(f(e["cant_ejecutada"]))
+                    s["cash_usd"] += f(e["cash_usd_delta"])
+                if e["lado"] == "aporte":
+                    s["inicio"] = e["fecha"]
             v_antes = s["SPY"] * mid["SPY"] + s["SPXL"] * mid["SPXL"] + s["cash_usd"] * fx
             costos = 0.0
             for e in es:
@@ -211,8 +268,14 @@ def reconstruir(datos: str) -> dict:
             mid = {}
             for sym in ("SPY", "SPXL"):
                 m = libro.get((run, sym))
-                b, a, u = f(m["bid"]), f(m["ask"]), f(m["ultimo"])
+                b, a, u = (f(m["bid"]), f(m["ask"]), f(m["ultimo"])) if m else (0, 0, 0)
                 mid[sym] = (b + a) / 2 if b > 0 and a >= b else u
+                if not mid[sym] > 0:
+                    # sin cotización: el último medio válido de una corrida ANTERIOR (nunca posterior)
+                    previos = [orden[rr] for (rr, ss) in libro if ss == sym and orden.get(rr, 1e18) < orden[run]
+                               and _medio(libro[(rr, ss)]) > 0]
+                    rr = [r for r, i in orden.items() if previos and i == max(previos)]
+                    mid[sym] = _medio(libro[(rr[0], sym)]) if rr else float("nan")
             v = s["SPY"] * mid["SPY"] + s["SPXL"] * mid["SPXL"] + s["cash_usd"] * fx
             if not (abs(v - f(p["valor_ars"])) <= 1e-4):
                 errores.append(f"{run} {p['cartera']}: valor {p['valor_ars']} != {v:.4f}")

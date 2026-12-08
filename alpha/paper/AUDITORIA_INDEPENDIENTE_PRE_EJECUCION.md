@@ -4,6 +4,11 @@ Fecha: 2026-12-08 (antes de la primera rueda con ejecución). Alcance: `alpha/pa
 (commit de código `94c2e7e`, registros hasta `9d378e8`). Restricciones respetadas: no se modificó ninguna estrategia,
 parámetro, registro ni regla del protocolo; no se corrigió nada antes de presentar estos hallazgos.
 
+> **Actualización 2026-12-08, tarde.** Diego aprobó corregir C1, A1-A5 y M3 (no M2). Están implementadas y probadas
+> (sección 8). Estado: **pendiente de re-auditar la primera rueda ejecutada**; si el oráculo no encuentra diferencias
+> sobre los registros reales, el dictamen pasa a APROBADO CON OBSERVACIONES. El texto de las secciones 1 a 7 es el
+> dictamen original y no se modificó.
+
 ## 1. Resumen ejecutivo
 
 **Dictamen: NO APROBADO en su estado actual.** Pasa a **APROBADO CON OBSERVACIONES** si se corrigen el hallazgo
@@ -235,3 +240,26 @@ deben pasar), y repetir esta auditoría sobre la primera rueda ejecutada.
 **Primera ejecución:** si ocurre antes de las correcciones, su contabilidad igual será auditable y válida como
 registro, porque los dividendos recién impactan desde el 18-dic y la liquidez está en 0. Lo que no está garantizado
 es que ocurra.
+
+## 8. Correcciones aplicadas (2026-12-08, aprobadas por Diego)
+
+Todas hacia adelante: no se reescribió ninguna fila. El cambio queda registrado como incidente
+`correccion_operativa` en la primera corrida con el código nuevo. Estrategias, parámetros y protocolo sin cambios
+(`SPEC_SHA256` intacto).
+
+| Id | Qué se hizo | Diferencia con lo recomendado | Prueba |
+|---|---|---|---|
+| C1 | Horarios cada 10 minutos de 15:00 a 16:50 ART (12 por día). Solo la primera corrida en rueda ejecuta; las demás registran mercado. | Se mantiene la franja del cierre del diseño original (15:47) en lugar de 11:10-16:50: una demora de hasta ~2 h todavía cae en rueda. | workflow desplegado; `test_reinicio_de_corrida_no_duplica` (idempotencia) |
+| M3 | El workflow hace `git fetch` + `reset --hard` de la rama antes de correr. | — | desplegado |
+| A1 | `eventos.py` + `eventos.csv` (dividendos y desdoblamientos de Yahoo; cambios de ratio cargados a mano en `eventos_cedear.csv`). Dividendo neto de 30% de retención acreditado en USD sobre los CEDEARs al cierre previo a la fecha ex; ajuste de cantidades en cambios de ratio. Guardia: prima > ±15% contra el valor teórico bloquea ejecución y valuación. | Se acredita en la fecha ex (convención de retorno total, sin desfase contra la caída del precio) y no en la de pago. Umbral 15% en lugar de 10%: la prima normal es ±1-3% y un cambio de ratio produce ≥ 50%. | `test_A1_dividendo_*`, `test_A1_cambio_de_ratio_*` |
+| A2 | Interés diario de la liquidez en USD: max(^IRX − 1 pp, 0) × días / 365, con la última tasa publicada; ^IRX se registra en `macro.csv`. Va antes de los cobros del día. | — | `test_A2_liquidez_*`; el oráculo recalcula cada fila |
+| A3 | BYMA cuenta como abierto solo con barras de Yahoo .BA fechadas hoy. Sin Yahoo, no se ejecuta (incidente `apertura_no_verificable`). | Sin calendario de feriados versionado: la fecha de la barra ya distingue feriado de rueda. | `test_A3_volumen_*` |
+| A4 | Sin cotización: se valúa con el último medio registrado (incidente `precio_de_respaldo`), `0 × precio faltante = 0`, el símbolo sin puntas queda pendiente y el resto opera. | — | `test_A4_sin_cotizacion_*` (también reconstruido por el oráculo, que busca el último medio válido de corridas anteriores) |
+| A5 | Tablero: beta y tracking error contra SPY B&H (≥ 60 ruedas), alfa anual (≥ 252), diferencia contra β-equivalente y vol-equivalente, ambas rotuladas ex post. | Las referencias se calculan sin costos (son analíticas); la comparación con costos ya la da la exposición constante operada. | `test_A5_*` |
+
+Pendientes no aprobados: **M2** (no ejecutar con spread > 3%) sigue como prueba `xfail` porque cambia un supuesto
+de ejecución y necesita aprobación aparte. M1, M4-M7 y B1-B7 siguen como recomendaciones.
+
+Pruebas: `alpha/paper/tests` y `alpha/paper/auditoria_independiente` pasan completas (27 pasan, 1 omitida por
+red, 1 `xfail` = M2). El oráculo reconstruye sin errores los registros reales actuales y los de las pruebas con
+dividendos, interés, cambio de ratio y precio de respaldo.

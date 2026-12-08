@@ -29,6 +29,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))
 from alpha import fase2_spec as spec  # noqa: E402
+from alpha.paper import eventos as EV  # noqa: E402
 from alpha.paper import ledger  # noqa: E402
 from alpha.paper import motor  # noqa: E402
 
@@ -37,7 +38,11 @@ UA = {"User-Agent": "Mozilla/5.0 (research paper log)"}
 INICIO = "2026-11-30"          # primera señal del período prospectivo (24 meses: hasta la señal de 2028-11-30)
 FIN = "2028-11-30"
 DATOS = os.environ.get("ALPHA_PAPER_DATOS") or os.path.join(HERE, "datos")  # otra ruta solo para pruebas
-ARCHIVOS = ("corridas", "macro", "mercado", "senales", "ejecuciones", "carteras", "incidentes")
+ARCHIVOS = ("corridas", "macro", "mercado", "senales", "ejecuciones", "carteras", "incidentes", "eventos")
+# Cada corrección operativa se registra una vez como incidente `correccion_operativa` (no reescribe filas).
+VERSION_MOTOR = ("v2 2026-12-08: correcciones de la auditoría pre-ejecución C1 (horarios), M3 (sincronización), "
+                 "A1 (dividendos y ratios), A2 (interés de la liquidez T-bills − 1 pp), A3 (apertura con datos de hoy), "
+                 "A4 (precio de respaldo si falta cotización), A5 (beta, alfa, TE y referencias equivalentes)")
 SPEC_FILE = os.path.join(os.path.dirname(HERE), "fase2_spec.py")
 CEDEARS = ["SPY", "SPXL", "SPYD", "SPXLD"]
 YF_INTRA = ["SPY", "SPXL", "GGAL", "SPY.BA", "SPXL.BA", "GGAL.BA"]
@@ -111,6 +116,30 @@ def fetch_daily():
     adj.index = pd.to_datetime(adj.index).tz_localize(None)
     cl.index = adj.index
     return adj, cl
+
+
+def fetch_eventos_yf() -> list[dict]:
+    """Dividendos y desdoblamientos de SPY y SPXL publicados por Yahoo desde el inicio del período."""
+    import yfinance as yf
+    out = []
+    for t in ("SPY", "SPXL"):
+        tk = yf.Ticker(t)
+        for tipo, ser in (("dividendo", tk.dividends), ("split_subyacente", tk.splits)):
+            for d, v in ser.items():
+                f = pd.Timestamp(d).tz_localize(None).date().isoformat() if pd.Timestamp(d).tzinfo else \
+                    pd.Timestamp(d).date().isoformat()
+                if f >= INICIO and float(v) > 0:
+                    out.append({"tipo": tipo, "simbolo": t, "fecha_ex": f, "valor": float(v)})
+    return out
+
+
+def fetch_irx() -> tuple[str, float]:
+    """Tasa de T-bills a 13 semanas (^IRX, % anual) del último cierre disponible."""
+    import yfinance as yf
+    d = yf.download("^IRX", period="15d", auto_adjust=False, progress=False)["Close"]
+    d = d.iloc[:, 0] if hasattr(d, "columns") else d
+    d = d.dropna()
+    return pd.Timestamp(d.index[-1]).date().isoformat(), float(d.iloc[-1])
 
 
 def fetch_bls() -> pd.Series:
@@ -191,7 +220,9 @@ def paso_mercado(ctx: dict) -> dict:
     ccl_ggal = g_mid * RATIO_GGAL / nyse_last("GGAL") if nyse_last("GGAL") > 0 else float("nan")
     s = d912.get("SPY") or {}
     s_mid = (_num(s.get("px_bid"), 0) + _num(s.get("px_ask"), 0)) / 2 if _num(s.get("px_bid"), 0) > 0 else _num(s.get("c"))
-    ccl_spy = s_mid * motor.RATIO["SPY"] / nyse_last("SPY") if nyse_last("SPY") > 0 else float("nan")
+    evs = _rows("eventos")
+    ratio = {sym: EV.ratio_vigente(sym, t.date().isoformat(), evs) for sym in motor.RATIO}
+    ccl_spy = s_mid * ratio["SPY"] / nyse_last("SPY") if nyse_last("SPY") > 0 else float("nan")
     if not math.isnan(ccl_ggal) and ccl_ggal > 0:
         fx, fx_src = ccl_ggal, "CCL_GGAL"
     elif not math.isnan(ccl_spy) and ccl_spy > 0:
@@ -211,7 +242,7 @@ def paso_mercado(ctx: dict) -> dict:
         und = sym.rstrip("D") if sym.endswith("D") else sym
         moneda = "USD" if sym.endswith("D") else "ARS"
         mid = (bid + ask) / 2 if bid > 0 and ask >= bid else float("nan")
-        teor = nyse_last(und) / motor.RATIO[und] * (fx if moneda == "ARS" else 1.0) if und in motor.RATIO else float("nan")
+        teor = nyse_last(und) / ratio[und] * (fx if moneda == "ARS" else 1.0) if und in ratio else float("nan")
         rows.append({**base, "fuente": "data912", "mercado": "BYMA", "simbolo": sym, "liquidacion": "24hs",
                      "moneda": moneda, "bid": bid, "ask": ask, "q_bid": qb, "q_ask": qa, "ultimo": last,
                      "volumen": _num(x.get("v")), "monto_operado": float("nan"), "n_operaciones": _num(x.get("q_op")),
@@ -266,13 +297,42 @@ def paso_mercado(ctx: dict) -> dict:
 
     hoy = t.date().isoformat()
     abierto_yf = any(yfi.get(k, {}).get("hora_dato", "")[:10] == hoy for k in ("SPY.BA", "SPXL.BA", "GGAL.BA"))
-    abierto_byma = any(_num(x.get("volume"), 0) > 0 for x in byma)
     abierto_nyse = any(yfi.get(k, {}).get("hora_dato", "")[:10] == hoy for k in ("SPY", "SPXL", "GGAL"))
-    fuentes_apertura = bool(byma) or any(k in yfi for k in ("SPY.BA", "SPXL.BA", "GGAL.BA"))
-    byma_abierto = abierto_yf or abierto_byma
-    if not fuentes_apertura and dia_habil(t):  # sin cómo verificar: no se ejecuta
-        ctx["incidente"]("apertura_no_verificable", "alto", "No se pudo verificar si BYMA operó hoy; no se ejecuta")
-    return {"libro": libro, "fx": fx, "fx_fuente": fx_src, "byma_abierto": byma_abierto, "nyse_abierto": abierto_nyse}
+    # A3: BYMA open data no trae fecha (en un feriado sigue mostrando el volumen de la rueda anterior), así que solo
+    # cuenta como abierto si Yahoo tiene barras .BA FECHADAS HOY. Sin Yahoo no se puede verificar: no se ejecuta.
+    fuentes_apertura = any(k in yfi for k in ("SPY.BA", "SPXL.BA", "GGAL.BA"))
+    byma_abierto = abierto_yf
+    if not fuentes_apertura and en_horario(t):
+        ctx["incidente"]("apertura_no_verificable", "alto", "Sin barras de Yahoo .BA no se puede verificar que BYMA "
+                         "opere hoy; no se ejecuta")
+    # A4: si un CEDEAR no tiene punto medio, se valúa con el último precio medio registrado en carteras (y no se opera)
+    previas = _rows("carteras")
+    for sym in motor.SIMBOLOS:
+        p = libro.get(sym)
+        if p is not None and p.medio > 0 and not math.isnan(p.medio):
+            continue
+        resp = float("nan")
+        for r in reversed(previas):
+            v = _num(r.get(f"px_{sym}_medio"))
+            if v > 0:
+                resp = v
+                break
+        libro[sym] = motor.Punta(p.bid if p else 0.0, p.ask if p else 0.0, p.q_bid if p else 0.0,
+                                 p.q_ask if p else 0.0, resp)
+        ctx["incidente"]("precio_de_respaldo", "medio", f"{sym} sin cotización válida; se valúa con el último medio "
+                         f"registrado ({resp}) y no se opera")
+    # guardia de cambio de ratio no cargado: prima absurda contra el valor teórico
+    bloqueo = False
+    for r in rows:
+        if r["fuente"] == "data912" and r["simbolo"] in motor.SIMBOLOS:
+            pr = _num(r["prima_vs_teorico"])
+            if not math.isnan(pr) and abs(pr) > EV.UMBRAL_PRIMA_RATIO:
+                bloqueo = True
+                ctx["incidente"]("posible_cambio_ratio", "critico", f"{r['simbolo']}: prima {pr:+.1%} contra el valor "
+                                 "teórico. Si BYMA cambió el ratio, cargarlo en alpha/paper/eventos_cedear.csv. No se "
+                                 "ejecuta ni se valúa hasta resolverlo")
+    return {"libro": libro, "fx": fx, "fx_fuente": fx_src, "byma_abierto": byma_abierto, "nyse_abierto": abierto_nyse,
+            "bloqueo": bloqueo}
 
 
 def paso_macro(ctx: dict) -> pd.Series:
@@ -410,7 +470,7 @@ def paso_ejecucion(ctx: dict, mk: dict):
     for k in motor.IDS:
         c = motor.CARTERA[k]
         obj = "inicial" if c["tipo"] == "bh" else ult
-        mias = [r for r in ejec if r["cartera"] == k]
+        mias = [r for r in ejec if r["cartera"] == k and r["lado"] not in EV.LADOS_EVENTO]
         if any(r["senal"] == obj and r["objetivo_completo"] == "True" for r in mias):
             continue
         if any(r["fecha"] == hoy for r in mias):  # un intento por cartera y día (evita duplicados)
@@ -430,7 +490,11 @@ def paso_ejecucion(ctx: dict, mk: dict):
         for f in filas:
             nuevas.append({**comun, "exposicion_objetivo": e_obj, "peso_obj_SPY": w["SPY"], "peso_obj_SPXL": w["SPXL"],
                            "objetivo_completo": completo, **f})
-            if f["motivo_pendiente"] in ("cantidad_insuficiente_en_punta", "libro_invalido"):
+            if f["motivo_pendiente"] == "libro_invalido" and not f["cant_deseada"]:
+                ctx["incidente"]("ejecucion_incompleta", "medio",
+                                 f"{k} {f['simbolo']}: sin cotización válida no se puede calcular cuántos CEDEARs "
+                                 f"comprar (peso objetivo {w[f['simbolo']]:.4f}); queda pendiente para la próxima corrida")
+            elif f["motivo_pendiente"] in ("cantidad_insuficiente_en_punta", "libro_invalido"):
                 ctx["incidente"]("ejecucion_incompleta", "medio",
                                  f"{k} {f['simbolo']} {f['lado']}: ejecutado {f['cant_ejecutada']} de {f['cant_deseada']} "
                                  f"({f['motivo_pendiente']}); el resto queda pendiente")
@@ -458,6 +522,118 @@ def _fila_aporte(cap_usd: float, fx: float) -> dict:
             "qty_post": float("nan"), "cash_usd_post": cap_usd}
 
 
+def _fila_evento(comun: dict, lado: str, sym: str, cash_usd: float, qty: int, detalle: str, fx: float) -> dict:
+    f = _fila_aporte(0.0, fx)
+    f.update({**comun, "exposicion_objetivo": float("nan"), "peso_obj_SPY": float("nan"), "peso_obj_SPXL": float("nan"),
+              "objetivo_completo": "", "simbolo": sym, "lado": lado, "cant_ejecutada": qty, "cash_usd_delta": cash_usd,
+              "cash_usd_post": float("nan"), "motivo_pendiente": detalle})
+    return f
+
+
+def paso_registro_eventos(ctx: dict):
+    """A1: registra eventos corporativos (Yahoo + carga manual de ratios). Va ANTES de leer el mercado, para que la
+    prima contra el valor teórico ya use un cambio de ratio cargado hoy."""
+    prev = _rows("eventos")
+    vig = EV.vigentes(prev)
+    nuevos = []
+    fuente = []
+    try:
+        fuente += [{**e, "fuente": "yfinance"} for e in fetch_eventos_yf()]
+        ctx["fuentes_ok"].append("yfinance_eventos")
+    except Exception as e:  # noqa: BLE001
+        ctx["incidente"]("fuente_caida", "medio", f"eventos corporativos (Yahoo): {e}")
+    for m in EV.leer_manual():
+        fuente.append({"tipo": "ratio_cedear", "simbolo": m["simbolo"], "fecha_ex": m["fecha_efectiva"],
+                       "valor": float(m["ratio_nuevo"]), "fuente": f"manual: {m.get('fuente', '')}",
+                       "detalle": f"ratio anterior {m['ratio_anterior']}"})
+    for e in fuente:
+        key = (e["tipo"], e["simbolo"], e["fecha_ex"])
+        old = vig.get(key)
+        if old is not None and abs(_num(old["valor"]) - e["valor"]) < 1e-12:
+            continue
+        det = e.get("detalle", "") + (f" (revisión de {old['valor']})" if old is not None else "")
+        row = {"run_id": ctx["run_id"], "hora_consulta": ctx["stamp"], "fuente": e["fuente"], "tipo": e["tipo"],
+               "simbolo": e["simbolo"], "fecha_ex": e["fecha_ex"], "valor": e["valor"], "detalle": det.strip()}
+        nuevos.append(row)
+        vig[key] = {k: str(v) for k, v in row.items()}
+        if e["tipo"] == "split_subyacente":
+            ctx["incidente"]("split_subyacente", "alto", f"{e['simbolo']} desdobla {e['valor']} el {e['fecha_ex']}: "
+                             "verificar si BYMA cambia el ratio del CEDEAR y cargarlo en eventos_cedear.csv")
+    ctx["n"]["eventos"] = ledger.append(path("eventos"), nuevos)
+
+
+def paso_eventos(ctx: dict, mk: dict, rueda: bool):
+    """A1/A2: registra la tasa de T-bills; en rueda, aplica ratios, dividendos e intereses."""
+    vig = EV.vigentes(_rows("eventos"))
+    # tasa de T-bills en macro.csv (una fila por fecha nueva)
+    try:
+        f_irx, irx = fetch_irx()
+        ctx["fuentes_ok"].append("yfinance_irx")
+        ya = {(r["serie"], r["periodo"]) for r in _rows("macro")}
+        if ("^IRX", f_irx) not in ya:
+            ledger.append(path("macro"), [{"run_id": ctx["run_id"], "hora_consulta": ctx["stamp"],
+                                           "fuente": "Yahoo Finance", "serie": "^IRX", "periodo": f_irx, "valor": irx,
+                                           "tipo": "nueva_publicacion", "valor_anterior": float("nan")}])
+    except Exception as e:  # noqa: BLE001
+        ctx["incidente"]("fuente_caida", "medio", f"^IRX (Yahoo): {e}")
+    if not rueda:
+        return
+    irx_rows = sorted((r for r in _rows("macro") if r["serie"] == "^IRX"), key=lambda r: r["periodo"])
+    irx_pct = _num(irx_rows[-1]["valor"]) if irx_rows else float("nan")
+    if not irx_rows:
+        ctx["incidente"]("sin_tasa_liquidez", "medio", "Sin ^IRX registrado: no se devenga interés de la liquidez")
+    hoy = ctx["t"].date().isoformat()
+    fx, libro = mk["fx"], mk["libro"]
+    ejec = _rows("ejecuciones")
+    estados = motor.estado_desde_ejecuciones(ejec)
+    filas = []
+    for k in motor.IDS:
+        mias = [r for r in ejec if r["cartera"] == k]
+        aportes = [r for r in mias if r["lado"] == "aporte"]
+        if not aportes:
+            continue
+        hechos = {r["senal"] for r in mias if r["lado"] in EV.LADOS_EVENTO}
+        comun = {"run_id": ctx["run_id"], "hora": ctx["stamp"], "fecha": hoy, "cartera": k, "intento": 0}
+        est = estados[k]
+        # interés de la liquidez desde el último devengamiento (o el aporte), sobre el efectivo que hubo en el
+        # período: va antes que los cobros del día
+        ult = max([r["fecha"] for r in mias if r["lado"] == "interes"] + [aportes[0]["fecha"]])
+        dias = (pd.Timestamp(hoy) - pd.Timestamp(ult)).days
+        i_usd = EV.interes(est.cash_usd, irx_pct, dias)
+        if dias > 0 and est.cash_usd > 0 and not math.isnan(irx_pct):
+            filas.append(_fila_evento({**comun, "senal": f"interes:{hoy}"}, "interes", "USD", i_usd, 0,
+                                      f"USD {est.cash_usd:.6f} × max(IRX {irx_pct:g}% − 1 pp, 0) × {dias}/365", fx))
+            est.cash_usd += i_usd
+        # cambios de ratio del CEDEAR
+        for (tipo, sym, f), e in sorted(vig.items(), key=lambda x: x[0][2]):
+            clave = f"ratio:{sym}:{f}"
+            if tipo != "ratio_cedear" or f > hoy or clave in hechos:
+                continue
+            ant = EV.ratio_vigente(sym, (pd.Timestamp(f) - pd.Timedelta(days=1)).date().isoformat(),
+                                   [x for x in vig.values() if x["fecha_ex"] < f])
+            nuevo_q = est.qty[sym] * _num(e["valor"]) / ant
+            q_int = int(math.floor(nuevo_q + 1e-9))
+            frac_usd = (nuevo_q - q_int) * libro[sym].medio / fx if est.qty[sym] else 0.0
+            filas.append(_fila_evento({**comun, "senal": clave}, "ajuste_ratio", sym, frac_usd, q_int - est.qty[sym],
+                                      f"ratio {ant:g} -> {_num(e['valor']):g}", fx))
+            est.qty[sym] = q_int
+            est.cash_usd += frac_usd
+        # dividendos
+        for (tipo, sym, f), e in sorted(vig.items(), key=lambda x: x[0][2]):
+            clave = f"div:{sym}:{f}"
+            if tipo != "dividendo" or f > hoy or clave in hechos:
+                continue
+            q = EV.cantidad_al(ejec, k, sym, f)
+            if q <= 0:
+                continue
+            r_ = EV.ratio_vigente(sym, f, list(vig.values()))
+            usd = q / r_ * _num(e["valor"]) * (1 - EV.RETENCION_DIV)
+            filas.append(_fila_evento({**comun, "senal": clave}, "dividendo", sym, usd, 0,
+                                      f"{q} CEDEARs / {r_:g} × USD {_num(e['valor']):g} × (1 − {EV.RETENCION_DIV:g})", fx))
+            est.cash_usd += usd
+    ctx["n"]["ejecuciones_eventos"] = ledger.append(path("ejecuciones"), filas)
+
+
 def paso_carteras(ctx: dict, mk: dict):
     hoy = ctx["t"].date().isoformat()
     ejec = _rows("ejecuciones")
@@ -473,9 +649,12 @@ def paso_carteras(ctx: dict, mk: dict):
         if not aportes or (hoy, k) in hechas:
             continue
         v = motor.valuar(estados[k], libro, fx)
+        if math.isnan(v["valor_ars"]):
+            ctx["incidente"]("valuacion_imposible", "alto", f"{k}: sin precio para valuar; no se registra la foto")
+            continue
         ops = [r for r in mias if r["lado"] in ("compra", "venta")]
         cap_usd = sum(_num(r["cash_usd_delta"]) for r in aportes)
-        ult = mias[-1]
+        ult = [r for r in mias if r["lado"] not in EV.LADOS_EVENTO][-1]
         rows.append({"run_id": ctx["run_id"], "fecha": hoy, "hora": ctx["stamp"], "cartera": k,
                      "nombre": motor.CARTERA[k]["nombre"], "qty_SPY": estados[k].qty["SPY"],
                      "qty_SPXL": estados[k].qty["SPXL"], "cash_usd": estados[k].cash_usd,
@@ -532,6 +711,9 @@ def main(now: pd.Timestamp | None = None) -> int:
             incidente("spec_modificada", "critico", f"sha256 de fase2_spec.py = {spec_sha}; esperado {spec_esperado()}. "
                       "No se calculan señales ni ejecuciones.")
         paso_huecos(ctx, previas)
+        if not any(r["tipo"] == "correccion_operativa" and r["detalle"] == VERSION_MOTOR for r in _rows("incidentes")):
+            incidente("correccion_operativa", "bajo", VERSION_MOTOR)
+        paso_registro_eventos(ctx)
         mk = paso_mercado(ctx)
         unrate = paso_macro(ctx)
         adj = cl = None
@@ -542,7 +724,9 @@ def main(now: pd.Timestamp | None = None) -> int:
             incidente("fuente_caida", "alto", f"yfinance diario: {e}")
         if spec_ok and adj is not None and len(unrate):
             paso_senal(ctx, adj, cl, unrate)
-        rueda = en_horario(t) and mk.get("byma_abierto", False)
+        rueda = en_horario(t) and mk.get("byma_abierto", False) and not mk.get("bloqueo", False)
+        if spec_ok:
+            paso_eventos(ctx, mk, rueda)
         if dia_habil(t) and not en_horario(t):
             incidente("corrida_fuera_de_rueda", "medio", f"Corrida a las {t.time()} fuera de 11:00-17:00; no se ejecuta")
         elif en_horario(t) and not mk.get("byma_abierto", False):
