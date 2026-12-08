@@ -1,12 +1,13 @@
 name: Proyecto Alpha - paper trading prospectivo (fase 3, sin dinero real)
 
 # Simulación: registra mercado, señales y ejecuciones VIRTUALES. No envía órdenes, no conecta cuentas, no usa Supabase.
-# Los cron de GitHub solo corren desde la rama por defecto. Dos horarios por redundancia (GitHub puede demorar o
-# saltear corridas programadas); la segunda corrida del día no repite ejecuciones ni fotos (claves idempotentes).
+# Los cron de GitHub solo corren desde la rama por defecto y pueden demorarse horas (el 7-dic-2026 se demoraron
+# 11,5 h y se perdió la rueda). Por eso hay 12 horarios entre las 15:00 y las 16:50 hora argentina (cierre de la rueda
+# de BYMA a las 17:00): la primera corrida en rueda de cada día ejecuta y valúa; las demás solo registran el mercado
+# (claves idempotentes: un intento de ejecución y una foto por cartera y día).
 on:
   schedule:
-    - cron: "47 18 * * 1-5"   # 15:47 hora argentina (rueda BYMA 11:00-17:00)
-    - cron: "17 19 * * 1-5"   # 16:17 hora argentina (respaldo)
+    - cron: "*/10 18-19 * * 1-5"   # 15:00, 15:10, ..., 16:50 hora argentina
   workflow_dispatch:
     inputs:
       prueba:
@@ -31,6 +32,8 @@ jobs:
       PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba }}
     steps:
       - uses: actions/checkout@v5
+      - name: Sincronizar con la última versión de la rama (evita correr sobre registros viejos)
+        run: git fetch origin "${GITHUB_REF_NAME}" && git reset --hard FETCH_HEAD && git log --oneline -1
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
