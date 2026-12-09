@@ -4,7 +4,7 @@ Simulación prospectiva sin dinero real. Reglas congeladas en `alpha/fase2_spec.
 
 > Todavía no hay ejecuciones: las carteras arrancan en la primera corrida con BYMA en rueda posterior a la primera señal. Las métricas aparecen desde ese día.
 
-Corridas registradas: 3; última: 2026-12-08T03:28:35-03:00 (ok)
+Corridas registradas: 4; última: 2026-12-08T23:56:26-03:00 (ok)
 
 ## Señales mensuales
 
@@ -15,15 +15,15 @@ Corridas registradas: 3; última: 2026-12-08T03:28:35-03:00 (ok)
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | True | True | False | False | -4.2% |
 
-## Último libro registrado (2026-12-08T03:28:35-03:00)
+## Último libro registrado (2026-12-08T23:56:26-03:00)
 
 | Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SPY | 20970.0 | 21110.0 | 4.0 | 40.0 | 0.67% | +0.09% | 108778.0 |
-| SPXL | 15570.0 | 15920.0 | 48.0 | 50.0 | 2.22% | -0.65% | 6893.0 |
-| GGAL | 4655.0 | 4685.0 | 2298.0 | 100.0 | 0.64% | n/d | 562923.0 |
+| SPY | 0 | 0 | 0 | 0 | n/d | n/d | 0.0 |
+| SPXL | 0 | 0 | 0 | 0 | n/d | n/d | 0.0 |
+| GGAL | 0 | 0 |  |  | n/d | n/d | 0.0 |
 
-CCL GGAL 1749.0636204333 · CCL SPY 1750.6344741358
+CCL GGAL 1746.6392382628 · CCL SPY 1739.4906363885
 
 ## Incidentes (últimos 15)
 
@@ -33,6 +33,8 @@ CCL GGAL 1749.0636204333 · CCL SPY 1750.6344741358
 | 2026-12-08T03:17:26-03:00 | corrida_faltante | alto | No hubo corrida el 2026-12-07 (día hábil) |
 | 2026-12-08T03:17:26-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 03:17:26.186165 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-08T03:28:35-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 03:28:35.784861 fuera de 11:00-17:00; no se ejecuta |
+| 2026-12-08T23:56:26-03:00 | correccion_operativa | bajo | v2 2026-12-08: correcciones de la auditoría pre-ejecución C1 (horarios), M3 (sincronización), A1 (dividendos y ratios), A2 (interés de la liquidez T-bills − 1 p |
+| 2026-12-08T23:56:26-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 23:56:26.974670 fuera de 11:00-17:00; no se ejecuta |
 
 ## Corridas (últimas 10)
 
@@ -41,4 +43,5 @@ CCL GGAL 1749.0636204333 · CCL SPY 1750.6344741358
 | 2026-12-05T21:07:22-03:00 | workflow_dispatch | False | False | 1753.0153117706 | ok | 1 |
 | 2026-12-08T03:17:26-03:00 | schedule | False | True | 1749.063670412 | parcial | 2 |
 | 2026-12-08T03:28:35-03:00 | schedule | False | True | 1749.0636204333 | ok | 1 |
+| 2026-12-08T23:56:26-03:00 | schedule | False | False | 1746.6392382628 | ok | 2 |
 
