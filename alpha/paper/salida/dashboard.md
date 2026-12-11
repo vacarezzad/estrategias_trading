@@ -4,7 +4,7 @@ Simulación prospectiva sin dinero real. Reglas congeladas en `alpha/fase2_spec.
 
 > Todavía no hay ejecuciones: las carteras arrancan en la primera corrida con BYMA en rueda posterior a la primera señal. Las métricas aparecen desde ese día.
 
-Corridas registradas: 5; última: 2026-12-10T04:11:49-03:00 (parcial)
+Corridas registradas: 6; última: 2026-12-11T05:42:30-03:00 (ok)
 
 ## Señales mensuales
 
@@ -15,15 +15,15 @@ Corridas registradas: 5; última: 2026-12-10T04:11:49-03:00 (parcial)
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | True | True | False | False | -4.2% |
 
-## Último libro registrado (2026-12-10T04:11:49-03:00)
+## Último libro registrado (2026-12-11T05:42:30-03:00)
 
 | Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SPY | 21140.0 | 21160.0 | 7500.0 | 106.0 | 0.09% | +0.05% | 334739.0 |
-| SPXL | 16070.0 | 16150.0 | 3000.0 | 3000.0 | 0.50% | +0.23% | 14165.0 |
-| GGAL | 4760.0 | 4772.5 | 192.0 | 324.0 | 0.26% | n/d | 3504650.0 |
+| SPY | 20550.0 | 20590.0 | 62.0 | 7500.0 | 0.19% | -0.19% | 891690.0 |
+| SPXL | 13970.0 | 14020.0 | 3000.0 | 3000.0 | 0.36% | -0.20% | 38502.0 |
+| GGAL | 4875.0 | 4885.0 | 300.0 | 5000.0 | 0.20% | n/d | 3416022.0 |
 
-CCL GGAL 1750.3672714379 · CCL SPY 1751.2385513283
+CCL GGAL 1757.925057552 · CCL SPY 1754.5705694824
 
 ## Incidentes (últimos 15)
 
@@ -37,6 +37,7 @@ CCL GGAL 1750.3672714379 · CCL SPY 1751.2385513283
 | 2026-12-08T23:56:26-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 23:56:26.974670 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-10T04:11:49-03:00 | corrida_faltante | alto | No hubo corrida el 2026-12-09 (día hábil) |
 | 2026-12-10T04:11:49-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 04:11:49.067005 fuera de 11:00-17:00; no se ejecuta |
+| 2026-12-11T05:42:30-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 05:42:30.939656 fuera de 11:00-17:00; no se ejecuta |
 
 ## Corridas (últimas 10)
 
@@ -47,4 +48,5 @@ CCL GGAL 1750.3672714379 · CCL SPY 1751.2385513283
 | 2026-12-08T03:28:35-03:00 | schedule | False | True | 1749.0636204333 | ok | 1 |
 | 2026-12-08T23:56:26-03:00 | schedule | False | False | 1746.6392382628 | ok | 2 |
 | 2026-12-10T04:11:49-03:00 | schedule | False | False | 1750.3672714379 | parcial | 2 |
+| 2026-12-11T05:42:30-03:00 | schedule | False | False | 1757.925057552 | ok | 1 |
 
