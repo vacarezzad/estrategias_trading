@@ -19,17 +19,18 @@ Un cambio en las reglas, parámetros o supuestos de ejecución es una estrategia
 
 ## 2. Calendario de revisiones
 
-La fecha base es la primera rueda con ejecución efectiva, sea cual sea (prevista el 2026-12-09). Corrección del
+La fecha base es la primera rueda con ejecución efectiva: **2026-12-16** (estaba prevista el 2026-12-09; se perdieron
+las ruedas del 7, 9, 10, 11, 14 y 15 por demoras de GitHub, ver AUDITORIA_INICIAL.md parte 2). Corrección del
 2026-12-08: el 7 de diciembre BYMA operó, pero GitHub corrió los horarios de ese día 11,5 horas tarde y la rueda se
 perdió (incidente `corrida_faltante`); el 8 fue feriado. Las fechas de la tabla se corren si la base cambia.
 
 | Revisión | Fecha aproximada | Foco |
 |---|---|---|
-| 30 días | 2027-01-08 | A: ¿corre todos los días, registra bien, ejecuta las señales? Primer rebalanceo mensual completo (señal 2026-12-31) |
-| 90 días | 2027-03-09 | A: estabilidad de fuentes, costos observados vs modelados, liquidez de SPXL |
-| 6 meses | 2027-06-09 | A + primer vistazo a B, sin conclusiones |
-| 12 meses | 2027-12-09 | A + B con bandas ex ante a 12 meses (informativo) |
-| 24 meses | 2028-12-11 | Evaluación final A + B (sección 4) |
+| 30 días | 2027-01-15 | A: ¿corre todos los días, registra bien, ejecuta las señales? Primer rebalanceo mensual completo (señal 2026-12-31) |
+| 90 días | 2027-03-16 | A: estabilidad de fuentes, costos observados vs modelados, liquidez de SPXL |
+| 6 meses | 2027-06-16 | A + primer vistazo a B, sin conclusiones |
+| 12 meses | 2027-12-16 | A + B con bandas ex ante a 12 meses (informativo) |
+| 24 meses | 2028-12-18 | Evaluación final A + B (sección 4) |
 
 **Las revisiones no autorizan cambios de estrategia.** Solo pueden decidir correcciones operativas o, si la calidad
 operativa falla, suspender la evaluación y declararla no concluyente.
