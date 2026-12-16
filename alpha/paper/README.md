@@ -8,7 +8,7 @@ mostraba en el momento de cada corrida; nada se recalcula hacia atrás.
 |---|---|
 | Especificación | `alpha/fase2_spec.py`, sha256 `a0f199b47164e3b772b3e3738cc7c8ab01257199ca6ce4f647b1174aa1cc29c0` (en `SPEC_SHA256`) |
 | Período | señales de fin de mes desde 2026-11-30 hasta 2028-11-30 (25 señales, 24 meses de tenencia) |
-| Automatización | `.github/workflows/alpha_paper.yml` en la rama por defecto, días hábiles cada 10 minutos de 15:00 a 16:50 (hora argentina); ejecuta la primera corrida en rueda del día |
+| Automatización | `.github/workflows/alpha_paper.yml` en la rama por defecto, lanzado por una tarea programada de Claude (`workflow_dispatch`) los días hábiles a las 15:15 y 16:15 (hora argentina), con el cron de GitHub cada 10 minutos de 15:00 a 16:50 como respaldo; ejecuta la primera corrida en rueda del día |
 | Registros | `alpha/paper/datos/*.csv` (solo agregado, encadenados con hash) + `datos/insumos/senal_*.json` |
 | Derivados | `alpha/paper/salida/` (tablero, métricas, auditoría; se regeneran en cada corrida) |
 | Protocolo | [`PROTOCOLO.md`](PROTOCOLO.md) |

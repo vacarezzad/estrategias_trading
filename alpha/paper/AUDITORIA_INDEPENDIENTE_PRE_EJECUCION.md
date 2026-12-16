@@ -4,6 +4,10 @@ Fecha: 2026-12-08 (antes de la primera rueda con ejecución). Alcance: `alpha/pa
 (commit de código `94c2e7e`, registros hasta `9d378e8`). Restricciones respetadas: no se modificó ninguna estrategia,
 parámetro, registro ni regla del protocolo; no se corrigió nada antes de presentar estos hallazgos.
 
+> **Dictamen actualizado 2026-12-16: APROBADO CON OBSERVACIONES.** La re-auditoría de la primera rueda ejecutada
+> (16-dic) no encontró diferencias: el oráculo independiente reconstruye las 27 ejecuciones y las 9 fotos, y la
+> conservación da 0 en las 9 carteras. Observaciones abiertas en la sección 9.
+>
 > **Actualización 2026-12-08, tarde.** Diego aprobó corregir C1, A1-A5 y M3 (no M2). Están implementadas y probadas
 > (sección 8). Estado: **pendiente de re-auditar la primera rueda ejecutada**; si el oráculo no encuentra diferencias
 > sobre los registros reales, el dictamen pasa a APROBADO CON OBSERVACIONES. El texto de las secciones 1 a 7 es el
@@ -263,3 +267,27 @@ de ejecución y necesita aprobación aparte. M1, M4-M7 y B1-B7 siguen como recom
 Pruebas: `alpha/paper/tests` y `alpha/paper/auditoria_independiente` pasan completas (27 pasan, 1 omitida por
 red, 1 `xfail` = M2). El oráculo reconstruye sin errores los registros reales actuales y los de las pruebas con
 dividendos, interés, cambio de ratio y precio de respaldo.
+
+## 9. Re-auditoría sobre la primera rueda ejecutada (2026-12-16)
+
+**Dictamen: APROBADO CON OBSERVACIONES.**
+
+- La primera ejecución fue el 16-dic, a las 15:16. Entre el 7 y el 15 se perdieron 6 ruedas porque el cron de
+  GitHub corrió una vez por día y de madrugada, aun con los 12 horarios de C1. C1 quedó resuelto con un disparador
+  externo, que Diego aprobó el 16-dic: una tarea programada de Claude lanza `workflow_dispatch` a las 15:15 y 16:15.
+  El cron queda de respaldo.
+- El oráculo reconstruye las 27 ejecuciones y las 9 fotos sin diferencias. Ninguna compra quedó limitada por la
+  punta. El costo observado es de 0,69% en SPY y 0,78% en SPXL, contra 0,82% y 1,27% modelados.
+- No se usó información futura: el libro y el CCL son de la misma consulta (15:16:13) y la señal es del 30-nov.
+- La apertura se detectó con barras de Yahoo .BA fechadas hoy (A3). La distribución de SPXL del 10-dic quedó
+  registrada y no se acreditó, porque nadie tenía SPXL (A1). ^IRX se registra a diario (A2).
+
+Observaciones abiertas, todas para corregir hacia adelante:
+- **O1.** La detección de huecos acepta como cubierto un día con corridas solo de madrugada. Propuesta: exigir una
+  corrida en rueda. Es la corrección más útil ahora.
+- **O2 / M1.** data912 dio puntas entre 0,15% y 0,37% más bajas que BYMA open data en la misma consulta. El efecto
+  es chico y parejo entre carteras.
+- **O3.** La operación depende de la tarea programada.
+- M2, M4-M7 y B1-B7 siguen como estaban en la sección 6.
+
+Detalle en AUDITORIA_INICIAL.md, parte 2.
