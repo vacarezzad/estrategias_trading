@@ -1,13 +1,13 @@
 # Auditoría automática del paper trading (fase 3)
 
 Resultado: **TODOS LOS CONTROLES OK**  
-Generado: 2026-12-16T15:16:22-03:00 (se regenera en cada corrida; la fuente de verdad son los CSV de alpha/paper/datos/)
+Generado: 2026-12-16T16:16:43-03:00 (se regenera en cada corrida; la fuente de verdad son los CSV de alpha/paper/datos/)
 
 | Control | Resultado | Filas | Detalle |
 |---|---|---:|---|
-| cadena de hash: corridas.csv | OK | 10 |  |
+| cadena de hash: corridas.csv | OK | 11 |  |
 | cadena de hash: macro.csv | OK | 52 |  |
-| cadena de hash: mercado.csv | OK | 171 |  |
+| cadena de hash: mercado.csv | OK | 189 |  |
 | cadena de hash: senales.csv | OK | 4 |  |
 | cadena de hash: ejecuciones.csv | OK | 27 |  |
 | cadena de hash: carteras.csv | OK | 9 |  |
@@ -21,16 +21,16 @@ Generado: 2026-12-16T15:16:22-03:00 (se regenera en cada corrida; la fuente de v
 | sin duplicados en señales | OK | 4 |  |
 | sin duplicados en fotos diarias | OK | 9 |  |
 | sin duplicados en ejecuciones | OK | 27 |  |
-| sin duplicados en corridas | OK | 10 |  |
+| sin duplicados en corridas | OK | 11 |  |
 
 ## Resumen
 
-- **corridas**: 10
-- **corridas_por_estado**: {'ok': 7, 'parcial': 3}
+- **corridas**: 11
+- **corridas_por_estado**: {'ok': 8, 'parcial': 3}
 - **dias_habiles_sin_corrida**: ['No hubo corrida el 2026-12-07 (día hábil)', 'No hubo corrida el 2026-12-09 (día hábil)', 'No hubo corrida el 2026-12-14 (día hábil)']
 - **senales_mensuales**: ['2026-11-30']
 - **ejecuciones**: 15
 - **ejecuciones_incompletas**: 0
 - **incidentes_por_tipo**: {'inicio_tardio': 1, 'corrida_faltante': 3, 'corrida_fuera_de_rueda': 7, 'correccion_operativa': 1, 'fuente_caida': 1}
 - **primera_corrida**: 2026-12-05T21:07:22-03:00
-- **ultima_corrida**: 2026-12-16T15:16:13-03:00
+- **ultima_corrida**: 2026-12-16T16:16:35-03:00
