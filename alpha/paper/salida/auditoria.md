@@ -1,17 +1,17 @@
 # Auditoría automática del paper trading (fase 3)
 
 Resultado: **TODOS LOS CONTROLES OK**  
-Generado: 2026-12-17T16:16:49-03:00 (se regenera en cada corrida; la fuente de verdad son los CSV de alpha/paper/datos/)
+Generado: 2026-12-17T18:33:10-03:00 (se regenera en cada corrida; la fuente de verdad son los CSV de alpha/paper/datos/)
 
 | Control | Resultado | Filas | Detalle |
 |---|---|---:|---|
-| cadena de hash: corridas.csv | OK | 13 |  |
+| cadena de hash: corridas.csv | OK | 14 |  |
 | cadena de hash: macro.csv | OK | 53 |  |
-| cadena de hash: mercado.csv | OK | 225 |  |
+| cadena de hash: mercado.csv | OK | 243 |  |
 | cadena de hash: senales.csv | OK | 4 |  |
 | cadena de hash: ejecuciones.csv | OK | 36 |  |
 | cadena de hash: carteras.csv | OK | 18 |  |
-| cadena de hash: incidentes.csv | OK | 14 |  |
+| cadena de hash: incidentes.csv | OK | 15 |  |
 | cadena de hash: eventos.csv | OK | 1 |  |
 | fase2_spec.py sin cambios (sha256 = SPEC_SHA256) | OK | 1 | a0f199b47164e3b772b3e3738cc7c8ab01257199ca6ce4f647b1174aa1cc29c0 |
 | cada señal se calculó con la spec congelada | OK | 4 | 0 distintas |
@@ -21,16 +21,16 @@ Generado: 2026-12-17T16:16:49-03:00 (se regenera en cada corrida; la fuente de v
 | sin duplicados en señales | OK | 4 |  |
 | sin duplicados en fotos diarias | OK | 18 |  |
 | sin duplicados en ejecuciones | OK | 36 |  |
-| sin duplicados en corridas | OK | 13 |  |
+| sin duplicados en corridas | OK | 14 |  |
 
 ## Resumen
 
-- **corridas**: 13
-- **corridas_por_estado**: {'ok': 10, 'parcial': 3}
+- **corridas**: 14
+- **corridas_por_estado**: {'ok': 11, 'parcial': 3}
 - **dias_habiles_sin_corrida**: ['No hubo corrida el 2026-12-07 (día hábil)', 'No hubo corrida el 2026-12-09 (día hábil)', 'No hubo corrida el 2026-12-14 (día hábil)']
 - **senales_mensuales**: ['2026-11-30']
 - **ejecuciones**: 15
 - **ejecuciones_incompletas**: 0
-- **incidentes_por_tipo**: {'inicio_tardio': 1, 'corrida_faltante': 3, 'corrida_fuera_de_rueda': 8, 'correccion_operativa': 1, 'fuente_caida': 1}
+- **incidentes_por_tipo**: {'inicio_tardio': 1, 'corrida_faltante': 3, 'corrida_fuera_de_rueda': 9, 'correccion_operativa': 1, 'fuente_caida': 1}
 - **primera_corrida**: 2026-12-05T21:07:22-03:00
-- **ultima_corrida**: 2026-12-17T16:16:38-03:00
+- **ultima_corrida**: 2026-12-17T18:33:01-03:00
