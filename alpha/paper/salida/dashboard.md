@@ -2,23 +2,23 @@
 
 Simulación prospectiva sin dinero real. Reglas congeladas en `alpha/fase2_spec.py` (sha256 `a0f199b47164e3b7…`). Se regenera en cada corrida.
 
-> Datos prospectivos desde 2026-12-16 (1 ruedas). CAGR se muestra desde 90 días, volatilidad desde 20 ruedas y Sharpe desde 60; beta, tracking error y referencias equivalentes desde 60 y alfa anual desde 252. Con menos de 24 meses ninguna diferencia es evidencia estadística (ver PROTOCOLO.md).
+> Datos prospectivos desde 2026-12-16 (2 ruedas). CAGR se muestra desde 90 días, volatilidad desde 20 ruedas y Sharpe desde 60; beta, tracking error y referencias equivalentes desde 60 y alfa anual desde 252. Con menos de 24 meses ninguna diferencia es evidencia estadística (ver PROTOCOLO.md).
 
-Corridas registradas: 12; última: 2026-12-16T20:36:45-03:00 (ok)
+Corridas registradas: 13; última: 2026-12-17T16:16:38-03:00 (ok)
 
 ## Métricas por cartera
 
 | Cartera | Capital inicial USD | Capital actual USD | Retorno acum. (USD) | Retorno acum. (ARS) | CAGR | DD actual | DD máx. | Vol. anual | Sharpe | Dif. vs SPY | Dif. vs constante | Beta vs SPY | Tracking error | Alfa anual | Dif. vs β-equiv. (ex post) | Dif. vs vol-equiv. (ex post) | Costos obs. ARS | Costos modelo ARS | Rotación | Expo. media | Expo. máx. | Señales | Cambios expo. | Rebalanceos | Incid. liquidez | Ejec. incompletas |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A GT-L 1,5x/0,5x | 571 | 567 | -0.69% | -0.69% | n/d | -0.69% | -0.69% | n/d | n/d | -0.02 pp | +0.00 pp | n/d | n/d | n/d | n/d | n/d | 6,909 | 8,997 | 0.98x | 1.46x | 1.46x | 1 | 0 | 1 | 0 | 0 |
-| B Pánico 1x/1,5x | 571 | 567 | -0.67% | -0.67% | n/d | -0.67% | -0.67% | n/d | n/d | +0.00 pp | +0.01 pp | n/d | n/d | n/d | n/d | n/d | 6,718 | 7,938 | 0.98x | 0.98x | 0.98x | 1 | 0 | 1 | 0 | 0 |
-| B2 Pánico con salida por peligro | 571 | 567 | -0.67% | -0.67% | n/d | -0.67% | -0.67% | n/d | n/d | +0.00 pp | +0.00 pp | n/d | n/d | n/d | n/d | n/d | 6,718 | 7,938 | 0.98x | 0.98x | 0.98x | 1 | 0 | 1 | 0 | 0 |
-| C Combinado (exploratoria) | 571 | 567 | -0.70% | -0.70% | n/d | -0.70% | -0.70% | n/d | n/d | -0.02 pp | -0.01 pp | n/d | n/d | n/d | n/d | n/d | 6,954 | 8,633 | 1.00x | 1.24x | 1.24x | 1 | 0 | 1 | 0 | 0 |
-| SPY comprar y mantener | 571 | 567 | -0.67% | -0.67% | n/d | -0.67% | -0.67% | n/d | n/d | +0.00 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,718 | 7,938 | 0.98x | 0.98x | 0.98x | 0 | 0 | 1 | 0 | 0 |
-| Exposición constante 1.379x (equiv. A) | 571 | 567 | -0.69% | -0.69% | n/d | -0.69% | -0.69% | n/d | n/d | -0.02 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,913 | 8,817 | 0.98x | 1.36x | 1.36x | 1 | 0 | 1 | 0 | 0 |
-| Exposición constante 1.12x (equiv. B) | 571 | 567 | -0.69% | -0.69% | n/d | -0.69% | -0.69% | n/d | n/d | -0.01 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,854 | 8,284 | 0.99x | 1.10x | 1.10x | 1 | 0 | 1 | 0 | 0 |
-| Exposición constante 1.104x (equiv. B2) | 571 | 567 | -0.68% | -0.68% | n/d | -0.68% | -0.68% | n/d | n/d | -0.00 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,750 | 8,115 | 0.98x | 1.06x | 1.06x | 1 | 0 | 1 | 0 | 0 |
-| Exposición constante 1.263x (equiv. C) | 571 | 567 | -0.68% | -0.68% | n/d | -0.68% | -0.68% | n/d | n/d | -0.01 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,814 | 8,468 | 0.98x | 1.22x | 1.22x | 1 | 0 | 1 | 0 | 0 |
+| A GT-L 1,5x/0,5x | 571 | 595 | 4.13% | 3.81% | n/d | 0.00% | -0.69% | n/d | n/d | +1.64 pp | +0.35 pp | n/d | n/d | n/d | n/d | n/d | 6,909 | 8,997 | 0.96x | 1.47x | 1.49x | 1 | 0 | 1 | 0 | 0 |
+| B Pánico 1x/1,5x | 571 | 585 | 2.50% | 2.18% | n/d | 0.00% | -0.67% | n/d | n/d | +0.00 pp | -0.40 pp | n/d | n/d | n/d | n/d | n/d | 6,718 | 7,938 | 0.97x | 0.98x | 0.98x | 1 | 0 | 1 | 0 | 0 |
+| B2 Pánico con salida por peligro | 571 | 585 | 2.50% | 2.18% | n/d | 0.00% | -0.67% | n/d | n/d | +0.00 pp | -0.27 pp | n/d | n/d | n/d | n/d | n/d | 6,718 | 7,938 | 0.97x | 0.98x | 0.98x | 1 | 0 | 1 | 0 | 0 |
+| C Combinado (exploratoria) | 571 | 590 | 3.37% | 3.05% | n/d | 0.00% | -0.70% | n/d | n/d | +0.87 pp | +0.05 pp | n/d | n/d | n/d | n/d | n/d | 6,954 | 8,633 | 0.98x | 1.25x | 1.25x | 1 | 0 | 1 | 0 | 0 |
+| SPY comprar y mantener | 571 | 585 | 2.50% | 2.18% | n/d | 0.00% | -0.67% | n/d | n/d | +0.00 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,718 | 7,938 | 0.97x | 0.98x | 0.98x | 0 | 0 | 1 | 0 | 0 |
+| Exposición constante 1.379x (equiv. A) | 571 | 593 | 3.79% | 3.47% | n/d | 0.00% | -0.69% | n/d | n/d | +1.29 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,913 | 8,817 | 0.96x | 1.37x | 1.38x | 1 | 0 | 1 | 0 | 0 |
+| Exposición constante 1.12x (equiv. B) | 571 | 587 | 2.89% | 2.58% | n/d | 0.00% | -0.69% | n/d | n/d | +0.40 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,854 | 8,284 | 0.98x | 1.10x | 1.11x | 1 | 0 | 1 | 0 | 0 |
+| Exposición constante 1.104x (equiv. B2) | 571 | 587 | 2.77% | 2.45% | n/d | 0.00% | -0.68% | n/d | n/d | +0.27 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,750 | 8,115 | 0.96x | 1.06x | 1.07x | 1 | 0 | 1 | 0 | 0 |
+| Exposición constante 1.263x (equiv. C) | 571 | 590 | 3.31% | 2.99% | n/d | 0.00% | -0.68% | n/d | n/d | +0.82 pp | n/d | n/d | n/d | n/d | n/d | n/d | 6,814 | 8,468 | 0.96x | 1.23x | 1.24x | 1 | 0 | 1 | 0 | 0 |
 
 Costos: observados = comisión + derechos + IVA + medio spread pagado; modelo = `costs.per_side` (escenario base de fase 1.5) sobre el mismo monto. Rotación = monto operado acumulado / valor medio.
 
@@ -35,15 +35,15 @@ Retorno absoluto (USD) y diferencias son cosas distintas: "Dif. vs SPY" es retor
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | True | True | False | False | -4.2% |
 
-## Último libro registrado (2026-12-16T20:36:45-03:00)
+## Último libro registrado (2026-12-17T16:16:38-03:00)
 
 | Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SPY | 20300.0 | 20320.0 | 237.0 | 7500.0 | 0.10% | +0.19% | 437878.0 |
-| SPXL | 13480.0 | 13520.0 | 3000.0 | 3000.0 | 0.30% | +0.27% | 27318.0 |
-| GGAL | 5180.0 | 5185.0 | 6189.0 | 79.0 | 0.10% | n/d | 5044119.0 |
+| SPY | 20860.0 | 20880.0 | 3069.0 | 9209.0 | 0.10% | +0.08% | 393012.0 |
+| SPXL | 14650.0 | 14670.0 | 2.0 | 9168.0 | 0.14% | +0.12% | 18608.0 |
+| GGAL | 5530.0 | 5540.0 | 1200.0 | 5000.0 | 0.18% | n/d | 6589690.0 |
 
-CCL GGAL 1747.3027736553 · CCL SPY 1750.63562612
+CCL GGAL 1746.0567403112 · CCL SPY 1747.5159152986
 
 ## Incidentes (últimos 15)
 
@@ -68,7 +68,6 @@ CCL GGAL 1747.3027736553 · CCL SPY 1750.63562612
 
 | Inicio | Evento | Rueda | BYMA abierto | CCL | Estado | Incidentes |
 |---|---|---|---|---:|---|---:|
-| 2026-12-08T03:28:35-03:00 | schedule | False | True | 1749.0636204333 | ok | 1 |
 | 2026-12-08T23:56:26-03:00 | schedule | False | False | 1746.6392382628 | ok | 2 |
 | 2026-12-10T04:11:49-03:00 | schedule | False | False | 1750.3672714379 | parcial | 2 |
 | 2026-12-11T05:42:30-03:00 | schedule | False | False | 1757.925057552 | ok | 1 |
@@ -78,4 +77,5 @@ CCL GGAL 1747.3027736553 · CCL SPY 1750.63562612
 | 2026-12-16T15:16:13-03:00 | workflow_dispatch | True | True | 1751.4809490124 | ok | 0 |
 | 2026-12-16T16:16:35-03:00 | workflow_dispatch | True | True | 1747.4490022653 | ok | 0 |
 | 2026-12-16T20:36:45-03:00 | schedule | False | True | 1747.3027736553 | ok | 1 |
+| 2026-12-17T16:16:38-03:00 | workflow_dispatch | True | True | 1746.0567403112 | ok | 0 |
 
