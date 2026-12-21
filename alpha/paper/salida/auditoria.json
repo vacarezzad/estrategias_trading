@@ -3,7 +3,7 @@
   {
    "control": "cadena de hash: corridas.csv",
    "ok": true,
-   "n": 19,
+   "n": 20,
    "detalle": "ok"
   },
   {
@@ -15,7 +15,7 @@
   {
    "control": "cadena de hash: mercado.csv",
    "ok": true,
-   "n": 333,
+   "n": 351,
    "detalle": "ok"
   },
   {
@@ -99,14 +99,14 @@
   {
    "control": "sin duplicados en corridas",
    "ok": true,
-   "n": 19,
+   "n": 20,
    "detalle": ""
   }
  ],
  "resumen": {
-  "corridas": 19,
+  "corridas": 20,
   "corridas_por_estado": {
-   "ok": 16,
+   "ok": 17,
    "parcial": 3
   },
   "dias_habiles_sin_corrida": [
@@ -127,7 +127,7 @@
    "fuente_caida": 1
   },
   "primera_corrida": "2026-12-05T21:07:22-03:00",
-  "ultima_corrida": "2026-12-21T15:16:28-03:00"
+  "ultima_corrida": "2026-12-21T16:16:35-03:00"
  },
  "ok": true
 }
