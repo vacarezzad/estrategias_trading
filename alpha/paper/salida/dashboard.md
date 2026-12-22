@@ -4,7 +4,7 @@ Simulación prospectiva sin dinero real. Reglas congeladas en `alpha/fase2_spec.
 
 > Datos prospectivos desde 2026-12-16 (5 ruedas). CAGR se muestra desde 90 días, volatilidad desde 20 ruedas y Sharpe desde 60; beta, tracking error y referencias equivalentes desde 60 y alfa anual desde 252. Con menos de 24 meses ninguna diferencia es evidencia estadística (ver PROTOCOLO.md).
 
-Corridas registradas: 22; última: 2026-12-22T15:16:13-03:00 (ok)
+Corridas registradas: 23; última: 2026-12-22T16:17:12-03:00 (ok)
 
 ## Métricas por cartera
 
@@ -35,15 +35,15 @@ Retorno absoluto (USD) y diferencias son cosas distintas: "Dif. vs SPY" es retor
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | True | True | False | False | -4.2% |
 
-## Último libro registrado (2026-12-22T15:16:13-03:00)
+## Último libro registrado (2026-12-22T16:17:12-03:00)
 
 | Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SPY | 21310.0 | 21330.0 | 1.0 | 64005.0 | 0.09% | +0.11% | 306428.0 |
-| SPXL | 15450.0 | 15480.0 | 2.0 | 1275.0 | 0.19% | -0.00% | 11377.0 |
-| GGAL | 5750.0 | 5755.0 | 8633.0 | 6.0 | 0.09% | n/d | 2122379.0 |
+| SPY | 21330.0 | 21350.0 | 2652.0 | 2910.0 | 0.09% | +0.11% | 354212.0 |
+| SPXL | 15520.0 | 15560.0 | 6.0 | 6281.0 | 0.26% | +0.04% | 12168.0 |
+| GGAL | 5690.0 | 5700.0 | 440.0 | 8470.0 | 0.18% | n/d | 2389198.0 |
 
-CCL GGAL 1759.1742708825 · CCL SPY 1761.0374237029
+CCL GGAL 1758.25875496 · CCL SPY 1760.1330507577
 
 ## Incidentes (últimos 15)
 
@@ -69,7 +69,6 @@ CCL GGAL 1759.1742708825 · CCL SPY 1761.0374237029
 
 | Inicio | Evento | Rueda | BYMA abierto | CCL | Estado | Incidentes |
 |---|---|---|---|---:|---|---:|
-| 2026-12-17T16:16:38-03:00 | workflow_dispatch | True | True | 1746.0567403112 | ok | 0 |
 | 2026-12-17T18:33:01-03:00 | schedule | False | True | 1745.0535236178 | ok | 1 |
 | 2026-12-17T23:07:32-03:00 | workflow_dispatch | False | True | 1745.0535236178 | ok | 1 |
 | 2026-12-18T15:16:34-03:00 | workflow_dispatch | True | True | 1746.3062223398 | ok | 0 |
@@ -79,4 +78,5 @@ CCL GGAL 1759.1742708825 · CCL SPY 1761.0374237029
 | 2026-12-21T16:16:35-03:00 | workflow_dispatch | True | True | 1755.4101526888 | ok | 0 |
 | 2026-12-21T20:51:15-03:00 | schedule | False | True | 1757.3643410853 | ok | 1 |
 | 2026-12-22T15:16:13-03:00 | workflow_dispatch | True | True | 1759.1742708825 | ok | 1 |
+| 2026-12-22T16:17:12-03:00 | workflow_dispatch | True | True | 1758.25875496 | ok | 0 |
 
