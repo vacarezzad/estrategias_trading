@@ -3,19 +3,19 @@
   {
    "control": "cadena de hash: corridas.csv",
    "ok": true,
-   "n": 21,
+   "n": 22,
    "detalle": "ok"
   },
   {
    "control": "cadena de hash: macro.csv",
    "ok": true,
-   "n": 55,
+   "n": 56,
    "detalle": "ok"
   },
   {
    "control": "cadena de hash: mercado.csv",
    "ok": true,
-   "n": 369,
+   "n": 383,
    "detalle": "ok"
   },
   {
@@ -27,19 +27,19 @@
   {
    "control": "cadena de hash: ejecuciones.csv",
    "ok": true,
-   "n": 63,
+   "n": 72,
    "detalle": "ok"
   },
   {
    "control": "cadena de hash: carteras.csv",
    "ok": true,
-   "n": 36,
+   "n": 45,
    "detalle": "ok"
   },
   {
    "control": "cadena de hash: incidentes.csv",
    "ok": true,
-   "n": 18,
+   "n": 19,
    "detalle": "ok"
   },
   {
@@ -75,7 +75,7 @@
   {
    "control": "carteras: estado y valuación reconstruidos desde ejecuciones y mercado",
    "ok": true,
-   "n": 36,
+   "n": 45,
    "detalle": ""
   },
   {
@@ -87,26 +87,26 @@
   {
    "control": "sin duplicados en fotos diarias",
    "ok": true,
-   "n": 36,
+   "n": 45,
    "detalle": ""
   },
   {
    "control": "sin duplicados en ejecuciones",
    "ok": true,
-   "n": 63,
+   "n": 72,
    "detalle": ""
   },
   {
    "control": "sin duplicados en corridas",
    "ok": true,
-   "n": 21,
+   "n": 22,
    "detalle": ""
   }
  ],
  "resumen": {
-  "corridas": 21,
+  "corridas": 22,
   "corridas_por_estado": {
-   "ok": 18,
+   "ok": 19,
    "parcial": 3
   },
   "dias_habiles_sin_corrida": [
@@ -124,10 +124,10 @@
    "corrida_faltante": 3,
    "corrida_fuera_de_rueda": 12,
    "correccion_operativa": 1,
-   "fuente_caida": 1
+   "fuente_caida": 2
   },
   "primera_corrida": "2026-12-05T21:07:22-03:00",
-  "ultima_corrida": "2026-12-21T20:51:15-03:00"
+  "ultima_corrida": "2026-12-22T15:16:13-03:00"
  },
  "ok": true
 }
