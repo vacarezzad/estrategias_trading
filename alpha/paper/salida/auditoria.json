@@ -3,7 +3,7 @@
   {
    "control": "cadena de hash: corridas.csv",
    "ok": true,
-   "n": 32,
+   "n": 33,
    "detalle": "ok"
   },
   {
@@ -15,7 +15,7 @@
   {
    "control": "cadena de hash: mercado.csv",
    "ok": true,
-   "n": 549,
+   "n": 563,
    "detalle": "ok"
   },
   {
@@ -39,7 +39,7 @@
   {
    "control": "cadena de hash: incidentes.csv",
    "ok": true,
-   "n": 24,
+   "n": 25,
    "detalle": "ok"
   },
   {
@@ -99,14 +99,14 @@
   {
    "control": "sin duplicados en corridas",
    "ok": true,
-   "n": 32,
+   "n": 33,
    "detalle": ""
   }
  ],
  "resumen": {
-  "corridas": 32,
+  "corridas": 33,
   "corridas_por_estado": {
-   "ok": 29,
+   "ok": 30,
    "parcial": 3
   },
   "dias_habiles_sin_corrida": [
@@ -122,13 +122,13 @@
   "incidentes_por_tipo": {
    "inicio_tardio": 1,
    "corrida_faltante": 3,
-   "corrida_fuera_de_rueda": 15,
+   "corrida_fuera_de_rueda": 16,
    "correccion_operativa": 1,
    "fuente_caida": 2,
    "mercado_cerrado": 2
   },
   "primera_corrida": "2026-12-05T21:07:22-03:00",
-  "ultima_corrida": "2026-12-25T16:16:22-03:00"
+  "ultima_corrida": "2026-12-25T19:14:01-03:00"
  },
  "ok": true
 }
