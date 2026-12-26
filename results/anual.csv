@@ -25,7 +25,7 @@ sma_filter_spy,2022,-0.2392,-0.1817
 sma_filter_spy,2023,0.0425,0.2617
 sma_filter_spy,2024,0.2488,0.2489
 sma_filter_spy,2025,0.0782,0.1772
-sma_filter_spy,2026,-0.0674,0.0628
+sma_filter_spy,2026,-0.0369,0.0976
 ema2_cross,2000,-0.0343,-0.0868
 ema2_cross,2001,0.0000,-0.1176
 ema2_cross,2002,0.0000,-0.2158
@@ -52,7 +52,7 @@ ema2_cross,2022,-0.1555,-0.1817
 ema2_cross,2023,0.0903,0.2617
 ema2_cross,2024,0.2488,0.2489
 ema2_cross,2025,0.0091,0.1772
-ema2_cross,2026,0.0628,0.0628
+ema2_cross,2026,0.0975,0.0976
 ema3_cross,2000,-0.1113,-0.0868
 ema3_cross,2001,0.0000,-0.1176
 ema3_cross,2002,0.0000,-0.2158
@@ -79,7 +79,7 @@ ema3_cross,2022,-0.1758,-0.1817
 ema3_cross,2023,-0.0081,0.2617
 ema3_cross,2024,0.1713,0.2489
 ema3_cross,2025,0.0820,0.1772
-ema3_cross,2026,0.0164,0.0628
+ema3_cross,2026,0.0164,0.0976
 ema_ribbon,2000,-0.3499,-0.0868
 ema_ribbon,2001,-0.0522,-0.1176
 ema_ribbon,2002,-0.1242,-0.2158
@@ -106,7 +106,7 @@ ema_ribbon,2022,-0.2434,-0.1817
 ema_ribbon,2023,0.0420,0.2617
 ema_ribbon,2024,0.0285,0.2489
 ema_ribbon,2025,0.0193,0.1772
-ema_ribbon,2026,-0.0556,0.0628
+ema_ribbon,2026,-0.0556,0.0976
 macd,2000,-0.2314,-0.0868
 macd,2001,-0.0406,-0.1176
 macd,2002,-0.2438,-0.2158
@@ -133,7 +133,7 @@ macd,2022,-0.0854,-0.1817
 macd,2023,-0.0073,0.2617
 macd,2024,-0.2107,0.2489
 macd,2025,-0.2572,0.1772
-macd,2026,-0.1075,0.0628
+macd,2026,-0.1038,0.0976
 bollinger_reversion,2000,-0.0162,-0.0868
 bollinger_reversion,2001,0.0000,-0.1176
 bollinger_reversion,2002,0.0000,-0.2158
@@ -160,11 +160,11 @@ bollinger_reversion,2022,-0.0286,-0.1817
 bollinger_reversion,2023,-0.0193,0.2617
 bollinger_reversion,2024,-0.0282,0.2489
 bollinger_reversion,2025,-0.0474,0.1772
-bollinger_reversion,2026,-0.1013,0.0628
+bollinger_reversion,2026,-0.1013,0.0976
 bollinger_breakout,2000,-0.1028,-0.0868
 bollinger_breakout,2001,-0.0087,-0.1176
 bollinger_breakout,2002,-0.1122,-0.2158
-bollinger_breakout,2003,-0.1367,0.2818
+bollinger_breakout,2003,-0.1368,0.2818
 bollinger_breakout,2004,-0.0418,0.1070
 bollinger_breakout,2005,-0.1315,0.0483
 bollinger_breakout,2006,-0.1349,0.1584
@@ -187,7 +187,7 @@ bollinger_breakout,2022,-0.0529,-0.1817
 bollinger_breakout,2023,-0.0317,0.2617
 bollinger_breakout,2024,-0.0416,0.2489
 bollinger_breakout,2025,-0.0788,0.1772
-bollinger_breakout,2026,-0.0105,0.0628
+bollinger_breakout,2026,-0.0105,0.0976
 stochastic,2000,-0.0756,-0.0868
 stochastic,2001,0.0000,-0.1176
 stochastic,2002,-0.0614,-0.2158
@@ -214,7 +214,7 @@ stochastic,2022,-0.0099,-0.1817
 stochastic,2023,-0.0461,0.2617
 stochastic,2024,-0.0491,0.2489
 stochastic,2025,-0.0786,0.1772
-stochastic,2026,-0.1381,0.0628
+stochastic,2026,-0.1335,0.0976
 atr_trailing,2000,-0.2583,-0.0868
 atr_trailing,2001,0.0000,-0.1176
 atr_trailing,2002,-0.0595,-0.2158
@@ -241,7 +241,7 @@ atr_trailing,2022,-0.0464,-0.1817
 atr_trailing,2023,0.0191,0.2617
 atr_trailing,2024,0.1059,0.2489
 atr_trailing,2025,-0.0679,0.1772
-atr_trailing,2026,-0.0652,0.0628
+atr_trailing,2026,-0.0652,0.0976
 ema_cross_macd,2000,-0.0343,-0.0868
 ema_cross_macd,2001,0.0000,-0.1176
 ema_cross_macd,2002,0.0000,-0.2158
@@ -268,7 +268,7 @@ ema_cross_macd,2022,-0.1555,-0.1817
 ema_cross_macd,2023,0.0903,0.2617
 ema_cross_macd,2024,0.2488,0.2489
 ema_cross_macd,2025,0.0091,0.1772
-ema_cross_macd,2026,0.0628,0.0628
+ema_cross_macd,2026,0.0975,0.0976
 ema2_atr_stop,2000,0.0000,-0.0868
 ema2_atr_stop,2001,0.0000,-0.1176
 ema2_atr_stop,2002,0.0000,-0.2158
@@ -295,7 +295,7 @@ ema2_atr_stop,2022,0.0000,-0.1817
 ema2_atr_stop,2023,-0.0151,0.2617
 ema2_atr_stop,2024,0.0000,0.2489
 ema2_atr_stop,2025,0.0891,0.1772
-ema2_atr_stop,2026,0.0000,0.0628
+ema2_atr_stop,2026,0.0000,0.0976
 ribbon_atr,2000,-0.2531,-0.0868
 ribbon_atr,2001,-0.1273,-0.1176
 ribbon_atr,2002,-0.1019,-0.2158
@@ -322,7 +322,7 @@ ribbon_atr,2022,-0.3440,-0.1817
 ribbon_atr,2023,0.0068,0.2617
 ribbon_atr,2024,0.0787,0.2489
 ribbon_atr,2025,0.1283,0.1772
-ribbon_atr,2026,0.0209,0.0628
+ribbon_atr,2026,0.0209,0.0976
 trend_dip,2000,-0.0056,-0.0868
 trend_dip,2001,0.0000,-0.1176
 trend_dip,2002,-0.0482,-0.2158
@@ -349,7 +349,7 @@ trend_dip,2022,-0.0994,-0.1817
 trend_dip,2023,0.0230,0.2617
 trend_dip,2024,0.2554,0.2489
 trend_dip,2025,0.0277,0.1772
-trend_dip,2026,-0.0914,0.0628
+trend_dip,2026,-0.0914,0.0976
 macd_stoch,2000,-0.2314,-0.0868
 macd_stoch,2001,0.0221,-0.1176
 macd_stoch,2002,-0.2112,-0.2158
@@ -376,7 +376,7 @@ macd_stoch,2022,-0.0555,-0.1817
 macd_stoch,2023,0.0319,0.2617
 macd_stoch,2024,-0.1010,0.2489
 macd_stoch,2025,-0.1336,0.1772
-macd_stoch,2026,-0.0236,0.0628
+macd_stoch,2026,-0.0196,0.0976
 vote,2000,-0.2603,-0.0868
 vote,2001,-0.0968,-0.1176
 vote,2002,-0.2226,-0.2158
@@ -403,7 +403,7 @@ vote,2022,-0.1628,-0.1817
 vote,2023,0.0721,0.2617
 vote,2024,0.0179,0.2489
 vote,2025,-0.0469,0.1772
-vote,2026,-0.0305,0.0628
+vote,2026,-0.0265,0.0976
 af_ema2_cross,2004,0.0116,0.0116
 af_ema2_cross,2005,0.0483,0.0483
 af_ema2_cross,2006,0.1584,0.1584
@@ -426,7 +426,7 @@ af_ema2_cross,2022,-0.1849,-0.1817
 af_ema2_cross,2023,0.0822,0.2618
 af_ema2_cross,2024,0.2488,0.2489
 af_ema2_cross,2025,-0.0731,0.1772
-af_ema2_cross,2026,0.0628,0.0628
+af_ema2_cross,2026,0.0975,0.0976
 af_ema_cross_macd,2004,0.0116,0.0116
 af_ema_cross_macd,2005,0.0483,0.0483
 af_ema_cross_macd,2006,0.1584,0.1584
@@ -449,7 +449,7 @@ af_ema_cross_macd,2022,-0.1849,-0.1817
 af_ema_cross_macd,2023,0.0822,0.2618
 af_ema_cross_macd,2024,0.2488,0.2489
 af_ema_cross_macd,2025,-0.0731,0.1772
-af_ema_cross_macd,2026,0.0628,0.0628
+af_ema_cross_macd,2026,0.0975,0.0976
 af_sma_filter,2004,0.0116,0.0116
 af_sma_filter,2005,0.0483,0.0483
 af_sma_filter,2006,0.1584,0.1584
@@ -468,11 +468,11 @@ af_sma_filter,2018,-0.0942,-0.0457
 af_sma_filter,2019,0.1032,0.3122
 af_sma_filter,2020,-0.0198,0.1833
 af_sma_filter,2021,0.2872,0.2873
-af_sma_filter,2022,-0.3048,-0.1817
+af_sma_filter,2022,-0.3049,-0.1817
 af_sma_filter,2023,0.0744,0.2618
 af_sma_filter,2024,0.2488,0.2489
 af_sma_filter,2025,0.1317,0.1772
-af_sma_filter,2026,-0.0958,0.0628
+af_sma_filter,2026,-0.0663,0.0976
 af_trend_dip,2004,-0.0266,0.0116
 af_trend_dip,2005,0.0180,0.0483
 af_trend_dip,2006,0.0803,0.1584
@@ -495,7 +495,7 @@ af_trend_dip,2022,-0.1485,-0.1817
 af_trend_dip,2023,0.0374,0.2618
 af_trend_dip,2024,0.2314,0.2489
 af_trend_dip,2025,0.1629,0.1772
-af_trend_dip,2026,-0.2144,0.0628
+af_trend_dip,2026,-0.2301,0.0976
 af_per_stock,2005,0.1322,0.0400
 af_per_stock,2006,0.1337,0.1584
 af_per_stock,2007,0.2449,0.0515
@@ -505,7 +505,7 @@ af_per_stock,2010,0.0887,0.1505
 af_per_stock,2011,0.0276,0.0189
 af_per_stock,2012,0.1090,0.1599
 af_per_stock,2013,0.3921,0.3230
-af_per_stock,2014,0.1574,0.1346
+af_per_stock,2014,0.1575,0.1346
 af_per_stock,2015,0.0887,0.0123
 af_per_stock,2016,0.2191,0.1200
 af_per_stock,2017,0.3639,0.2170
@@ -517,7 +517,7 @@ af_per_stock,2022,-0.1602,-0.1817
 af_per_stock,2023,0.3488,0.2618
 af_per_stock,2024,0.3056,0.2489
 af_per_stock,2025,0.1418,0.1772
-af_per_stock,2026,0.1952,0.0628
+af_per_stock,2026,0.2240,0.0976
 rel_strength,2004,0.1163,0.0905
 rel_strength,2005,0.6513,0.0483
 rel_strength,2006,0.0926,0.1584
@@ -540,7 +540,7 @@ rel_strength,2022,-0.0675,-0.1817
 rel_strength,2023,0.5976,0.2618
 rel_strength,2024,0.8142,0.2489
 rel_strength,2025,-0.1201,0.1772
-rel_strength,2026,0.5621,0.0628
+rel_strength,2026,0.5055,0.0976
 ew_universe,2004,0.2044,0.0905
 ew_universe,2005,0.2893,0.0483
 ew_universe,2006,0.1462,0.1584
@@ -563,7 +563,7 @@ ew_universe,2022,-0.2061,-0.1817
 ew_universe,2023,0.5345,0.2618
 ew_universe,2024,0.4475,0.2489
 ew_universe,2025,0.1907,0.1772
-ew_universe,2026,0.0944,0.0628
+ew_universe,2026,0.1118,0.0976
 rel10_strength,2004,0.0883,0.0905
 rel10_strength,2005,0.3459,0.0483
 rel10_strength,2006,0.3039,0.1584
@@ -586,7 +586,7 @@ rel10_strength,2022,0.0320,-0.1817
 rel10_strength,2023,0.6710,0.2618
 rel10_strength,2024,1.0635,0.2489
 rel10_strength,2025,0.2287,0.1772
-rel10_strength,2026,0.0830,0.0628
+rel10_strength,2026,0.0754,0.0976
 ew10_universe,2004,0.0874,0.0905
 ew10_universe,2005,0.2395,0.0483
 ew10_universe,2006,0.1501,0.1584
@@ -609,4 +609,4 @@ ew10_universe,2022,-0.2131,-0.1817
 ew10_universe,2023,0.9791,0.2618
 ew10_universe,2024,0.6993,0.2489
 ew10_universe,2025,0.2073,0.1772
-ew10_universe,2026,-0.0163,0.0628
+ew10_universe,2026,0.0006,0.0976
