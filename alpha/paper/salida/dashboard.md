@@ -4,7 +4,7 @@ Simulación prospectiva sin dinero real. Reglas congeladas en `alpha/fase2_spec.
 
 > Datos prospectivos desde 2026-12-16 (9 ruedas). CAGR se muestra desde 90 días, volatilidad desde 20 ruedas y Sharpe desde 60; beta, tracking error y referencias equivalentes desde 60 y alfa anual desde 252. Con menos de 24 meses ninguna diferencia es evidencia estadística (ver PROTOCOLO.md).
 
-Corridas registradas: 38; última: 2026-12-29T16:16:12-03:00 (ok)
+Corridas registradas: 39; última: 2026-12-29T19:53:23-03:00 (ok)
 
 ## Métricas por cartera
 
@@ -35,21 +35,20 @@ Retorno absoluto (USD) y diferencias son cosas distintas: "Dif. vs SPY" es retor
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | True | True | False | False | -4.2% |
 | 2026-11-30 | 2026-12-05T21:07:22-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | True | True | False | False | -4.2% |
 
-## Último libro registrado (2026-12-29T16:16:12-03:00)
+## Último libro registrado (2026-12-29T19:53:23-03:00)
 
 | Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| SPY | 21300.0 | 21320.0 | 67.0 | 9382.0 | 0.09% | +0.24% | 363042.0 |
-| SPXL | 15760.0 | 15790.0 | 32.0 | 1350.0 | 0.19% | +0.09% | 19455.0 |
-| GGAL | 5475.0 | 5490.0 | 2.0 | 5491.0 | 0.27% | n/d | 1583442.0 |
+| SPY | 21280.0 | 21300.0 | 8045.0 | 64.0 | 0.09% | +0.15% | 417881.0 |
+| SPXL | 15800.0 | 15860.0 | 3000.0 | 3000.0 | 0.38% | +0.23% | 21024.0 |
+| GGAL | 5470.0 | 5475.0 | 5880.0 | 36.0 | 0.09% | n/d | 2051322.0 |
 
-CCL GGAL 1734.9683334861 · CCL SPY 1739.1240647217
+CCL GGAL 1732.3520017621 · CCL SPY 1735.0084889643
 
 ## Incidentes (últimos 15)
 
 | Hora | Tipo | Severidad | Detalle |
 |---|---|---|---|
-| 2026-12-16T05:10:50-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 05:10:50.604879 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-16T20:36:45-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 20:36:45.462753 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-17T18:33:01-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 18:33:01.954047 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-17T23:07:32-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 23:07:32.664278 fuera de 11:00-17:00; no se ejecuta |
@@ -64,12 +63,12 @@ CCL GGAL 1734.9683334861 · CCL SPY 1739.1240647217
 | 2026-12-25T19:14:01-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:14:01.328820 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-28T22:18:54-03:00 | fuente_caida | bajo | BYMA open data: HTTPSConnectionPool(host='open.bymadata.com.ar', port=443): Max retries exceeded with url: /vanoms-be-core/rest/api/bymadata/free/cedears (Cause |
 | 2026-12-28T22:18:54-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 22:18:54.784665 fuera de 11:00-17:00; no se ejecuta |
+| 2026-12-29T19:53:23-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:53:23.487716 fuera de 11:00-17:00; no se ejecuta |
 
 ## Corridas (últimas 10)
 
 | Inicio | Evento | Rueda | BYMA abierto | CCL | Estado | Incidentes |
 |---|---|---|---|---:|---|---:|
-| 2026-12-24T16:16:27-03:00 | workflow_dispatch | True | True | 1766.7292310427 | ok | 0 |
 | 2026-12-24T19:15:14-03:00 | schedule | False | True | 1766.7292310427 | ok | 1 |
 | 2026-12-25T15:16:33-03:00 | workflow_dispatch | True | False | 1752.6579362821 | ok | 1 |
 | 2026-12-25T16:16:22-03:00 | workflow_dispatch | True | False | 1752.6579362821 | ok | 1 |
@@ -79,4 +78,5 @@ CCL GGAL 1734.9683334861 · CCL SPY 1739.1240647217
 | 2026-12-28T22:18:54-03:00 | schedule | False | True | 1742.9467293066 | ok | 2 |
 | 2026-12-29T15:16:29-03:00 | workflow_dispatch | True | True | 1739.8541029523 | ok | 0 |
 | 2026-12-29T16:16:12-03:00 | workflow_dispatch | True | True | 1734.9683334861 | ok | 0 |
+| 2026-12-29T19:53:23-03:00 | schedule | False | True | 1732.3520017621 | ok | 1 |
 
