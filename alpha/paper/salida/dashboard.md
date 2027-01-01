@@ -4,7 +4,7 @@ Simulación prospectiva sin dinero real. Reglas congeladas en `alpha/fase2_spec.
 
 > Datos prospectivos desde 2026-12-16 (10 ruedas). CAGR se muestra desde 90 días, volatilidad desde 20 ruedas y Sharpe desde 60; beta, tracking error y referencias equivalentes desde 60 y alfa anual desde 252. Con menos de 24 meses ninguna diferencia es evidencia estadística (ver PROTOCOLO.md).
 
-Corridas registradas: 47; última: 2027-01-01T16:16:23-03:00 (ok)
+Corridas registradas: 48; última: 2027-01-01T19:57:25-03:00 (ok)
 
 ## Métricas por cartera
 
@@ -39,7 +39,7 @@ Retorno absoluto (USD) y diferencias son cosas distintas: "Dif. vs SPY" es retor
 | 2026-12-31 | 2027-01-01T15:16:15-03:00 | B2 Pánico con salida por peligro | 1.00x | 100% | 0% | 0% | False | True | False | False | -5.1% |
 | 2026-12-31 | 2027-01-01T15:16:15-03:00 | C Combinado (exploratoria) | 1.25x | 88% | 12% | 0% | False | True | False | False | -5.1% |
 
-## Último libro registrado (2027-01-01T16:16:23-03:00)
+## Último libro registrado (2027-01-01T19:57:25-03:00)
 
 | Símbolo | Bid | Ask | Cant. bid | Cant. ask | Spread | Prima vs teórico | Volumen |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -53,7 +53,6 @@ CCL GGAL 1764.8005191327 · CCL SPY 1764.9254623935
 
 | Hora | Tipo | Severidad | Detalle |
 |---|---|---|---|
-| 2026-12-22T19:32:31-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:32:31.522000 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-23T19:19:39-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:19:39.733945 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-24T19:15:14-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:15:14.029890 fuera de 11:00-17:00; no se ejecuta |
 | 2026-12-25T15:16:33-03:00 | mercado_cerrado | bajo | BYMA sin operaciones hoy (feriado o sin datos); no se ejecuta |
@@ -68,12 +67,12 @@ CCL GGAL 1764.8005191327 · CCL SPY 1764.9254623935
 | 2026-12-31T19:53:02-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:53:02.030776 fuera de 11:00-17:00; no se ejecuta |
 | 2027-01-01T15:16:15-03:00 | mercado_cerrado | bajo | BYMA sin operaciones hoy (feriado o sin datos); no se ejecuta |
 | 2027-01-01T16:16:23-03:00 | mercado_cerrado | bajo | BYMA sin operaciones hoy (feriado o sin datos); no se ejecuta |
+| 2027-01-01T19:57:25-03:00 | corrida_fuera_de_rueda | medio | Corrida a las 19:57:25.899656 fuera de 11:00-17:00; no se ejecuta |
 
 ## Corridas (últimas 10)
 
 | Inicio | Evento | Rueda | BYMA abierto | CCL | Estado | Incidentes |
 |---|---|---|---|---:|---|---:|
-| 2026-12-29T16:16:12-03:00 | workflow_dispatch | True | True | 1734.9683334861 | ok | 0 |
 | 2026-12-29T19:53:23-03:00 | schedule | False | True | 1732.3520017621 | ok | 1 |
 | 2026-12-30T15:16:24-03:00 | workflow_dispatch | True | True | 1752.0820372537 | ok | 0 |
 | 2026-12-30T16:16:33-03:00 | workflow_dispatch | True | True | 1746.9116418472 | ok | 0 |
@@ -83,4 +82,5 @@ CCL GGAL 1764.8005191327 · CCL SPY 1764.9254623935
 | 2026-12-31T19:53:02-03:00 | schedule | False | False | 1764.8005191327 | ok | 1 |
 | 2027-01-01T15:16:15-03:00 | workflow_dispatch | True | False | 1764.8005191327 | ok | 1 |
 | 2027-01-01T16:16:23-03:00 | workflow_dispatch | True | False | 1764.8005191327 | ok | 1 |
+| 2027-01-01T19:57:25-03:00 | schedule | False | False | 1764.8005191327 | ok | 1 |
 
