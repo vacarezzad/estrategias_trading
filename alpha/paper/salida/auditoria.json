@@ -3,7 +3,7 @@
   {
    "control": "cadena de hash: corridas.csv",
    "ok": true,
-   "n": 45,
+   "n": 46,
    "detalle": "ok"
   },
   {
@@ -15,13 +15,13 @@
   {
    "control": "cadena de hash: mercado.csv",
    "ok": true,
-   "n": 763,
+   "n": 777,
    "detalle": "ok"
   },
   {
    "control": "cadena de hash: senales.csv",
    "ok": true,
-   "n": 4,
+   "n": 8,
    "detalle": "ok"
   },
   {
@@ -39,7 +39,7 @@
   {
    "control": "cadena de hash: incidentes.csv",
    "ok": true,
-   "n": 32,
+   "n": 33,
    "detalle": "ok"
   },
   {
@@ -57,13 +57,13 @@
   {
    "control": "cada señal se calculó con la spec congelada",
    "ok": true,
-   "n": 4,
+   "n": 8,
    "detalle": "0 distintas"
   },
   {
    "control": "señales re-derivadas desde insumos congelados",
    "ok": true,
-   "n": 4,
+   "n": 8,
    "detalle": ""
   },
   {
@@ -81,7 +81,7 @@
   {
    "control": "sin duplicados en señales",
    "ok": true,
-   "n": 4,
+   "n": 8,
    "detalle": ""
   },
   {
@@ -99,14 +99,14 @@
   {
    "control": "sin duplicados en corridas",
    "ok": true,
-   "n": 45,
+   "n": 46,
    "detalle": ""
   }
  ],
  "resumen": {
-  "corridas": 45,
+  "corridas": 46,
   "corridas_por_estado": {
-   "ok": 42,
+   "ok": 43,
    "parcial": 3
   },
   "dias_habiles_sin_corrida": [
@@ -115,7 +115,8 @@
    "No hubo corrida el 2026-12-14 (día hábil)"
   ],
   "senales_mensuales": [
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-31"
   ],
   "ejecuciones": 15,
   "ejecuciones_incompletas": 0,
@@ -125,10 +126,10 @@
    "corrida_fuera_de_rueda": 20,
    "correccion_operativa": 1,
    "fuente_caida": 3,
-   "mercado_cerrado": 4
+   "mercado_cerrado": 5
   },
   "primera_corrida": "2026-12-05T21:07:22-03:00",
-  "ultima_corrida": "2026-12-31T19:53:02-03:00"
+  "ultima_corrida": "2027-01-01T15:16:15-03:00"
  },
  "ok": true
 }
